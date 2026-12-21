@@ -402,7 +402,7 @@ function hl(en,w){return esc(en).replace(new RegExp('\\b'+w.replace(/[-]/g,'\\-'
 let sorOpen=false
 function renderMore(){
   const ex=x.ex||[]
-  $('more').innerHTML=ex.length?'<h4>無三不成禮・更多例句</h4>'+ex.map((e,i)=>`<div class=ms><button class=listen data-i="${i}">▶</button><div><div>${hl(e[0],x.w)}</div><small>${esc(e[1])}${e[2]?'　·　'+esc(e[2]):''}</small></div></div>`).join(''):''
+  $('more').innerHTML=ex.length?'<h4>例句</h4>'+ex.map((e,i)=>`<div class=ms><button class=listen data-i="${i}">▶</button><div><div>${hl(e[0],x.w)}</div><small>${esc(e[1])}${e[2]?'　·　'+esc(e[2]):''}</small></div></div>`).join(''):''
   $('more').querySelectorAll('button').forEach(b=>b.onclick=()=>speak(ex[+b.dataset.i][0]))
   $('sorbox').innerHTML=sorOpen?`<iframe src="${SOR+encodeURIComponent(x.w)}" title="英文口說一點通：${esc(x.w)}" loading="lazy"></iframe><small class=fb>看不到積木？<a href="${SOR+encodeURIComponent(x.w)}" target="_blank" rel="noopener">在英文口說一點通開啟「${esc(x.w)}」↗</a></small>`:''
   $('sorBtn').classList.toggle('on',sorOpen)
