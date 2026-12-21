@@ -596,7 +596,7 @@ const INFN={s:'的複數',p:'的過去式',d:'的過去分詞',i:'的現在分�
 const zh1=w=>{const e=ent(w);if(!e)return '';const lm=e.x&&e.x.match(/(?:^|\/)0:([a-z]+)(?:.*?\/1:([a-z0-9]+))?/);if(lm&&lm[1]!==w&&DATA.D[lm[1]]&&lm[2]){const k=lm[2].split('').find(c=>INFN[c]);if(k)return lm[1]+INFN[k]}if(!e.t)return '';return e.t.split('\n')[0].replace(/^[a-z]+\.\s*/,'').split(/[,，;；]/).slice(0,2).join('、').replace(/\[[^\]]*\]/g,'').trim()}
 const posOf=w=>{const e=ent(w);const m=e&&e.t.match(/^\s*([a-z]+)\./);return m?(POSN[m[1]]||m[1]):''}
 const common=w=>{const e=ent(w);return e&&(e.l||e.f<=6000)}
-const BADW=new Set('fuck fucking fucked fucker fucks shit shitty damn damned bitch bitches ass asses asshole sex sexy sexual porn porno dick dicks cock cocks piss pissed crap bastard hell whore slut boob boobs tits nigger nigga fag rape raped rapist kill killed killer suicide drug drugs cocaine heroin weed beer vodka whisky wine gun guns matt'.split(' '))
+const BADW=new Set('fuck fucking fucked fucker fucks shit shitty damn damned bitch bitches ass asses asshole sex sexy sexual porn porno dick dicks cock cocks piss pissed crap bastard hell whore slut boob boobs tits nigger nigga fag rape raped rapist kill killed killer suicide drug drugs cocaine heroin weed beer vodka whisky wine gun guns matt butt butts scott charlotte'.split(' '))
 const isName=w=>{const e=ent(w);return !e||BADW.has(w)||/子名|人名|姓氏|地名|縮寫|abbr\.|^[A-Z]/.test(e.t||'')}
 const strip=p=>p.map(x=>x.replace(/\d/,''))
 const chip=(w,o={})=>`<span class="chip${o.hl?' hl':''}"><span data-say="${H(w)}" style="cursor:pointer">${o.html||H(w)}</span>${o.zh!==false&&zh1(w)?`<span class=zh>${H(zh1(w))}</span>`:''}${DATA.D[w]&&w!==cur?`<button data-go="${H(w)}" title="變成這個字">↪</button>`:''}</span>`
@@ -635,7 +635,7 @@ function sound(w){
 }
 function graphemes(w){const g=X(w).g;if(!g)return null;return g.split(' ').map(s=>{const i=s.lastIndexOf(':');return [s.slice(0,i),s.slice(i+1)]})}
 function gkeys(w){const gs=graphemes(w),e=ent(w);if(!gs||!e)return null;const st=e.p.map(x=>(x.match(/\d/)||[''])[0]);let j=0
-  return gs.map(([g,p])=>{if(p==='-'||p==='0'||!p)return [g,p,null];const n=p.split('_').length;const k=n===1?((p==='AH'||p==='ER')&&st[j]==='0'?p+'0':p):null;j+=n;return [g,p,k]})}
+  const N=e.p.length;return gs.map(([g,p])=>{if(p==='-'||p==='0'||!p)return [g,p,null];const n=p.split('_').length;let k=null;if(n===1){k=(p==='AH'||p==='ER')&&st[j]==='0'?p+'0':p;if(!VOW.has(p))k+=(j===0?'@i':j===N-1?'@f':'@m')}j+=n;return [g,p,k]})}
 function hlWord(w,key,gr){const gs=gkeys(w);if(!gs)return H(w);let done=false;return gs.map(([g,p,k])=>{if(!done&&k===key&&g===gr){done=true;return `<mark>${H(g)}</mark>`}return H(g)}).join('')}
 function spell(w){
   const gs=graphemes(w);const e=ent(w);const st=e.p.map(x=>(x.match(/\d/)||[''])[0])
@@ -652,7 +652,8 @@ function spell(w){
     const alts=Object.entries(m).map(([gg,ws])=>[gg,ws.filter(x=>!isName(x)&&common(x))]).filter(([gg,ws])=>gg!==g&&ws.length>=2).sort((a,b)=>ent(a[1][0]).f-ent(b[1][0]).f).slice(0,6)
     if(!alts.length)return
     const exs=alts.map(a=>a[1][0])
-    out+=br(`和 ${H(w)} 裡的 ${H(g)} 同一個音的其他拼法`,'例字中標色的字母就是這個音；點左邊的拼法，看例字的注音積木',`<div style="margin-bottom:6px">${cmpBtn(exs)}</div><table><tr><th>拼法</th><th>例字</th></tr>${[[g,(m[g]||[]).filter(x=>x!==w&&!isName(x))],...alts].map(([gg,ws],i)=>`<tr${i===0?' class=me':''}><td><button class="blk gr" style="font-size:16px;display:inline-flex" data-row="${H(ws.slice(0,4).join(' '))}" title="看這些例字的注音積木">${H(gg)}<small>🧱 積木</small></button></td><td>${ws.slice(0,4).map(x=>chip(x,{html:hlWord(x,p,gg),zh:false})).join(' ')}</td></tr>`).join('')}</table>`)})
+    const POSL={'@i':'（在字首）','@f':'（在字尾）','@m':'（在字中）'}[p.slice(-2)]||''
+    out+=br(`和 ${H(w)} 裡${POSL}的 ${H(g)} 同一個音的其他拼法`,'例字中標色的字母就是這個音；點左邊的拼法，看例字的注音積木',`<div style="margin-bottom:6px">${cmpBtn(exs)}</div><table><tr><th>拼法</th><th>例字</th></tr>${[[g,(m[g]||[]).filter(x=>x!==w&&!isName(x))],...alts].map(([gg,ws],i)=>`<tr${i===0?' class=me':''}><td><button class="blk gr" style="font-size:16px;display:inline-flex" data-row="${H(ws.slice(0,4).join(' '))}" title="看這些例字的注音積木">${H(gg)}<small>🧱 積木</small></button></td><td>${ws.slice(0,4).map(x=>chip(x,{html:hlWord(x,p,gg),zh:false})).join(' ')}</td></tr>`).join('')}</table>`)})
   return out
 }
 const SHIFT={record:['REcord 名詞 紀錄','reCORD 動詞 記錄'],present:['PREsent 名詞 禮物','preSENT 動詞 呈現'],object:['OBject 名詞 物體','obJECT 動詞 反對'],project:['PROject 名詞 計畫','proJECT 動詞 投射'],produce:['PROduce 名詞 農產品','proDUCE 動詞 生產'],permit:['PERmit 名詞 許可證','perMIT 動詞 允許'],contract:['CONtract 名詞 合約','conTRACT 動詞 收縮'],desert:['DEsert 名詞 沙漠','deSERT 動詞 拋棄'],increase:['INcrease 名詞 增加','inCREASE 動詞 增加'],decrease:['DEcrease 名詞 減少','deCREASE 動詞 減少'],export:['EXport 名詞 出口','exPORT 動詞 出口'],import:['IMport 名詞 進口','imPORT 動詞 進口'],insult:['INsult 名詞 侮辱','inSULT 動詞 侮辱'],progress:['PROgress 名詞 進步','proGRESS 動詞 進展'],rebel:['REbel 名詞 叛逆者','reBEL 動詞 反抗'],subject:['SUBject 名詞 科目','subJECT 動詞 使服從'],conduct:['CONduct 名詞 行為','conDUCT 動詞 進行'],conflict:['CONflict 名詞 衝突','conFLICT 動詞 衝突'],contest:['CONtest 名詞 比賽','conTEST 動詞 爭奪'],protest:['PROtest 名詞 抗議','proTEST 動詞 抗議'],address:['ADdress 名詞 地址（美）','adDRESS 動詞 演說、處理'],suspect:['SUSpect 名詞 嫌疑犯','susPECT 動詞 懷疑'],refund:['REfund 名詞 退款','reFUND 動詞 退還']}
