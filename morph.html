@@ -595,7 +595,9 @@ const say=t=>{try{speak(t)}catch(e){try{const u=new SpeechSynthesisUtterance(t);
 const ent=w=>{const d=DATA.D[w];return d?{p:d[0].split(' '),t:d[1],x:d[2],l:d[3],f:d[4]}:null}
 const X=w=>DATA.X[w]||{}
 const INFN={s:'的複數',p:'的過去式',d:'的過去分詞',i:'的現在分詞',3:'的第三人稱單數',r:'的比較級',t:'的最高級'}
-const zh1=w=>{const e=ent(w);if(!e)return '';const lm=e.x&&e.x.match(/(?:^|\/)0:([a-z]+)(?:.*?\/1:([a-z0-9]+))?/);if(lm&&lm[1]!==w&&DATA.D[lm[1]]&&lm[2]){const k=lm[2].split('').find(c=>INFN[c]);if(k)return lm[1]+INFN[k]}if(!e.t)return '';return e.t.split('\n')[0].replace(/^[a-z]+\.\s*/,'').split(/[,，;；]/).slice(0,2).join('、').replace(/\[[^\]]*\]/g,'').trim()}
+let INV=null
+function buildInv(){INV={};for(const L in DATA.D){const x=DATA.D[L][2];if(!x)continue;for(const s of x.split('/')){const i=s.indexOf(':');const k=s.slice(0,i),f=s.slice(i+1);if('pdi3srt'.includes(k)&&k.length===1&&/^[a-z]+$/.test(f)&&f!==L&&!INV[f])INV[f]=[L,k]}}}
+const zh1=w=>{const e=ent(w);if(!e)return '';if(!INV)buildInv();const iv=INV[w];if(iv&&DATA.D[iv[0]]&&((DATA.D[iv[0]][3]&&!e.l)||!(e.t||'').split('\n').some(L=>(/^\s*[a-z]+\.\s/.test(L)&&!/^\s*abbr\./.test(L))&&!/的(過去|複數|現在分詞|第三人稱|比較級|最高級)/.test(L))))return iv[0]+INFN[iv[1]];const L=(e.t||'').split('\n').find(L=>(/^\s*[a-z]+\.\s/.test(L)&&!/^\s*abbr\./.test(L)));if(!L)return iv?iv[0]+INFN[iv[1]]:'';return L.replace(/^\s*[a-z]+\.\s*/,'').split(/[,，;；]/).slice(0,2).join('、').replace(/\[[^\]]*\]/g,'').trim()}
 const posOf=w=>{const e=ent(w);const m=e&&e.t.match(/^\s*([a-z]+)\./);return m?(POSN[m[1]]||m[1]):''}
 const common=w=>{const e=ent(w);return e&&(e.l||e.f<=6000)}
 const BADW=new Set('fuck fucking fucked fucker fucks shit shitty damn damned bitch bitches ass asses asshole sex sexy sexual porn porno dick dicks cock cocks piss pissed crap bastard hell whore slut boob boobs tits nigger nigga fag rape raped rapist kill killed killer suicide drug drugs cocaine heroin weed beer vodka whisky wine gun guns matt butt butts scott charlotte'.split(' '))
@@ -711,7 +713,7 @@ function root(w){
   out+=br('字尾變形蟲',`在 ${H(base)} 後面加字尾`,chips(sw))
   return out
 }
-function lemmaOf(w){const e=ent(w);const m=e&&e.x.match(/(?:^|\/)0:([^/]+)/);return m&&DATA.D[m[1]]?m[1]:null}
+function lemmaOf(w){const e=ent(w);const m=e&&e.x.match(/(?:^|\/)0:([^/]+)/);if(m&&DATA.D[m[1]]&&m[1]!==w)return m[1];if(!INV)buildInv();const iv=INV[w];return iv&&DATA.D[iv[0]]?iv[0]:null}
 function fam(w){
   let base=w;const x=X(w)
   if(x.m){const b=x.m.find(y=>y[1]==='B');if(b)base=b[0]}else{const l=lemmaOf(w);if(l)base=l}
@@ -750,7 +752,7 @@ function gram(w){
 }
 function mean(w){
   const e=ent(w),x=X(w);let out=''
-  const lines=(e.t||'').split('\n').filter(L=>/^\s*[a-z]+\.\s/.test(L))
+  const lines=(e.t||'').split('\n').filter(L=>(/^\s*[a-z]+\.\s/.test(L)&&!/^\s*abbr\./.test(L)))
   out+=br('一字多義','同一個字，不同詞性、不同意思',lines.map(L=>{const m=L.match(/^\s*([a-z]+)\.\s*(.*)$/);return `<div class=sent><div>${m?`<span class=pos>${H(POSN[m[1]]||m[1])}</span>${H(m[2])}`:H(L)}</div></div>`}).join(''))
   if(x.ch)out+=br('語塊搭配','常和它一起出現的字',`<div class=chips>${x.ch.map(c=>`<span class=chip data-say="${H(c)}" style="cursor:pointer;padding-right:12px">🔊 ${H(c)}</span>`).join('')}</div>`)
   if(x.gl||x.hy||x.ho){out+=br('語義拆解','用英英定義看概念特徵',`${x.gl?`<p class=tip>📖 <i>${H(x.gl)}</i> <button class=sbtn data-say="${H(x.gl)}">🔊</button><br><span class=gz>中譯：${H(x.gz||zh1(w))}</span></p>`:''}${x.hy?`<p><b>上位概念</b>（更大的類別）${x.hy.map(y=>chip(y)).join(' ')}</p>`:''}${x.ho?`<p><b>下位概念</b>（更具體的例子）</p>${chips(x.ho)}`:''}`)}
