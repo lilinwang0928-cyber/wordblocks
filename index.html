@@ -637,7 +637,7 @@ function renderAll(loadingAI){
       <button class="icon" id="sayWS">🐢 慢速</button>
       <button class="icon rec" id="recW">🎙️ 錄音跟讀</button>
       <button class="icon" id="playRec" disabled>▶️ 聽我的錄音</button>
-      ${MORPH[w]||MORPH[L]?`<a class="blobBtn sm" href="morph.html#${encodeURIComponent(MORPH[w]?w:L)}" title="看 ${esc(MORPH[w]||MORPH[L])} 的單字家族"><span class="blobFace">•ᴗ•</span><span class="blobTxt">${esc(MORPH[w]||MORPH[L])} 的字族變形</span></a>`:""}
+      ${`<a class="blobBtn sm" href="morph.html#${encodeURIComponent(w)}" title="到單字變形記的八大探索館拆解 ${esc(w)}"><span class="blobFace">•ᴗ•</span><span class="blobTxt">變形記拆解 ${esc(w)}</span></a>`}
     </div>
     <div class="meaning">${esc(meaning)}</div>
     ${formsHtml?`<div class="forms">${formsHtml}</div>`:''}
