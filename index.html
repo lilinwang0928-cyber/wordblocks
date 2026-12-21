@@ -427,19 +427,19 @@ function zhCore(L){
   return (line.split(/[,，;；]/)[0]||'').replace(/[（(].*?[）)]/g,'').replace(/\.\.\.|…/g,'').trim() || L;
 }
 const TPL={
-  n:[['We talked about the {w} in class today.','我們今天在課堂上談到了{z}。'],['Do you know what {a} {w} is?','你知道{z}是什麼嗎？'],['I saw a picture of the {w} in a book.','我在一本書裡看到{z}的圖片。'],['My teacher told us a story about the {w}.','老師給我們講了一個關於{z}的故事。'],['Have you ever heard of the {w}?','你聽過{z}嗎？'],['Let\'s learn more about the {w}.','我們來多了解{z}吧。'],['The {w} in the picture is very interesting.','圖片裡的{z}很有趣。']],
-  v:[['I want to learn how to {w}.','我想學怎麼{z}。'],['It is not easy to {w} every day.','每天都要{z}並不容易。'],["Let's {w} together after school.",'放學後我們一起{z}吧。'],['She tried to {w}, and she did it.','她試著{z}，而且做到了。'],['Do you know how to {w}?','你知道怎麼{z}嗎？'],['We need to {w} now.','我們現在需要{z}。'],['He wants to {w} this weekend.','他這個週末想{z}。']],
-  a:[['The new teacher is very {w}.','新老師很{z}。'],['I think this story is {w}.','我覺得這個故事很{z}。'],['Why do you look so {w} today?','你今天為什麼看起來這麼{z}？'],['Her new bag looks {w}.','她的新包包看起來很{z}。'],['Everyone said the movie was {w}.','大家都說那部電影很{z}。'],['I feel {w} today.','我今天覺得很{z}。']],
-  ad:[['She finished the work {w}.','她{z}完成了工作。'],['He spoke {w} to the class.','他{z}對全班說話。'],['Please do it {w} next time.','下次請{z}做。'],['They walked home {w}.','他們{z}走路回家。'],['Read the story {w}.','{z}讀這個故事。'],['The children answered {w}.','孩子們{z}回答。']],
-  x:[['The word "{w}" is in our textbook.','「{w}」這個字在我們的課本裡。'],['Can you use "{w}" in a sentence?','你能用「{w}」造句嗎？'],['I learned the word "{w}" today.','我今天學了「{w}」這個字。'],['Please write the word "{w}" on the board.','請把「{w}」寫在黑板上。'],['How do you say "{w}" in Chinese?','「{w}」的中文怎麼說？'],['The teacher read the word "{w}" aloud.','老師把「{w}」唸出來。']]
+  n:[['We talked about the {w} in class today.','我們今天在課堂上談到了{z}。'],['Do you know what {a} {w} is?','你知道{z}是什麼嗎？'],['I saw a picture of the {w} in a book.','我在一本書裡看到{z}的圖片。'],['My teacher told us a story about the {w}.','老師給我們講了一個關於{z}的故事。'],['Have you ever heard of the {w}?','你聽過{z}嗎？'],['Let\'s learn more about the {w}.','我們來多了解{z}吧。'],['The {w} in the picture is very interesting.','圖片裡的{z}很有趣。'],['Can you draw a picture of the {w}?','你可以畫一張{z}的圖嗎？'],['We read a short story about the {w}.','我們讀了一篇關於{z}的短文。'],['My little brother asked me about the {w}.','我弟弟問了我關於{z}的事。']],
+  v:[['I want to learn how to {w}.','我想學怎麼{z}。'],['It is not easy to {w} every day.','每天都要{z}並不容易。'],["Let's {w} together after school.",'放學後我們一起{z}吧。'],['She tried to {w}, and she did it.','她試著{z}，而且做到了。'],['Do you know how to {w}?','你知道怎麼{z}嗎？'],['We need to {w} now.','我們現在需要{z}。'],['He wants to {w} this weekend.','他這個週末想{z}。'],['It is fun to {w} with friends.','和朋友一起{z}很有趣。'],['I will try to {w} tomorrow.','我明天會試著{z}。'],['Please don\'t forget to {w}.','請別忘了{z}。']],
+  a:[['The new teacher is very {w}.','新老師很{z}。'],['I think this story is {w}.','我覺得這個故事很{z}。'],['Why do you look so {w} today?','你今天為什麼看起來這麼{z}？'],['Her new bag looks {w}.','她的新包包看起來很{z}。'],['Everyone said the movie was {w}.','大家都說那部電影很{z}。'],['I feel {w} today.','我今天覺得很{z}。'],['The old house looks {w}.','那棟老房子看起來很{z}。'],['This is a very {w} idea.','這是個很{z}的想法。'],['My teacher is always {w}.','我的老師總是很{z}。']],
+  ad:[['She finished the work {w}.','她{z}完成了工作。'],['He spoke {w} to the class.','他{z}對全班說話。'],['Please do it {w} next time.','下次請{z}做。'],['They walked home {w}.','他們{z}走路回家。'],['Read the story {w}.','{z}讀這個故事。'],['The children answered {w}.','孩子們{z}回答。'],['He opened the door {w}.','他{z}打開了門。'],['The bird sang {w} in the tree.','鳥兒在樹上{z}唱歌。'],['Please speak {w} in class.','上課時請{z}說話。']],
+  x:[['The word "{w}" is in our textbook.','「{w}」這個字在我們的課本裡。'],['Can you use "{w}" in a sentence?','你能用「{w}」造句嗎？'],['I learned the word "{w}" today.','我今天學了「{w}」這個字。'],['Please write the word "{w}" on the board.','請把「{w}」寫在黑板上。'],['How do you say "{w}" in Chinese?','「{w}」的中文怎麼說？'],['The teacher read the word "{w}" aloud.','老師把「{w}」唸出來。'],['Look up "{w}" in the dictionary.','在字典裡查「{w}」。'],['Say "{w}" three times.','把「{w}」唸三遍。'],['The word "{w}" is on the card.','「{w}」這個字在卡片上。']]
 };
 function tplSents(){
   const p = posOf(cur.lemma); const w = (p==='n'||p==='v'||p==='a'||p==='ad')? cur.lemma : cur.word;
   const z = zhCore(cur.lemma); const art = /^[aeiou]/.test(w)? 'an':'a';
   return shuffle((TPL[p]||TPL.x).slice()).map(([en,zh])=>({en:en.replace('{a}',art).replace('{w}',w), zh:zh.replace('{z}',z).replace('{w}',w), answer:w}));
 }
-// 克漏字：每個單字隨機 6 題（內建例句優先，不足再用句型模板）
-const QN=6;
+// 克漏字：每個單字隨機 9 題（內建例句優先，不足再用句型模板）
+const QN=9;
 function quizSents(){
   const seen=new Set(), out=[];
   const add=s=>{ if(out.length<QN && !seen.has(s.en)){ seen.add(s.en); out.push(s); } };
@@ -504,7 +504,7 @@ function renderAll(loadingAI){
   </section>
 
   <section class="card">
-    <h2><span class="num">3</span>克漏字選擇題 <small class="muted" style="font-weight:400;font-size:.85rem">每個單字隨機 6 題，選出最適合填入空格的字</small>
+    <h2><span class="num">3</span>克漏字選擇題 <small class="muted" style="font-weight:400;font-size:.85rem">每個單字隨機 9 題，選出最適合填入空格的字</small>
       <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
         <button class="pill" id="mixQ">🧩 綜合挑戰（最近查過的字）</button>
       </span></h2>
@@ -624,7 +624,7 @@ function buildQuiz(mode){
       <div class="opts">${q.opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
       <div class="fb"></div></div>`).join('') +
     `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px"><span class="score" id="score">得分：0 / ${qs.length}</span>
-     <button class="btn light" id="redo">🔁 ${mode==='one'?'再來隨機 6 題':'重新作答'}</button></div>`;
+     <button class="btn light" id="redo">🔁 ${mode==='one'?'再來隨機 9 題':'重新作答'}</button></div>`;
   box.querySelectorAll('.q').forEach(qEl=>{
     const q=qs[+qEl.dataset.i];
     // 作答前：空格唸成 blank；作答後：唸完整句子
