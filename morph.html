@@ -85,6 +85,9 @@
 .exsep{margin:30px 0 0;font-size:20px;color:#173b47;border-top:2px dashed #dfe5e6;padding-top:18px}
 
 .exsep+nav>div>h1{display:none}
+
+#ex2 .sorx iframe{display:block;width:100%;height:440px;border:1.5px solid #c5dcf4;border-radius:16px;margin-top:8px;background:#f8fafc}#ex2 .sorx small{display:block;margin-top:4px;font-size:12.5px;color:#55687b}#ex2 .sorx a{color:#5642bc}#ex2 .core .ipa:empty{display:none}
+@media(max-width:760px){#ex2 .sorx iframe{height:500px}}
 </style>
 <header><b class=row><span class=logo>•ᴗ•</span>SoR 英文探索室</b><a href="./">← 回單字練習室</a></header>
 <main><nav><div><h1>單字變形記</h1><p class=muted id=sub></p></div><div class=tabs><button id=free class=on>自由變形</button><button id=game>字義挑戰</button></div></nav>
@@ -591,10 +594,11 @@ const INFN={s:'的複數',p:'的過去式',d:'的過去分詞',i:'的現在分�
 const zh1=w=>{const e=ent(w);if(!e)return '';const lm=e.x&&e.x.match(/(?:^|\/)0:([a-z]+)(?:.*?\/1:([a-z0-9]+))?/);if(lm&&lm[1]!==w&&DATA.D[lm[1]]&&lm[2]){const k=lm[2].split('').find(c=>INFN[c]);if(k)return lm[1]+INFN[k]}if(!e.t)return '';return e.t.split('\n')[0].replace(/^[a-z]+\.\s*/,'').split(/[,，;；]/).slice(0,2).join('、').replace(/\[[^\]]*\]/g,'').trim()}
 const posOf=w=>{const e=ent(w);const m=e&&e.t.match(/^\s*([a-z]+)\./);return m?(POSN[m[1]]||m[1]):''}
 const common=w=>{const e=ent(w);return e&&(e.l||e.f<=6000)}
-const isName=w=>{const e=ent(w);return !e||/子名|人名|姓氏|地名|縮寫|abbr\.|^[A-Z]/.test(e.t||'')}
+const BADW=new Set('fuck fucking fucked fucker fucks shit shitty damn damned bitch bitches ass asses asshole sex sexy sexual porn porno dick dicks cock cocks piss pissed crap bastard hell whore slut boob boobs tits nigger nigga fag rape raped rapist kill killed killer suicide drug drugs cocaine heroin weed beer vodka whisky wine gun guns matt'.split(' '))
+const isName=w=>{const e=ent(w);return !e||BADW.has(w)||/子名|人名|姓氏|地名|縮寫|abbr\.|^[A-Z]/.test(e.t||'')}
 const strip=p=>p.map(x=>x.replace(/\d/,''))
 const chip=(w,o={})=>`<span class="chip${o.hl?' hl':''}"><span data-say="${H(w)}" style="cursor:pointer">${o.html||H(w)}</span>${o.zh!==false&&zh1(w)?`<span class=zh>${H(zh1(w))}</span>`:''}${DATA.D[w]&&w!==cur?`<button data-go="${H(w)}" title="變成這個字">↪</button>`:''}</span>`
-const chips=(ws,o)=>ws.length?`<div class=chips>${ws.map(w=>chip(w,o)).join('')}</div>`:`<p class=none>這一枝還沒長出單字。</p>`
+const chips=(ws,o)=>(ws=ws.filter(x=>!BADW.has(x))).length?`<div class=chips>${ws.map(w=>chip(w,o)).join('')}</div>`:`<p class=none>這一枝還沒長出單字。</p>`
 const br=(t,em,body)=>`<div class=br><h4>${t}${em?`<em>${em}</em>`:''}</h4>${body}</div>`
 function ipaOf(w){const e=ent(w);return e?'/'+e.p.map(x=>{const m=x.match(/^([A-Z]+)(\d?)$/);return (m[2]==='1'?'ˈ':m[2]==='2'?'ˌ':'')+ipa1(m[1],m[2])}).join('')+'/':''}
 function buildIdx(){
@@ -608,22 +612,23 @@ function buildIdx(){
 const uniq=(a,ex)=>[...new Set(a)].filter(w=>!ex.has(w))
 function sound(w){
   const e=ent(w);const p=strip(e.p),st=e.p.map(x=>(x.match(/\d/)||[''])[0]);const k=p.join(' ')
-  let out=br('拆音素','共 '+p.length+' 個音素，點積木聽整個字',`<div class=blocks>${p.map((x,i)=>`<span class="blk ph" data-say="${H(w)}">${H(ipa1(x,st[i]))}<small>${VOW.has(x)?'母音':'子音'}</small></span>`).join('')}</div>`)
+  let out=br('拆音素','依英文口說一點通的注音積木，一塊積木就是一個音',sorBox(w))+`<div id=cmpBox></div>`
   if(!idx)buildIdx()
   const same=(idx.key.get(k)||[]).filter(x=>x!==w)
   const ex=new Set([w,...same]);const lim=a=>a.slice(0,12)
+  const B=(t,em,ws)=>br(t,em,chips(ws)+`<div style="margin-top:6px">${cmpBtn(ws)}</div>`)
   const wild=i=>{const q=[...p];q[i]='*';return (idx.wild.get(i+'|'+q.join(' '))||[])}
   if(p.length<=8){
     const vi=p.map((x,i)=>VOW.has(x)?i:-1).filter(i=>i>=0)
-    out+=br('換首音','只換第一個音 /'+ipa1(p[0],st[0])+'/',chips(lim(uniq(wild(0),ex))))
-    out+=br('換母音','只換母音，其他音不動',chips(lim(uniq(vi.flatMap(wild),ex))))
-    out+=br('換尾音','只換最後一個音 /'+ipa1(p.at(-1),st.at(-1))+'/',chips(lim(uniq(p.length>1?wild(p.length-1):[],ex))))
-    out+=br('加一個音','多一個音，變成新字',chips(lim(uniq(idx.del.get(k)||[],ex))))
+    out+=B('換首音','只換第一塊積木',lim(uniq(wild(0),ex)))
+    out+=B('換母音','只換母音積木，其他不動',lim(uniq(vi.flatMap(wild),ex)))
+    out+=B('換尾音','只換最後一塊積木',lim(uniq(p.length>1?wild(p.length-1):[],ex)))
+    out+=B('加一個音','多一塊積木，變成新字',lim(uniq(idx.del.get(k)||[],ex)))
     const dl=[];p.forEach((_,i)=>{const r=[...p];r.splice(i,1);dl.push(...(idx.key.get(r.join(' '))||[]))})
-    out+=br('減一個音','拿掉一個音，剩下的也是字',chips(lim(uniq(dl,ex))))
-    out+=br('音素重組','同樣的音，換個順序',chips(lim(uniq(idx.bag.get([...p].sort().join(' '))||[],ex).filter(x=>strip(ent(x).p).join(' ')!==k))))
+    out+=B('減一個音','拿掉一塊積木，剩下的也是字',lim(uniq(dl,ex)))
+    out+=B('音素重組','同樣的積木，換個順序',(lim(uniq(idx.bag.get([...p].sort().join(' '))||[],ex).filter(x=>strip(ent(x).p).join(' ')!==k))))
   }else out+=`<p class=tip>這個字有 ${p.length} 個音素，比較長；換音遊戲先用短一點的字玩，例如 cat、ship、smile。</p>`
-  if(same.length)out+=br('同音不同字','聲音一樣，拼法不同',chips(same.slice(0,8)))
+  if(same.length)out+=B('同音不同字','聲音一樣，拼法不同',same.slice(0,8))
   return out
 }
 function graphemes(w){const g=X(w).g;if(!g)return null;return g.split(' ').map(s=>{const i=s.lastIndexOf(':');return [s.slice(0,i),s.slice(i+1)]})}
@@ -632,17 +637,18 @@ function spell(w){
   const gs=graphemes(w);const e=ent(w);const st=e.p.map(x=>(x.match(/\d/)||[''])[0])
   if(!gs)return `<p class=none>這個字的拼字比較特別，暫時拆不出字素，先到其他館看看。</p>`
   let j=0;const show=gs.filter(([g])=>g)
-  let out=br('拆字素','橘色是字素（拼字），下面藍色是它發的音；灰色虛線是不發音的字母',`<div class=blocks>${show.map(([g,p])=>{if(p==='-')return `<span class="blk gr sil" data-say="${H(w)}">${H(g)}<small>不發音</small></span>`;const ps=p.split('_');const s=ps.map(x=>{const r=ipa1(x,st[j]);j++;return r}).join('');return `<span class="blk gr" data-say="${H(w)}">${H(g)}<small style="color:var(--ph)">/${H(s)}/</small></span>`}).join('')}</div>`)
+  let out=br('拆字素','橘色是字素（拼字）；灰色虛線是不發音的字母。每個字素的聲音看下面的注音積木',`<div class=blocks>${show.map(([g,p])=>p==='-'?`<span class="blk gr sil" data-say="${H(w)}">${H(g)}<small>不發音</small></span>`:`<span class="blk gr" data-say="${H(w)}">${H(g)}<small>${p.includes('_')?'兩個音':'一個音'}</small></span>`).join('')}</div>`+sorBox(w))
   const notes=[]
-  gs.forEach(([g,p])=>{if(g.length>=2&&p!=='-'&&!p.includes('_')){if(g[0]===g[1])notes.push(`<b>${H(g)}</b> 兩個字母只發一個 /${H(ipa1(p,''))}/`);else notes.push(`<b>${H(g)}</b> 幾個字母合起來發一個 /${H(ipa1(p,''))}/`)}
-    if(p.includes('_'))notes.push(`<b>${H(g)}</b> 一個字母發兩個音 /${p.split('_').map(x=>ipa1(x,'')).join('')}/`)
+  gs.forEach(([g,p])=>{if(g.length>=2&&p!=='-'&&!p.includes('_')){if(g[0]===g[1])notes.push(`<b>${H(g)}</b> 兩個字母只發一個音`);else notes.push(`<b>${H(g)}</b> 幾個字母合起來發一個音`)}
+    if(p.includes('_'))notes.push(`<b>${H(g)}</b> 一個字母發兩個音`)
     if(p==='-')notes.push(`<b>${H(g)}</b> 不發音${g==='e'?'，常讓前面的母音唸長音（魔法 e）':''}`)})
   if(notes.length)out+=`<div class=tip>${[...new Set(notes)].join('；')}。</div>`
   const seen=new Set()
   gs.forEach(([g,p])=>{if(!p||p==='-'||p==='0'||p.includes('_')||seen.has(p))return;seen.add(p);const m=DATA.PG[p];if(!m)return
     const alts=Object.entries(m).map(([gg,ws])=>[gg,ws.filter(x=>!isName(x)&&common(x))]).filter(([gg,ws])=>gg!==g&&ws.length>=2).sort((a,b)=>ent(a[1][0]).f-ent(b[1][0]).f).slice(0,6)
     if(!alts.length)return
-    out+=br(`/${H(ipa1(p,''))}/ 的其他拼法`,`這個字用 <b>${H(g)}</b>，還可以這樣拼`.replace(/<\/?b>/g,''),`<table><tr><th>拼法</th><th>例字</th></tr>${[[g,(m[g]||[]).filter(x=>x!==w)],...alts].map(([gg,ws],i)=>`<tr${i===0?' class=me':''}><td><span class="blk gr" style="font-size:16px;display:inline-flex">${H(gg)}</span></td><td>${ws.slice(0,4).map(x=>chip(x,{html:hlWord(x,p,gg),zh:false})).join(' ')}</td></tr>`).join('')}</table>`)})
+    const exs=alts.map(a=>a[1][0])
+    out+=br(`和 ${H(w)} 裡的 ${H(g)} 同一個音的其他拼法`,'例字中標色的字母就是這個音',`<div style="margin-bottom:6px">${cmpBtn(exs)}</div><table><tr><th>拼法</th><th>例字</th></tr>${[[g,(m[g]||[]).filter(x=>x!==w&&!isName(x))],...alts].map(([gg,ws],i)=>`<tr${i===0?' class=me':''}><td><span class="blk gr" style="font-size:16px;display:inline-flex">${H(gg)}</span></td><td>${ws.slice(0,4).map(x=>chip(x,{html:hlWord(x,p,gg),zh:false})).join(' ')}</td></tr>`).join('')}</table>`)})
   return out
 }
 const SHIFT={record:['REcord 名詞 紀錄','reCORD 動詞 記錄'],present:['PREsent 名詞 禮物','preSENT 動詞 呈現'],object:['OBject 名詞 物體','obJECT 動詞 反對'],project:['PROject 名詞 計畫','proJECT 動詞 投射'],produce:['PROduce 名詞 農產品','proDUCE 動詞 生產'],permit:['PERmit 名詞 許可證','perMIT 動詞 允許'],contract:['CONtract 名詞 合約','conTRACT 動詞 收縮'],desert:['DEsert 名詞 沙漠','deSERT 動詞 拋棄'],increase:['INcrease 名詞 增加','inCREASE 動詞 增加'],decrease:['DEcrease 名詞 減少','deCREASE 動詞 減少'],export:['EXport 名詞 出口','exPORT 動詞 出口'],import:['IMport 名詞 進口','imPORT 動詞 進口'],insult:['INsult 名詞 侮辱','inSULT 動詞 侮辱'],progress:['PROgress 名詞 進步','proGRESS 動詞 進展'],rebel:['REbel 名詞 叛逆者','reBEL 動詞 反抗'],subject:['SUBject 名詞 科目','subJECT 動詞 使服從'],conduct:['CONduct 名詞 行為','conDUCT 動詞 進行'],conflict:['CONflict 名詞 衝突','conFLICT 動詞 衝突'],contest:['CONtest 名詞 比賽','conTEST 動詞 爭奪'],protest:['PROtest 名詞 抗議','proTEST 動詞 抗議'],address:['ADdress 名詞 地址（美）','adDRESS 動詞 演說、處理'],suspect:['SUSpect 名詞 嫌疑犯','susPECT 動詞 懷疑'],refund:['REfund 名詞 退款','reFUND 動詞 退還']}
@@ -651,7 +657,7 @@ function syll(w){
   const x=X(w);if(!x.s)return `<p class=none>暫時拆不出音節。</p>`
   const s=x.s.split('·'),st=(x.st||'').split('')
   let out=br('拆音節',`共 ${s.length} 個音節，深色車廂是重音`,`<div class=blocks>${s.map((y,i)=>`<span class="blk sy${st[i]==='1'?' st':''}" data-say="${H(w)}">${H(st[i]==='1'?y.toUpperCase():y)}<small>${st[i]==='1'?'重音':st[i]==='2'?'次重音':'輕'}</small></span>`).join('<span class=plus>·</span>')}</div>
-  <p class=tip>節奏：${s.map((y,i)=>st[i]==='1'?'●':'○').join(' ')}　拍手唸：${s.map((y,i)=>st[i]==='1'?'<b>'+H(y.toUpperCase())+'</b>':H(y)).join('・')}　<button class=sbtn data-slow="${H(w)}">🐢 慢慢唸</button></p>`)
+  ${sorBox(w,'注音積木：')}<p class=tip>節奏：${s.map((y,i)=>st[i]==='1'?'●':'○').join(' ')}　拍手唸：${s.map((y,i)=>st[i]==='1'?'<b>'+H(y.toUpperCase())+'</b>':H(y)).join('・')}　<button class=sbtn data-slow="${H(w)}">🐢 慢慢唸</button></p>`)
   if(s.length>1){
     sylAns=[];const sh=s.map((y,i)=>[y,i]).sort(()=>Math.random()-.5);if(sh.every((v,i)=>v[1]===i))sh.reverse()
     out+=br('音節拼回去','依順序點音節車廂，把單字組回來',`<div class=game id=sgame>${sh.map(([y,i])=>`<button class="blk sy" data-syl="${i}">${H(y)}</button>`).join('')}<div class=ans id=sans><span class=none>點上面的車廂…</span></div></div>`)
@@ -745,6 +751,9 @@ function mean(w){
   if(x.ex)out+=br('情境例句','',x.ex.map(([en,zh])=>`<div class=sent><button class=sbtn data-say="${H(en)}">🔊</button><div>${H(en).replace(new RegExp('\\b('+w+')\\b','i'),'<b>$1</b>')}<small>${H(zh)}</small></div></div>`).join(''))
   return out
 }
+const SORU='https://sor-tone.web.app/?s='
+function sorBox(text,note){const u=SORU+encodeURIComponent(text);return `<div class=sorx><iframe src="${u}" title="英文口說一點通：${H(text)}" loading=lazy></iframe><small>${note||''}看不到積木？<a href="${u}" target=_blank rel=noopener>到英文口說一點通看 ${H(text)} ↗</a></small></div>`}
+function cmpBtn(ws){return ws.length?`<button class=sbtn data-cmp="${H([cur,...ws.slice(0,5)].join(' '))}">🧱 用注音積木比一比</button>`:''}
 const FN={sound,spell,syll,root,fam,comp,gram,mean}
 function drawHall(){
   const h=HALLS.find(a=>a[0]===hall);const P=E('exPanel')
@@ -760,7 +769,7 @@ function go(w,push=true){
   E('exMsg').textContent='';cur=w;E('exIn').value=w
   if(push){trail=trail.filter(y=>y!==w);trail.push(w);trail=trail.slice(-8)}
   E('exTrail').innerHTML=trail.length>1?'變形足跡：'+trail.map(y=>`<button data-go="${y}"${y===w?' style="border-color:#6852c6"':''}>${y}</button>`).join('→'):''
-  E('exWord').textContent=w;E('exIpa').textContent=ipaOf(w);E('exZh').textContent=zh1(w)
+  E('exWord').textContent=w;E('exIpa').innerHTML='';E('exZh').textContent=zh1(w)
   const b=E('exBlob');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')
   drawHall()
 }
@@ -769,7 +778,7 @@ function init(){
   box.innerHTML=`<div class=exhead><div><h1>單字變形記 <small>2.0</small></h1><p class=motto>拆得開，拼得回；聽得見，唸得出；看得懂，變得通；學一字，識一家。</p></div></div>
   <div class=exbar><input id=exIn type=search placeholder="輸入一個英文單字，例如 unhappiness" aria-label="輸入英文單字" autocomplete=off spellcheck=false><button class=go id=exGo>🦠 變形！</button></div>
   <div class=msg id=exMsg aria-live=polite></div><div class=trail id=exTrail></div>
-  <div class=legend><span class=u-ph>音素：最小的聲音</span><span class=u-gr>字素：寫出聲音的字母</span><span class=u-sy>音節：一拍一拍的節奏</span><span class=u-mo>語素：有意思的最小單位</span></div>
+  <div class=legend><span class=u-ph>音素：最小的聲音（看注音積木）</span><span class=u-gr>字素：寫出聲音的字母</span><span class=u-sy>音節：一拍一拍的節奏</span><span class=u-mo>語素：有意思的最小單位</span></div>
   <div class=ring>${HALLS.slice(0,3).map(hb).join('')}<div class=blob id=exBlob><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden=true><defs><linearGradient id=exg x2="0" y2="1"><stop stop-color="#bfeaff"/><stop offset=".6" stop-color="#9fe3d6"/><stop offset="1" stop-color="#6fd3b6"/></linearGradient></defs><path fill="url(#exg)" stroke="#45bfa3" stroke-width="3" d="M24 110 Q18 44 98 40 T210 14 Q292 6 320 50 T388 118 Q404 196 334 210 T214 244 Q132 262 98 220 T24 110Z"/><ellipse cx="104" cy="64" rx="24" ry="9" fill="#fff" opacity=".7" transform="rotate(-16 104 64)"/></svg>
   <div class=core><div class=eyes>•ᴗ•</div><div class=w id=exWord></div><div class=ipa id=exIpa></div><div class=zh id=exZh></div><button id=exSay>🔊 聽單字</button></div></div>${HALLS.slice(3).map(hb).join('')}</div>
   <div class=panel id=exPanel aria-live=polite></div>`
@@ -779,7 +788,8 @@ function init(){
   // 中央變形蟲左右各四館：第 4 館放在左欄第二列
   const halls=[...box.querySelectorAll('.hall')];const pos=[[1,1],[3,1],[1,2],[3,2],[1,3],[3,3],[1,4],[3,4]]
   if(innerWidth>760){box.querySelector('.ring').style.gridTemplateRows='repeat(4,auto)';box.querySelector('.blob').style.gridRow='1/5';halls.forEach((b,i)=>{b.style.gridColumn=pos[i][0];b.style.gridRow=pos[i][1]})}
-  box.addEventListener('click',ev=>{const t=ev.target.closest('[data-go],[data-say],[data-h],[data-slow],[data-syl],[data-reveal],[data-fam]');if(!t)return
+  box.addEventListener('click',ev=>{const t=ev.target.closest('[data-cmp],[data-go],[data-say],[data-h],[data-slow],[data-syl],[data-reveal],[data-fam]');if(!t)return
+    if(t.dataset.cmp){const b=t.closest('.br').querySelector('.cmpx');const html=sorBox(t.dataset.cmp,'比一比：').replace('class=sorx','class="sorx cmpx"');if(b)b.outerHTML=html;else t.insertAdjacentHTML('afterend',html);return}
     if(t.dataset.go){go(t.dataset.go);E('ex2').scrollIntoView({behavior:'smooth'});return}
     if(t.dataset.h){hall=t.dataset.h;drawHall();if(innerWidth<=760)E('exPanel').scrollIntoView({behavior:'smooth',block:'start'});return}
     if(t.dataset.slow){const sp=E('speed');const o=sp.value;sp.value='0.75';say(t.dataset.slow);setTimeout(()=>sp.value=o,300);return}
