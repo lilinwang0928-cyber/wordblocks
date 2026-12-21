@@ -639,7 +639,7 @@ function buildQuiz(mode){
   quizState={qs, done:0, right:0, mode, wrong:[]};
   box.innerHTML = (mode==='mix'?'<p class="note" style="margin-top:0">綜合挑戰：從最近查過的字隨機出題（共 '+qs.length+' 題）。</p>':'') +
     qs.map((q,i)=>`<div class="q" data-i="${i}">
-      <div class="stem"><span class="qplay"><button class="icon qsay" title="播放題目">🔊</button><button class="icon qsay" data-slow="1" title="慢速播放">🐢</button></span>${i+1}. ${esc(q.before)}<span class="blank">＿＿＿</span>${esc(q.after)}</div>
+      <div class="stem"><span class="qplay"><button class="icon qsay" title="播放題目">🔊</button><button class="icon qsay" data-slow="1" title="慢速播放">🐢</button></span>${i+1}. ${esc(q.before)}<span class="blank">&nbsp;</span>${esc(q.after)}</div>
       <div class="opts">${q.opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
       <div class="fb"></div></div>`).join('') +
     `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px"><span class="score" id="score">得分：0 / ${qs.length}</span>
