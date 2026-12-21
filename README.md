@@ -10,6 +10,7 @@
 - 電腦：用 Chrome 或 Edge 打開網址 → 網址列右邊的「安裝」圖示
 
 ## 檔案
-- `index.html`：主程式（單一檔案）
+- `index.html`：單字練習室主程式（單一檔案）
+- `morph.html`：單字變形記（129 組字族、479 個單字；從練習室的變形蟲按鈕進入）
 - `manifest.webmanifest`、`sw.js`：App 設定與離線快取
 - `icons/`：App 圖示
