@@ -739,23 +739,30 @@ function makeQ(s, word, lemma, forms){
     if(qpos==='n' && lp.includes('a') && nx && ['a','an','the','very','my','your','his','her','our','their','its','this','that','so','such','really','quite','some','any'].includes(pv) && ['n','a'].includes(ctxPos(s.en, nx)) && !['of','is','are','was','were','and','or','to','in','for','at','on','with','that','which','who','from','by','as','but'].includes(nx)) qpos='a'; } if(!qpos || (lp.length && !lp.includes(qpos))) qpos = (qpos && lp.includes(qpos))? qpos : (lp[0]||qpos||'');
   let dis = (s.distractors||[]).filter(d=>d && d.toLowerCase()!==actual.toLowerCase()).slice(0,3);
   if(dis.length<3){
+    // 干擾選項改用「不同詞性」的字：放進空格明顯不通，只有正解合文法
     const fk = formKey(lemma, actual.toLowerCase());
-    const pos = 'pdi3'.includes(fk)? 'v' : (qpos || 'n');   // 動詞變化形（went、cooking）一律用動詞當干擾選項
-    const pool = shuffle((POSPOOL[pos]||POSPOOL.n).slice());
+    const pos = 'pdi3'.includes(fk)? 'v' : (qpos || 'n');
+    const PLAN = {a:['v','v','ad'], n:['v','a','ad'], v:['n','a','ad'], ad:['n','v','n']}[pos] || ['n','v','a'];
     const fL = D[lemma]? D[lemma].f : 3000;
     const used = new Set([actual.toLowerCase(), ...forms]);
-    const tryAdd = (strictBand, primary)=>{
-      for(const c of pool){
-        if(dis.length>=3) break;
-        if(used.has(c)) continue;
-        if(primary && (posLines(c)[0]||{}).pos!==pos) continue;
-        if(strictBand && Math.abs(D[c].f - fL) > Math.max(1500, fL)) continue;
-        if(!D[c].l || D[c].f<200) continue;
-        const f = inflect(c, fk); if(!f || used.has(f)) continue;
-        dis.push(f); used.add(f); used.add(c);
-      }
+    const ok = (c, want, band)=>{
+      if(used.has(c) || !D[c] || !D[c].l || D[c].f<200) return false;
+      const ps = posLines(c).map(x=>x.pos);
+      if(ps[0]!==want || ps.includes(pos)) return false;            // 不能兼有空格需要的詞性
+      if(want==='ad' && !/ly$/.test(c)) return false;              // 副詞只用 -ly 結尾、一看就是副詞的字
+      if(band && Math.abs(D[c].f - fL) > Math.max(1500, fL)) return false;
+      return true;
     };
-    tryAdd(true,true); tryAdd(false,true); tryAdd(false,false);
+    for(const want of PLAN){
+      if(dis.length>=3) break;
+      const pool = shuffle((POSPOOL[want]||[]).slice());
+      let c = pool.find(x=>ok(x,want,true)) || pool.find(x=>ok(x,want,false));
+      if(c){ dis.push(c); used.add(c); }
+    }
+    if(dis.length<3){   // 備用：同前規則
+      const pool = shuffle((POSPOOL.n||[]).slice());
+      for(const c of pool){ if(dis.length>=3) break; if(ok(c,'n',false)){ dis.push(c); used.add(c);} }
+    }
   }
   const cap = x => atStart? x.charAt(0).toUpperCase()+x.slice(1) : x;
   const ans = atStart? cap(actual.toLowerCase()) : actual;
