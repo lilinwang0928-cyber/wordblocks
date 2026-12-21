@@ -88,6 +88,8 @@
 
 #ex2 .sorx iframe{display:block;width:100%;height:440px;border:1.5px solid #c5dcf4;border-radius:16px;margin-top:8px;background:#f8fafc}#ex2 .sorx small{display:block;margin-top:4px;font-size:12.5px;color:#55687b}#ex2 .sorx a{color:#5642bc}#ex2 .core .ipa:empty{display:none}
 @media(max-width:760px){#ex2 .sorx iframe{height:500px}}
+
+#ex2 .guide{background:#fff;border:2px solid #e3e8ea;border-radius:18px;padding:12px 16px;margin-top:12px;font-size:14.5px;line-height:1.7}#ex2 .guide ol{margin:4px 0 8px;padding-left:1.3em}#ex2 .starter{display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:#55687b;font-size:13px}#ex2 .starter button{padding:4px 12px;border-radius:999px;font-size:14px;background:#f2effd;border-color:#d6cff5;color:#5740ba}
 </style>
 <header><b class=row><span class=logo>•ᴗ•</span>SoR 英文探索室</b><a href="./">← 回單字練習室</a></header>
 <main><nav><div><h1>單字變形記</h1><p class=muted id=sub></p></div><div class=tabs><button id=free class=on>自由變形</button><button id=game>字義挑戰</button></div></nav>
@@ -764,14 +766,16 @@ function drawHall(){
   let body='';try{body=FN[hall](cur)}catch(err){console.error(err);body='<p class=none>這一館暫時打不開這個字。</p>'}
   P.innerHTML=`<h3>${h[1]} ${h[2]}</h3><p class=sub>${h[3]}｜核心能力：${h[4]}</p>${body}`
 }
+let pending=''
 function go(w,push=true){
   w=String(w||'').trim().toLowerCase().replace(/[^a-z]/g,'')
-  if(!w)return
+  if(!w){E('exMsg').textContent='請先輸入一個英文單字，例如 cat。';return}
+  if(!DATA){pending=w;E('exMsg').textContent='字典還在載入，載好就會幫你變形 '+w+'。';return}
   if(!DATA.D[w]){E('exMsg').textContent=`字典裡找不到「${w}」，換一個字試試看。`;return}
   E('exMsg').textContent='';cur=w;E('exIn').value=w
   if(push){trail=trail.filter(y=>y!==w);trail.push(w);trail=trail.slice(-8)}
   E('exTrail').innerHTML=trail.length>1?'變形足跡：'+trail.map(y=>`<button data-go="${y}"${y===w?' style="border-color:#6852c6"':''}>${y}</button>`).join('→'):''
-  E('exWord').textContent=w;E('exIpa').innerHTML='';E('exZh').textContent=zh1(w)
+  E('exWord').textContent=w;E('exWord').style.fontSize='';E('exIpa').innerHTML='';E('exZh').textContent=zh1(w)
   const b=E('exBlob');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')
   drawHall()
 }
@@ -779,10 +783,11 @@ function init(){
   const box=document.createElement('div');box.id='ex2'
   box.innerHTML=`<div class=exhead><div><h1>單字變形記 <small>2.0</small></h1><p class=motto>拆得開，拼得回；聽得見，唸得出；看得懂，變得通；學一字，識一家。</p></div></div>
   <div class=exbar><input id=exIn type=search placeholder="輸入一個英文單字，例如 unhappiness" aria-label="輸入英文單字" autocomplete=off spellcheck=false><button class=go id=exGo>🦠 變形！</button></div>
+  <div class=guide><b>怎麼玩？</b><ol><li>在上面輸入一個英文單字，按「🦠 變形！」，或直接點下面的推薦字。</li><li>單字會出現在中間的變形蟲身上。點變形蟲周圍的<b>八個館</b>，下面就會長出拆解的積木。</li><li>點任何單字聽發音；點單字旁的 <b>↪</b>，它就變成中間的新字，繼續探索。</li></ol><div class=starter>推薦字：${['cat','light','banana','happy','unhappiness','rainbow','run','care','transport','teacher'].map(w=>`<button data-go="${w}">${w}</button>`).join('')}</div></div>
   <div class=msg id=exMsg aria-live=polite></div><div class=trail id=exTrail></div>
   <div class=legend><span class=u-ph>音素：最小的聲音（看注音積木）</span><span class=u-gr>字素：寫出聲音的字母</span><span class=u-sy>音節：一拍一拍的節奏</span><span class=u-mo>語素：有意思的最小單位</span></div>
   <div class=ring>${HALLS.slice(0,3).map(hb).join('')}<div class=blob id=exBlob><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden=true><defs><linearGradient id=exg x2="0" y2="1"><stop stop-color="#bfeaff"/><stop offset=".6" stop-color="#9fe3d6"/><stop offset="1" stop-color="#6fd3b6"/></linearGradient></defs><path fill="url(#exg)" stroke="#45bfa3" stroke-width="3" d="M24 110 Q18 44 98 40 T210 14 Q292 6 320 50 T388 118 Q404 196 334 210 T214 244 Q132 262 98 220 T24 110Z"/><ellipse cx="104" cy="64" rx="24" ry="9" fill="#fff" opacity=".7" transform="rotate(-16 104 64)"/></svg>
-  <div class=core><div class=eyes>•ᴗ•</div><div class=w id=exWord></div><div class=ipa id=exIpa></div><div class=zh id=exZh></div><button id=exSay>🔊 聽單字</button></div></div>${HALLS.slice(3).map(hb).join('')}</div>
+  <div class=core><div class=eyes>•ᴗ•</div><div class=w id=exWord style="font-size:20px">字典載入中…</div><div class=ipa id=exIpa></div><div class=zh id=exZh></div><button id=exSay>🔊 聽單字</button></div></div>${HALLS.slice(3).map(hb).join('')}</div>
   <div class=panel id=exPanel aria-live=polite></div>`
   function hb(h){return `<button class=hall data-h="${h[0]}" style="--c:${h[5]};--cb:${h[6]}"><i>${h[1]}</i><b>${h[2]}</b><small>${h[3]}</small></button>`}
   const main=document.querySelector('main');main.prepend(box)
@@ -804,9 +809,20 @@ function init(){
   E('exIn').onkeydown=ev=>{if(ev.key==='Enter')go(E('exIn').value)}
   E('exSay').onclick=()=>say(cur)
   E('exPanel').innerHTML='<p class=none>變形蟲正在醒來…</p>'
-  fetch('morph-data.json').then(r=>r.json()).then(d=>{DATA=d
+  load()
+}
+async function load(){
+  try{
+    const r=await fetch('morph-data.json');if(!r.ok)throw 0
+    const tot=+r.headers.get('content-length')||0;let txt
+    if(r.body&&r.body.getReader&&tot){const rd=r.body.getReader(),parts=[];let n=0
+      for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;E('exWord').textContent='字典載入中 '+Math.min(99,Math.round(n/tot*100))+'%'}
+      const all=new Uint8Array(n);let o=0;for(const p of parts){all.set(p,o);o+=p.length};txt=new TextDecoder().decode(all)}
+    else txt=await r.text()
+    DATA=JSON.parse(txt)
     const h=decodeURIComponent((location.hash||'').slice(1)).toLowerCase()
-    go(DATA.D[h]?h:'unhappiness')}).catch(()=>{E('exPanel').innerHTML='<p class=none>探索館資料載入失敗，請重新整理網頁。</p>'})
+    go(pending&&DATA.D[pending]?pending:DATA.D[h]?h:'unhappiness')
+  }catch(e){E('exWord').textContent='字典沒載入成功';E('exPanel').innerHTML='<p class=none>探索館的字典沒有載入成功，可能是網路不穩。<button class=sbtn id=exRetry>再試一次</button></p>';E('exRetry').onclick=()=>{E('exWord').textContent='字典載入中…';load()}}
 }
 init()
 addEventListener('hashchange',()=>{const h=decodeURIComponent((location.hash||'').slice(1)).toLowerCase();if(DATA&&DATA.D[h]&&h!==cur)go(h)})
