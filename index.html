@@ -135,6 +135,7 @@ footer a{color:inherit}
 <header>
   <h1>英文口說一點通・單字練習室<small>輸入單字 → 注音積木＋發音＋例句＋克漏字練習</small></h1>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="pill" id="btnReload" title="重新整理，取得最新版">🔄 重新整理</button>
     <button class="pill" id="btnInstall" hidden>📲 安裝成 App</button>
     <a class="pill orange" id="btnOfficial" href="https://sor-tone.web.app/" target="_blank" rel="noopener">開啟英文口說一點通 ↗</a>
   </div>
@@ -789,6 +790,11 @@ $('#btnInstall').onclick=async()=>{
   const d=$('#installDlg'); if(d.showModal) d.showModal(); else d.setAttribute('open','');
 };
 $('#installOk').onclick=()=>$('#installDlg').close();
+$('#btnReload').onclick=async()=>{
+  $('#btnReload').textContent='🔄 更新中…';
+  try{ if('serviceWorker' in navigator){ const r=await navigator.serviceWorker.getRegistration(); if(r) await r.update(); } }catch(e){}
+  location.reload();
+};
 
 /* ========== 事件 ========== */
 const qIn=$('#q');
