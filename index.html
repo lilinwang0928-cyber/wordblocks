@@ -119,7 +119,6 @@ footer a{color:inherit}
 <header>
   <h1>英文口說一點通・單字積木練習室<small>輸入單字 → 注音積木＋發音＋3 句例句＋克漏字練習</small></h1>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <button class="pill" id="btnSettings">⚙️ 例句產生方式</button>
     <a class="pill orange" id="btnOfficial" href="https://sor-tone.web.app/" target="_blank" rel="noopener">開啟英文口說一點通 ↗</a>
   </div>
 </header>
@@ -150,27 +149,9 @@ footer a{color:inherit}
 
 <footer>
   <p>🧱 注音積木由蕭博士 SoR「<a href="https://sor-tone.web.app/" target="_blank" rel="noopener">英文口說一點通</a>」官方嵌入版直接產生。</p>
-  <p>例句優先取自麗玲老師的「國中會考題型大解析（STAR 解題法）」與「國中英文轉運站：文法直達車」學習單，其次為國中字自編例句與 <a href="https://tatoeba.org/" target="_blank" rel="noopener">Tatoeba</a>（CC BY 2.0 FR，中文已轉為臺灣繁體）；中文釋義取自 ECDICT（MIT 授權）並轉為繁體；字典裡沒有的字改查 Free Dictionary API。「AI 生成新例句」預設使用免金鑰的 Pollinations 公共服務；連不上時改用離線句型模板。</p>
-  <p>小提醒：線上 AI 例句、字典外單字查詢、Kokoro AI 語音、錄音跟讀與一點通積木需要連網與麥克風權限，放在自己的網站（例如 GitHub Pages）上開啟才能使用；內建的 1 萬多個常用字、例句、瀏覽器朗讀與克漏字練習都能離線使用。</p>
+  <p>例句優先取自麗玲老師的「國中會考題型大解析（STAR 解題法）」與「國中英文轉運站：文法直達車」學習單，其次為國中字自編例句與 <a href="https://tatoeba.org/" target="_blank" rel="noopener">Tatoeba</a>（CC BY 2.0 FR，中文已轉為臺灣繁體）；內建例句不足 3 句時，依詞性套用句型模板補足。中文釋義取自 ECDICT（MIT 授權）並轉為繁體。</p>
 </footer>
 </div>
-
-<dialog id="settings">
-  <h3 style="margin-top:0">例句產生方式</h3>
-  <p class="note" style="margin-top:0">內建例句庫（約 2 萬句，含國中字自編例句）找不到 3 句、或按「✨ AI 生成新例句」時，用下面的方式補句子。<b>不需要任何金鑰</b>。</p>
-  <label style="display:block;margin:6px 0"><input type="radio" name="eng" value="free" style="width:auto"> <b>免金鑰線上 AI</b>（預設）— Pollinations 公共服務，不用註冊；偶爾較慢或忙碌，失敗時自動改用句型模板</label>
-  <label style="display:block;margin:6px 0"><input type="radio" name="eng" value="off" style="width:auto"> <b>只用離線</b> — 內建例句＋依詞性套用的句型模板，完全不連網</label>
-  <label style="display:block;margin:6px 0"><input type="radio" name="eng" value="gemini" style="width:auto"> 進階：自己的 Gemini 金鑰（選用）</label>
-  <div id="gemBox" style="display:none">
-    <input id="keyIn" type="password" autocomplete="off" placeholder="貼上 Gemini 金鑰（只存在這台裝置）">
-    <input id="modelIn" type="text" value="gemini-2.5-flash">
-  </div>
-  <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px">
-    <button class="btn light" id="keyClear">清除金鑰</button>
-    <button class="btn light" id="keyCancel">取消</button>
-    <button class="btn orange" id="keySave">儲存</button>
-  </div>
-</dialog>
 
 <div class="toast" id="toast"></div>
 
@@ -360,38 +341,6 @@ async function toggleRec(btn, playBtn){
   }catch(e){ toast('無法使用麥克風（請允許麥克風權限）'); }
 }
 
-/* ========== AI（Gemini，金鑰只存在本機） ========== */
-function aiKey(){ return store.get('geminiKey',''); }
-function engine(){ const e=store.get('engine','free'); return (e==='gemini'&&!aiKey())?'free':e; }
-function aiModel(){ return store.get('geminiModel','gemini-2.5-flash') || 'gemini-2.5-flash'; }
-async function aiGenerate(word){
-  const key=aiKey(); if(!key) throw new Error('nokey');
-  const prompt = `你是臺灣國中英文老師。請為英文單字「${word}」寫 3 句不同情境、國中程度（6～12 個字）的自然英文例句，每句都必須包含這個字（可用適當的變化形）。
-回傳 JSON：{"pos":"詞性（如 n./v./adj.）","zh":"這個字最常用的臺灣繁體中文意思","sentences":[{"en":"英文例句","zh":"臺灣繁體中文翻譯","answer":"句中實際出現的那個字形（完全照句子拼寫）","distractors":["3 個與 answer 詞性與字形變化相同、但放進句子會不通順的國中常見單字"]}]}`;
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(aiModel())}:generateContent`,{
-    method:'POST', headers:{'Content-Type':'application/json','x-goog-api-key':key},
-    body: JSON.stringify({contents:[{parts:[{text:prompt}]}], generationConfig:{responseMimeType:'application/json', temperature:0.9}})
-  });
-  if(!res.ok){ const t=await res.text(); throw new Error('Gemini '+res.status+'：'+t.slice(0,160)); }
-  const j = await res.json();
-  const txt = j.candidates&&j.candidates[0]&&j.candidates[0].content.parts.map(p=>p.text||'').join('');
-  const obj = JSON.parse(txt);
-  return obj;
-}
-
-/* ========== 外部字典（字典外的字） ========== */
-async function freeDict(word){
-  const r = await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(word));
-  if(!r.ok) throw new Error('notfound');
-  const j = await r.json();
-  let ipa=''; const ex=[]; const defs=[];
-  j.forEach(en=>{
-    if(!ipa){ const us=(en.phonetics||[]).find(p=>p.text&&/-us\.mp3$/.test(p.audio||'')); ipa=(us&&us.text)||en.phonetic||((en.phonetics||[]).find(p=>p.text)||{}).text||''; }
-    (en.meanings||[]).forEach(m=>{ (m.definitions||[]).forEach(d=>{ if(defs.length<3) defs.push(m.partOfSpeech+'. '+d.definition); if(d.example) ex.push(d.example); }); });
-  });
-  return {ipa, ex, defs};
-}
-
 /* ========== 狀態與渲染 ========== */
 let cur=null; // {word, lemma, forms, syls, sents:[{en,zh,src,answer,distractors}], pool:[], shown:Set}
 let quizState=null;
@@ -419,25 +368,13 @@ async function lookup(raw){
   main.innerHTML='<div class="card empty">查詢中…</div>';
   const lemma = lemmaOf(word);
   const forms = formsOf(lemma); forms.add(word);
-  let arpa = D[word]? D[word].p : null, ipaNote='', ext=null;
-  if(!arpa || !D[lemma] || !D[lemma].t){
-    try{ ext = await freeDict(word); }catch(e){ ext=null; }
-    if(!arpa && ext && ext.ipa){ arpa = ipaToArpa(ext.ipa); ipaNote='（字典外的字：由線上字典音標 '+ext.ipa+' 推算）'; }
-  }
-  if(!arpa && !(ext&&ext.defs.length) && !D[lemma]){ main.innerHTML='<div class="card empty">找不到「'+esc(word)+'」這個字。請確認拼字，或直接到<a href="'+sorURL(word)+'" target="_blank" rel="noopener">英文口說一點通</a>查詢。</div>'; return; }
+  const arpa = D[word]? D[word].p : null, ipaNote='', ext=null;
   const syls = arpa? syllabify(parseArpa(arpa)) : [];
   // 例句
   const exact = new Set(findSentences(new Set([word])));
   const ids = findSentences(forms).sort((a,b)=>((exact.has(a)?0:20)+scoreSent(a))-((exact.has(b)?0:20)+scoreSent(b)));
   cur = {word, lemma, forms, syls, arpa, ipaNote, ext, pool: ids, offset:0, sents:[]};
   pickSents();
-  if(cur.sents.length<3 && engine()!=='off'){
-    renderAll(true);
-    try{ await addAI(3-cur.sents.length); }catch(e){ console.warn(e); }
-  }
-  if(cur.sents.length<3 && ext && ext.ex.length){
-    ext.ex.slice(0,3-cur.sents.length).forEach(en=>cur.sents.push({en, zh:'', src:'Free Dictionary（無中文翻譯）'}));
-  }
   if(cur.sents.length<3) addTemplates(3-cur.sents.length);
   renderAll(false);
   addHist(word);
@@ -455,39 +392,9 @@ function matchForm(en){
   for(const t of toks){ if(cur.forms.has(t.toLowerCase())) return t; }
   return null;
 }
-async function addAI(n){
-  let obj=null, src='';
-  if(engine()==='gemini' && aiKey()){ obj=await aiGenerate(cur.word); src='AI（Gemini）'; }
-  else { obj=await freeAI(cur.word); src='免金鑰 AI（Pollinations）'; }
-  let added=0;
-  (obj.sentences||[]).forEach(s=>{
-    if(added>=n||!s||!s.en) return;
-    const ans = s.answer && new RegExp('\\b'+String(s.answer).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(s.en) ? s.answer : null;
-    if(!ans && !matchForm(s.en)) return;
-    cur.sents.push({en:s.en, zh:s.zh||'', src, answer:ans, distractors:s.distractors}); added++;
-    if(ans) cur.forms.add(String(ans).toLowerCase());
-  });
-  if(obj.zh && (!D[cur.lemma]||!D[cur.lemma].t)) cur.aiZh = (obj.pos?obj.pos+' ':'')+obj.zh;
-  if(!added) throw new Error('AI 沒有產生可用的例句');
-}
-// 免金鑰線上 AI：Pollinations 公共服務（匿名、有速率限制，不一定每次成功）
-function aiPrompt(word){
-  return `You are a Taiwanese junior high English teacher. Write 3 natural English example sentences (6-12 words, different situations, junior high level) that each contain the English word "${word}" (an inflected form is OK). Reply with ONLY JSON, no other text: {"pos":"n./v./adj./adv.","zh":"most common meaning in Traditional Chinese (Taiwan)","sentences":[{"en":"sentence","zh":"Traditional Chinese (Taiwan) translation","answer":"the exact word form used in the sentence","distractors":["3 common junior-high words with the same part of speech and form that do NOT fit the sentence"]}]}`;
-}
-async function freeAI(word){
-  const ctrl = new AbortController(); const t=setTimeout(()=>ctrl.abort(), 25000);
-  try{
-    const url='https://text.pollinations.ai/'+encodeURIComponent(aiPrompt(word))+'?json=true&model=openai&seed='+Math.floor(Math.random()*1e6);
-    const r=await fetch(url,{signal:ctrl.signal});
-    if(!r.ok) throw new Error('Pollinations '+r.status);
-    const txt=await r.text();
-    const m=txt.match(/\{[\s\S]*\}/); if(!m) throw new Error('回傳格式不對');
-    return JSON.parse(m[0]);
-  } finally { clearTimeout(t); }
-}
 // 完全離線：依詞性套句型模板（最後備援）
 function zhCore(L){
-  const t=(D[L]&&D[L].t)||cur.aiZh||''; const line=t.split('\n')[0].replace(/^[a-z]+\.\s*/,'');
+  const t=(D[L]&&D[L].t)||''; const line=t.split('\n')[0].replace(/^[a-z]+\.\s*/,'');
   return (line.split(/[,，;；]/)[0]||'').replace(/[（(].*?[）)]/g,'').replace(/\.\.\.|…/g,'').trim() || L;
 }
 const TPL={
@@ -514,7 +421,7 @@ function renderAll(loadingAI){
   const x=exch(L);
   const formLabels={p:'過去式',d:'過去分詞',i:'現在分詞',3:'第三人稱單數',s:'複數',r:'比較級',t:'最高級'};
   const formsHtml = Object.keys(formLabels).filter(k=>x[k]).map(k=>`<span>${formLabels[k]}：<b>${esc(x[k])}</b></span>`).join('');
-  let meaning = e.t || cur.aiZh || (cur.ext&&cur.ext.defs.length? cur.ext.defs.join('\n') : '（沒有中文釋義）');
+  let meaning = e.t || '（內建字典沒有收錄這個字的中文釋義）';
   const lv = e.l? `<span class="tag">${esc(e.l)}</span>` : '';
   const lemmaNote = L!==w? `<span class="muted">原形：<a href="#" data-look="${esc(L)}">${esc(L)}</a></span>` : '';
   const hideZh = store.get('hideZh',false);
@@ -542,11 +449,10 @@ function renderAll(loadingAI){
   </section>
 
   <section class="card ${hideZh?'hidezh':''}" id="sentCard">
-    <h2><span class="num">2</span>例句 3 句
+    <h2><span class="num">2</span>無三不成禮
       <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
         <button class="pill" id="toggleZh">${hideZh?'顯示中文':'遮住中文'}</button>
         <button class="pill" id="moreS">🔄 換一組例句</button>
-        <button class="pill" id="aiS">✨ AI 生成新例句</button>
       </span></h2>
     <div id="sentList">${renderSents(loadingAI)}</div>
   </section>
@@ -562,7 +468,7 @@ function renderAll(loadingAI){
   buildQuiz('one');
 }
 function renderSents(loadingAI){
-  if(!cur.sents.length) return `<div class="empty">${loadingAI?'AI 正在產生例句…':'內建例句庫沒有收錄這個字的例句，請按「✨ AI 生成新例句」。'}</div>`;
+  if(!cur.sents.length) return `<div class="empty">${'內建例句沒有收錄這個字。'}</div>`;
   return cur.sents.map((s,i)=>{
     const target = s.answer || matchForm(s.en);
     const words = s.en.split(/(\s+)/).map(tok=>{
@@ -578,7 +484,7 @@ function renderSents(loadingAI){
       <div class="src">來源：${esc(s.src)}</div>
       <div class="sorslot" id="sor${i}"></div></div>
       <div style="display:flex;flex-direction:column;gap:6px"><button class="icon sayS" data-i="${i}" title="朗讀">🔊</button><button class="icon sayS" data-i="${i}" data-slow="1" title="慢速">🐢</button><button class="icon sorB" data-i="${i}" title="一點通注音積木">🧱</button></div></div>`;
-  }).join('') + (loadingAI?'<div class="note">AI 正在補足例句…</div>':'');
+  }).join('');
 }
 function bindWord(){
   $('#sayW').onclick=()=>speak(cur.word);
@@ -588,18 +494,8 @@ function bindWord(){
   document.querySelectorAll('[data-look]').forEach(a=>a.onclick=ev=>{ev.preventDefault();lookup(a.dataset.look);});
   $('#toggleZh').onclick=()=>{ const on=!$('#sentCard').classList.contains('hidezh'); $('#sentCard').classList.toggle('hidezh',on); store.set('hideZh',on); $('#toggleZh').textContent=on?'顯示中文':'遮住中文'; };
   $('#moreS').onclick=()=>{
-    if(cur.pool.length<=3){ toast(cur.pool.length? '內建例句庫只有這幾句，可以按「AI 生成新例句」':'內建例句庫沒有這個字，可以用 AI 生成'); return; }
+    if(cur.pool.length<=3){ toast(cur.pool.length? '內建例句只有這幾句' : '內建例句沒有收錄這個字，已用句型模板造句'); return; }
     pickSents(); $('#sentList').innerHTML=renderSents(false); bindSents(); buildQuiz('one');
-  };
-  $('#aiS').onclick=async()=>{
-    $('#aiS').disabled=true; $('#aiS').textContent='✨ 產生中…';
-    const keep=cur.sents; cur.sents=[];
-    try{ if(engine()==='off') throw new Error('off'); await addAI(3); }
-    catch(e){ console.warn(e); if(engine()!=='off') toast('線上 AI 暫時無法使用，改用離線句型模板'); }
-    if(cur.sents.length<3) addTemplates(3-cur.sents.length);
-    if(!cur.sents.length) cur.sents=keep;
-    $('#sentList').innerHTML=renderSents(false); bindSents(); buildQuiz('one');
-    $('#aiS').disabled=false; $('#aiS').textContent='✨ AI 生成新例句';
   };
   $('#mixQ').onclick=()=>buildQuiz('mix');
   bindSents();
@@ -714,13 +610,6 @@ function copyWord(){
   if(!w) return;
   try{ navigator.clipboard.writeText(w).then(()=>toast('已複製「'+w+'」，到一點通貼上即可'),()=>{}); }catch(e){}
 }
-function syncGem(){ const v=(document.querySelector('input[name=eng]:checked')||{}).value; $('#gemBox').style.display=v==='gemini'?'block':'none'; }
-document.querySelectorAll('input[name=eng]').forEach(r=>r.onchange=syncGem);
-function openSettings(){ $('#keyIn').value=aiKey(); $('#modelIn').value=aiModel(); const ev=store.get('engine','free'); document.querySelectorAll('input[name=eng]').forEach(r=>r.checked=r.value===ev); syncGem(); const d=$('#settings'); if(d.showModal) d.showModal(); else d.setAttribute('open',''); }
-$('#btnSettings').onclick=openSettings;
-$('#keyCancel').onclick=()=>$('#settings').close();
-$('#keySave').onclick=()=>{ const ev=(document.querySelector('input[name=eng]:checked')||{}).value||'free'; if(ev==='gemini'&&!$('#keyIn').value.trim()){ toast('請貼上 Gemini 金鑰，或改選免金鑰'); return; } store.set('engine',ev); store.set('geminiKey',$('#keyIn').value.trim()); store.set('geminiModel',$('#modelIn').value.trim()||'gemini-2.5-flash'); $('#settings').close(); toast('已儲存在這台裝置'); };
-$('#keyClear').onclick=()=>{ store.del('geminiKey'); $('#keyIn').value=''; toast('金鑰已清除'); };
 $('#btnOfficial').onclick=()=>{ if(cur) $('#btnOfficial').href=sorURL(cur.word); };
 
 /* ========== 事件 ========== */
