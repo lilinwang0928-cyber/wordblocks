@@ -549,7 +549,7 @@ function speak(t){
     if(KOK.has(h)){
       try{speechSynthesis.cancel()}catch(e){}
       if(kAudio){kAudio.pause()}
-      kAudio=new Audio('audio/morph/'+h+'.mp3'); kAudio.playbackRate=+$('speed').value; $('status').textContent=''
+      kAudio=new Audio((/github\.io$|^localhost$/.test(location.hostname)?'audio/morph/':'https://lilinwang0928-cyber.github.io/wordblocks/audio/morph/')+h+'.mp3'); kAudio.playbackRate=+$('speed').value; $('status').textContent=''
       kAudio.play().catch(()=>speakTTS(t,'en-US')); return
     }
     return speakTTS(t,'en-US')   // 沒有錄音的句子改用瀏覽器語音
