@@ -90,6 +90,8 @@
 @media(max-width:760px){#ex2 .sorx iframe{height:500px}}
 
 #ex2 .guide{background:#fff;border:2px solid #e3e8ea;border-radius:18px;padding:12px 16px;margin-top:12px;font-size:14.5px;line-height:1.7}#ex2 .guide ol{margin:4px 0 8px;padding-left:1.3em}#ex2 .starter{display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:#55687b;font-size:13px}#ex2 .starter button{padding:4px 12px;border-radius:999px;font-size:14px;background:#f2effd;border-color:#d6cff5;color:#5740ba}
+
+#ex2 .gz{display:inline-block;margin-top:4px;color:#33505f;font-style:normal}
 </style>
 <header><b class=row><span class=logo>•ᴗ•</span>SoR 英文探索室</b><a href="./">← 回單字練習室</a></header>
 <main><nav><div><h1>單字變形記</h1><p class=muted id=sub></p></div><div class=tabs><button id=free class=on>自由變形</button><button id=game>字義挑戰</button></div></nav>
@@ -748,10 +750,10 @@ function gram(w){
 }
 function mean(w){
   const e=ent(w),x=X(w);let out=''
-  const lines=(e.t||'').split('\n').filter(Boolean)
+  const lines=(e.t||'').split('\n').filter(L=>/^\s*[a-z]+\.\s/.test(L))
   out+=br('一字多義','同一個字，不同詞性、不同意思',lines.map(L=>{const m=L.match(/^\s*([a-z]+)\.\s*(.*)$/);return `<div class=sent><div>${m?`<span class=pos>${H(POSN[m[1]]||m[1])}</span>${H(m[2])}`:H(L)}</div></div>`}).join(''))
   if(x.ch)out+=br('語塊搭配','常和它一起出現的字',`<div class=chips>${x.ch.map(c=>`<span class=chip data-say="${H(c)}" style="cursor:pointer;padding-right:12px">🔊 ${H(c)}</span>`).join('')}</div>`)
-  if(x.gl||x.hy||x.ho){out+=br('語義拆解','用英英定義看概念特徵',`${x.gl?`<p class=tip>📖 <i>${H(x.gl)}</i> <button class=sbtn data-say="${H(x.gl)}">🔊</button></p>`:''}${x.hy?`<p><b>上位概念</b>（更大的類別）${x.hy.map(y=>chip(y)).join(' ')}</p>`:''}${x.ho?`<p><b>下位概念</b>（更具體的例子）</p>${chips(x.ho)}`:''}`)}
+  if(x.gl||x.hy||x.ho){out+=br('語義拆解','用英英定義看概念特徵',`${x.gl?`<p class=tip>📖 <i>${H(x.gl)}</i> <button class=sbtn data-say="${H(x.gl)}">🔊</button><br><span class=gz>中譯：${H(x.gz||zh1(w))}</span></p>`:''}${x.hy?`<p><b>上位概念</b>（更大的類別）${x.hy.map(y=>chip(y)).join(' ')}</p>`:''}${x.ho?`<p><b>下位概念</b>（更具體的例子）</p>${chips(x.ho)}`:''}`)}
   if(x.sy||x.an)out+=br('語義網絡','',`${x.sy?`<p style="margin:0 0 4px"><b>近義詞</b></p>${chips(x.sy)}`:''}${x.an?`<p style="margin:8px 0 4px"><b>反義詞</b></p>${chips(x.an)}`:''}`)
   if(x.ex)out+=br('情境例句','',x.ex.map(([en,zh])=>`<div class=sent><button class=sbtn data-say="${H(en)}">🔊</button><div>${H(en).replace(new RegExp('\\b('+w+')\\b','i'),'<b>$1</b>')}<small>${H(zh)}</small></div></div>`).join(''))
   return out
