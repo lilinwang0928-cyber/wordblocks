@@ -324,10 +324,37 @@ async function speakKokoro(text, r, onEnd){
     kAudio=new Audio(url); kAudio.onended=()=>onEnd&&onEnd(); kAudio.play();
   }catch(e){ console.warn(e); toast('Kokoro 載入失敗，改用瀏覽器語音'); speakWeb(text,r,null,onEnd); }
 }
+/* ========== 數字改成英文唸法（8th → eighth、1.7 → one point seven）========== */
+const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function n2w(n){
+  if(n<20) return ONES[n];
+  if(n<100) return TENS[Math.floor(n/10)]+(n%10?'-'+ONES[n%10]:'');
+  if(n<1000) return ONES[Math.floor(n/100)]+' hundred'+(n%100?' '+n2w(n%100):'');
+  for(const [v,name] of [[1e9,'billion'],[1e6,'million'],[1e3,'thousand']]) if(n>=v) return n2w(Math.floor(n/v))+' '+name+(n%v?' '+n2w(n%v):'');
+  return String(n);
+}
+function ord(w){
+  const irr={one:'first',two:'second',three:'third',five:'fifth',eight:'eighth',nine:'ninth',twelve:'twelfth'};
+  const m=w.match(/^(.*?)([a-z]+)$/); const head=m[1], last=m[2];
+  if(irr[last]) return head+irr[last];
+  if(/y$/.test(last)) return head+last.slice(0,-1)+'ieth';
+  return head+last+'th';
+}
+function year(n){ if(n>=2000&&n<2010) return n2w(n); const a=Math.floor(n/100), b=n%100; return n2w(a)+' '+(b===0?'hundred':b<10?'oh '+ONES[b]:n2w(b)); }
+function speakable(t){
+  return String(t).replace(/(\d)\s*%/g,'$1 percent')
+    .replace(/(\d+):(\d{2})/g,(m,h,mm)=>n2w(+h)+' '+(+mm===0?"o'clock":(+mm<10?'oh '+n2w(+mm):n2w(+mm))))
+    .replace(/(\d{1,3}(?:,\d{3})+|\d+)(st|nd|rd|th)\b/gi,(m,d)=>ord(n2w(+d.replace(/,/g,''))))
+    .replace(/(\d+)\.(\d+)/g,(m,a,b)=>n2w(+a)+' point '+b.split('').map(x=>ONES[+x]).join(' '))
+    .replace(/\b(1[1-9]\d\d|20\d\d)\b(?!,\d|\.\d)/g,(m,y)=>year(+y))
+    .replace(/\d{1,3}(?:,\d{3})+|\d+/g,m=>n2w(+m.replace(/,/g,'')));
+}
 function speak(text, opts){
   opts=opts||{};
-  if(accent==='kokoro') speakKokoro(text, opts.rate, opts.onEnd);
-  else speakWeb(text, opts.rate, opts.onBoundary, opts.onEnd);
+  const t=speakable(text), same=(t===text);
+  if(accent==='kokoro') speakKokoro(t, opts.rate, opts.onEnd);
+  else speakWeb(t, opts.rate, same?opts.onBoundary:null, opts.onEnd);
 }
 
 /* ========== 錄音跟讀 ========== */
@@ -659,7 +686,7 @@ $('#rate').oninput=e=>{ rate=+e.target.value; store.set('rate',rate); $('#rateV'
 renderHist();
 const start = decodeURIComponent((location.hash||'').slice(1));
 if(start) lookup(start);
-window.__test = {syllabify, parseArpa, kkWord, ipaToArpa, lookup, makeQ, lemmaOf, formsOf, getCur:()=>cur};
+window.__test = {speakable, syllabify, parseArpa, kkWord, ipaToArpa, lookup, makeQ, lemmaOf, formsOf, getCur:()=>cur};
 })();
 </script>
 </body>
