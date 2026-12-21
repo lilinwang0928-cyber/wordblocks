@@ -90,6 +90,8 @@ header h1 small{display:block;font-size:.85rem;color:var(--muted);font-weight:50
 /* quiz */
 .q{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
 .q .stem{font-size:1.2rem;margin-bottom:10px}
+.qplay{float:right;display:inline-flex;gap:6px;margin-left:8px}
+.qplay .icon{padding:4px 10px}
 .q .blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--ink);text-align:center;font-weight:800;color:var(--accent)}
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
 .opts button{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-size:1.08rem;text-align:left}
@@ -591,13 +593,19 @@ function buildQuiz(mode){
   quizState={qs, done:0, right:0, mode, wrong:[]};
   box.innerHTML = (mode==='mix'?'<p class="note" style="margin-top:0">綜合挑戰：從最近查過的字隨機出題（共 '+qs.length+' 題）。</p>':'') +
     qs.map((q,i)=>`<div class="q" data-i="${i}">
-      <div class="stem">${i+1}. ${esc(q.before)}<span class="blank">＿＿＿</span>${esc(q.after)}</div>
+      <div class="stem"><span class="qplay"><button class="icon qsay" title="播放題目">🔊</button><button class="icon qsay" data-slow="1" title="慢速播放">🐢</button></span>${i+1}. ${esc(q.before)}<span class="blank">＿＿＿</span>${esc(q.after)}</div>
       <div class="opts">${q.opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
       <div class="fb"></div></div>`).join('') +
     `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px"><span class="score" id="score">得分：0 / ${qs.length}</span>
      <button class="btn light" id="redo">🔁 ${mode==='one'?'再來隨機 6 題':'重新作答'}</button></div>`;
   box.querySelectorAll('.q').forEach(qEl=>{
     const q=qs[+qEl.dataset.i];
+    // 作答前：空格唸成 blank；作答後：唸完整句子
+    qEl.querySelectorAll('.qsay').forEach(b=>b.onclick=()=>{
+      const done=qEl.querySelector('.opts button:disabled');
+      const t=done? q.en : (q.before+' blank '+q.after).replace(/\s+/g,' ').replace(/ ([?.!,;:])/g,'$1').trim();
+      speak(t,{rate:b.dataset.slow?0.6:undefined});
+    });
     qEl.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
       const ok = b.dataset.o===q.ans;
       qEl.querySelectorAll('.opts button').forEach(x=>{ x.disabled=true; if(x.dataset.o===q.ans) x.classList.add('ok'); });
