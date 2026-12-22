@@ -413,6 +413,15 @@ footer p{margin:0 0 6px}footer summary{cursor:pointer;font-weight:700}
 .chkRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.chkRow>b{font-size:.92rem;color:var(--brand-d)}
 .chkRow a{display:inline-flex;gap:7px;align-items:baseline;border:1.5px solid #e6c9a0;background:#fff;border-radius:12px;padding:6px 12px;font-weight:800;color:var(--ink);text-decoration:none}.chkRow a:hover{border-color:var(--accent);background:#fdeadd}.chkRow small{font-weight:500;color:var(--muted)}
 @media(max-width:760px){.doors{grid-template-columns:1fr}.door{grid-template-columns:44% 1fr;align-items:center}.door img,.doorArt{height:100%;aspect-ratio:auto;min-height:112px}.doorArt i{font-size:.95rem;padding:4px 8px}}
+
+.advQ .opts button.bad,.advQ .opts button.sel.bad{border-color:#d2584f;background:#fde9e7;box-shadow:none}.advQ .opts button.ok,.advQ .opts button.sel.ok{border-color:#2c9a5e;background:#e2f5ea;box-shadow:none}
+.advKind{display:inline-flex;gap:4px;margin:14px 0 0;padding:5px;border-radius:16px;background:var(--brand)}
+.advKind button{border:0;border-radius:12px;background:none;color:#eaf6f3;font:inherit;font-weight:800;min-height:44px;padding:6px 20px;cursor:pointer}.advKind button.on{background:#fff8ec;color:var(--brand-d)}
+.ckPick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:.92rem}
+.ckArt{display:flex;flex-wrap:wrap;gap:10px;align-content:center;justify-content:center;min-height:250px;padding:20px;border-radius:18px;background:#1f6b66}
+.ckArt i{font-style:normal;font-weight:900;font-size:1.3rem;line-height:1.3;color:#17383c;background:#fff8ec;border-radius:12px;padding:8px 14px;box-shadow:0 4px 0 #0f3f3b}.ckArt .k{min-width:110px;text-align:center;background:none;color:#ffe49a;box-shadow:none;border:2px dashed #ffe49a}
+.ckArt p{width:100%;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 0}.ckArt p i{font-size:1.05rem;background:#bcdcff}.ckArt p i:first-child{background:#ffc9a3}.ckArt p i:nth-child(2){background:#ffe49a}
+@media(max-width:760px){.ckArt{min-height:0;margin-bottom:16px}.advKind{display:flex}.advKind button{flex:1}}
 </style>
 </head>
 <body>
@@ -470,9 +479,9 @@ footer p{margin:0 0 6px}footer summary{cursor:pointer;font-weight:700}
     <h3 class="subh">點一個字，馬上開始</h3>
     <div class="chips" id="starter"></div>
     <div class="doors">
-      <a class="door" href="chunk.html"><span class="doorArt" aria-hidden="true"><i>I'm</i><i class="k">looking for</i><i>my cat</i></span><span><b>語塊練習室</b>198 個常用語塊：例句、克漏字、排句子</span></a>
+      <a class="door" href="chunk.html"><img src="img/chunk-hero.jpg" alt="" width="1200" height="800" loading="lazy"><span><b>語塊練習室</b>198 個常用語塊：例句、克漏字、排句子</span></a>
       <a class="door" href="morph.html"><img src="img/morph-hero.jpg" alt="" width="1200" height="800" loading="lazy"><span><b>單字變形記</b>把單字拆開來玩：聲音、拼字、音節、字首字尾</span></a>
-      <button class="door" data-adv="1"><img src="img/adv-hero.jpg" alt="" width="1200" height="800" loading="lazy"><span><b>進階單字測驗</b>最多 50 個單字混合出題，可列印試卷</span></button>
+      <button class="door" data-adv="1"><img src="img/adv-hero.jpg" alt="" width="1200" height="800" loading="lazy"><span><b>進階測驗</b>單字或語塊最多 50 個混合出題，可列印試卷</span></button>
     </div>
   </section>
 </div>
@@ -501,6 +510,7 @@ footer p{margin:0 0 6px}footer summary{cursor:pointer;font-weight:700}
     <li><strong>🖨 列印試卷／答案卷</strong>：出好題目後可以直接列印紙本試卷（上方有測驗日期、姓名、座號欄位），答案卷另外列印，方便老師批改。</li>
     <li><strong>📕 錯題本</strong>：答錯或沒作答的題目自動收進錯題本，可以聽整句複習、按「錯題重測」再考一次；答對的題目會自動移除。</li>
   </ul>
+  <p>最上面可以切換「🔗 語塊測驗」：按分類帶入語塊，或輸入最多 50 個語塊，同樣有三級題型、錯題本、試卷和答案卷。</p>
   <h4>其他小工具</h4>
   <ul>
     <li><strong>口音與速度</strong>：查詢框下方可切換美式、英式或 Kokoro AI 語音，並調整朗讀速度。</li>
@@ -1195,6 +1205,59 @@ const LV = {
   3:{name:'高級', icon:'🌳', desc:'不附中文、不能聽題目，只能靠閱讀；每題 5 個選項，全部是學過的單字，而且限時作答。'}
 };
 const ADV_MAX = 50;
+/* ---- 語塊測驗 ---- */
+ADV.kind='word';
+const isCk = ()=>ADV.kind==='chunk';
+const LVC = {
+  1:{name:'初級', icon:'🌱', desc:'題目附中文翻譯，可聽題目（含慢速）；干擾選項是用法明顯不同的語塊。'},
+  2:{name:'中級', icon:'🌿', desc:'不附中文翻譯，可聽題目；干擾選項改用清單裡其他練過的語塊。'},
+  3:{name:'高級', icon:'🌳', desc:'不附中文、不能聽題目，只能靠閱讀；每題 5 個選項，而且限時作答。'}
+};
+const lvOf = k=>(isCk()?LVC:LV)[k];
+const CKT={V:['動作','說明「做什麼」，會隨時態變化'],J:['感受／狀態','常接在 be 動詞後面，後面還要接對象'],A:['時間・地點・方式','補充什麼時候、在哪裡、怎麼做'],L:['連接・數量','後面一定要再接名詞或句子'],C:['會話','對話常用的開場或問法']};
+const CKG={daily:'日常生活',school:'學校學習',feel:'心情感受',time:'時間頻率',place:'地點方向',talk:'會話應答',think:'想法計畫',link:'數量連接'};
+let ckLoad=null;
+function needChunks(){ if(window.CHUNKS) return Promise.resolve(); if(!ckLoad) ckLoad=new Promise((ok,no)=>{ const x=document.createElement('script'); x.src='chunk-data.js'; x.onload=ok; x.onerror=()=>{ ckLoad=null; no(); }; document.head.appendChild(x); }); return ckLoad; }
+const ckFull = d=>d.t==='J'?'be '+d.c:d.c;
+const ckZh = d=>d.z.replace(/（.*?可換成.*?）/,'');
+const ckFind = c=>window.CHUNKS.find(d=>d.c===c);
+function ckParse(txt){
+  const norm=x=>x.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z' ]/g,' ').replace(/\s+/g,' ').trim();
+  const map={}; window.CHUNKS.forEach(d=>{ map[norm(d.c)]=d.c; map[norm(ckFull(d))]=d.c; });
+  const out=[], bad=[];
+  for(const raw of String(txt||'').split(/[,，、;；\n]+/)){ const w=norm(raw); if(!w) continue; const c=map[w]; if(c){ if(!out.includes(c)) out.push(c); } else if(!bad.includes(w)) bad.push(w); }
+  return { ok:out.slice(0,ADV_MAX), bad, over:Math.max(0,out.length-ADV_MAX) };
+}
+/* 干擾選項只用不同類型的語塊；動作與感受類不互相干擾，句首副詞、連接詞也避開，免得兩個答案都說得通 */
+const CKNO={V:'VJ',J:'JV',A:'A',L:'L',C:'C'};
+const CKSA=new Set(['at first','at last','in the end','in fact','for example','by the way','on the other hand','from now on','once upon a time','in the past','in the future','these days','at the moment','at least','of course',"I'm sorry",'excuse me','as soon as','even if','even though','as long as','so that','because of','a lot of','lots of','plenty of','most of','a few','a little']);
+const CKB=['at night','by bus','once a week','on foot','a cup of','a pair of','how often','how many',"why don't you",'look for','take care of','wait for','afraid of','proud of','late for'];
+function ckOpts(d,list,n){
+  // 每題三到四種類型都有；同一個干擾選項一份卷子最多用 3 次，免得被刪去法猜中
+  const ok=c=>{ const x=ckFind(c); return x && c!==d.c && !CKNO[d.t].includes(x.t) && !CKSA.has(c) && !(d.c==='a little'&&x.t==='A') && !(d.t==='J'&&/^at (home|school|work)$|^over there$/.test(c)); };
+  const use=ADV.foil||(ADV.foil={}), pick=[], cnt=c=>use[c]||0;
+  const all=window.CHUNKS.map(x=>x.c).filter(ok), src=(list.length?list:CKB).filter(ok);
+  while(pick.length<n){
+    const kinds=pick.map(c=>ckFind(c).t), free=a=>shuffle(a.filter(c=>!pick.includes(c)&&cnt(c)<3)).sort((a,b)=>cnt(a)-cnt(b));
+    const best=a=>{ const f=free(a), g=f.filter(c=>!kinds.includes(ckFind(c).t)); return g[0]; };
+    const c=best(src)||best(all)||free(src)[0]||free(all)[0]||shuffle(all.filter(c=>!pick.includes(c)))[0];
+    if(!c) break; pick.push(c); use[c]=cnt(c)+1;
+  }
+  return shuffle([d.c,...pick]);
+}
+function ckBuild(){
+  ADV.foil={}; const lv=ADV.level, per=ADV.words.length<5?2:1, qs=[];
+  ADV.words.forEach(c=>{ const d=ckFind(c); let pool=shuffle(d.q.filter(q=>!ADV.used.has(q[0]))); if(pool.length<per) pool=shuffle(d.q.slice());
+    pool.slice(0,per).forEach(q=>{ ADV.used.add(q[0]); qs.push({ck:1,en:q[0],zh:q[1],ans:d.c,surf:q[0].slice(q[3],q[4]),before:q[0].slice(0,q[3]),after:q[0].slice(q[4]),opts:ckOpts(d,lv===1?[]:ADV.words,lv===3?4:3),word:d.c}); }); });
+  ADV.qs=shuffle(qs); ADV.mode='test'; ADV.done=false; advRender();
+}
+function ckExplain(q){
+  const d=ckFind(q.ans), chg=q.surf.toLowerCase()!==q.ans.toLowerCase();
+  return `<div class="exp"><div><span class="tagx">題目中譯</span>${esc(q.zh)}</div><div class="ana"><span class="tagx">解析</span><ul>
+    <li>✓ <b>${esc(q.ans)}</b>：${esc(d.z)}${chg?`；這一句寫成 <b>${esc(q.surf)}</b>`:''}。空格需要「${CKT[d.t][0]}」語塊，${CKT[d.t][1]}。</li>
+    ${q.opts.filter(o=>o!==q.ans).map(o=>{ const x=ckFind(o); return `<li>✗ <b>${esc(o)}</b>：${esc(ckZh(x))}，屬於「${CKT[x.t][0]}」語塊，放進這一句不通。</li>`; }).join('')}</ul></div></div>`;
+}
+function advKind(k){ ADV.kind=k; ADV.round=0; clearInterval(ADV.timer); if(k!=='chunk') return advSetup(); const go=()=>{ if(ADV.kind==='chunk') advSetup(); }; if(window.CHUNKS) return go(); advEl().innerHTML=advHead('進階語塊測驗')+'<div class="card empty">語塊資料載入中…</div>'; needChunks().then(go).catch(()=>{ advEl().innerHTML=advHead('進階語塊測驗')+'<div class="card empty">語塊資料載入失敗，請確認網路後再試一次。<br><button class="btn" data-a="kind" data-k="chunk" style="margin-top:12px">再試一次</button></div>'; }); }
 function advParse(txt){
   const raw = String(txt||'').toLowerCase().split(/[\s,，、;；.。/]+/).map(w=>w.replace(/[^a-z'\-]/g,'')).filter(Boolean);
   const out=[], bad=[];
@@ -1236,6 +1299,7 @@ function advHarden(q, words, n){
   return q;
 }
 function advBuild(){
+  if(isCk()) return ckBuild();
   const words = ADV.words; const hard = ADV.round>0;
   const per = words.length<5? 2 : 1;
   let qs=[];
@@ -1253,7 +1317,7 @@ function advEl(){
   el.addEventListener('click', advClick);
   return el;
 }
-function advOpen(){ const el=advEl(); el.hidden=false; document.body.classList.add('advOn'); advSetup(); el.scrollTop=0; window.scrollTo(0,0); }
+function advOpen(k){ const el=advEl(); el.hidden=false; document.body.classList.add('advOn'); advKind(k==='chunk'?'chunk':'word'); el.scrollTop=0; window.scrollTo(0,0); }
 function advClose(){ const el=$('#adv'); if(el){ el.hidden=true; } document.body.classList.remove('advOn'); }
 function wrongBook(){ return store.get('advWrong', []); }
 function advHead(title, sub){
@@ -1262,35 +1326,38 @@ function advHead(title, sub){
     <button class="pill ${n?'orange':'ghost'}" data-a="book">📕 錯題本（${n}）</button></div>${sub?`<p class="muted advSub">${sub}</p>`:''}`;
 }
 function advSetup(){
-  const el=advEl(); const last = store.get('advWords', '');
-  el.innerHTML = advHead('進階單字測驗','把學過的單字一次混在一起考，看看是不是真的內化了。') + `
+  const el=advEl(); const last = store.get(isCk()?'advChunks':'advWords', '');
+  const ck=isCk();
+  el.innerHTML = advHead('進階測驗', ck?'把練過的語塊一次混在一起考，看看是不是真的內化了。':'把學過的單字一次混在一起考，看看是不是真的內化了。') + `
+  <div class="advKind" role="tablist" aria-label="測驗種類"><button role="tab" aria-selected="${!ck}" class="${ck?'':'on'}" data-a="kind" data-k="word">🧱 單字測驗</button><button role="tab" aria-selected="${ck}" class="${ck?'on':''}" data-a="kind" data-k="chunk">🔗 語塊測驗</button></div>
   <div class="card advCard">
     <div class="advIntro">
-      <img class="advHero" src="img/adv-hero.jpg" alt="進階單字測驗：安迪哥在白板前選出 enormous 的同義字 huge" width="1200" height="800" decoding="async">
+      ${ck?`<div class="ckArt" aria-hidden="true"><i>She</i><i class="k">？</i><i>her keys.</i><p><i>looks for</i><i>next to</i><i>how many</i></p></div>`:`<img class="advHero" src="img/adv-hero.jpg" alt="進階單字測驗：安迪哥在白板前選出 enormous 的同義字 huge" width="1200" height="800" decoding="async">`}
       <div>
-        <h3 class="stepH"><b>1</b><label for="advIn">輸入單字</label><small>最多 ${ADV_MAX} 個，用空白、逗號或換行隔開</small></h3>
-        <textarea id="advIn" rows="5" placeholder="例：beautiful, borrow, decide, kitchen, quickly…">${esc(last)}</textarea>
-        <div class="advRow"><span id="advCount" class="muted"></span><span class="advMini"><button class="pill" data-a="hist">⏱ 帶入最近查過的字</button><button class="pill" data-a="clear">清除</button></span></div>
+        <h3 class="stepH"><b>1</b><label for="advIn">${ck?'選語塊':'輸入單字'}</label><small>最多 ${ADV_MAX} 個，${ck?'用逗號或換行隔開':'用空白、逗號或換行隔開'}</small></h3>
+        <textarea id="advIn" rows="5" placeholder="${ck?'例：look for, next to, be good at…\n也可以按下面的分類直接帶入':'例：beautiful, borrow, decide, kitchen, quickly…'}">${esc(last)}</textarea>
+        <div class="advRow"><span id="advCount" class="muted"></span><span class="advMini"><button class="pill" data-a="hist">⏱ ${ck?'帶入練過的語塊':'帶入最近查過的字'}</button><button class="pill" data-a="clear">清除</button></span></div>
+        ${ck?`<div class="ckPick"><span class="muted">帶入分類</span>${Object.entries(CKG).map(([k,n])=>`<button class="pill" data-a="ckg" data-k="${k}">${n}</button>`).join('')}<button class="pill" data-a="ckr">🎲 隨機 20 個</button></div>`:''}
       </div>
     </div>
     <h3 class="stepH"><b>2</b>選題型</h3>
-    <div class="lvPick" role="radiogroup" aria-label="題型模式">${[1,2,3].map(k=>`<button class="lvCard${ADV.level===k?' on':''}" data-a="lv" data-i="${k}" role="radio" aria-checked="${ADV.level===k}"><b>${LV[k].icon} ${LV[k].name}</b><small>${LV[k].desc}</small></button>`).join('')}</div>
+    <div class="lvPick" role="radiogroup" aria-label="題型模式">${[1,2,3].map(k=>`<button class="lvCard${ADV.level===k?' on':''}" data-a="lv" data-i="${k}" role="radio" aria-checked="${ADV.level===k}"><b>${lvOf(k).icon} ${lvOf(k).name}</b><small>${lvOf(k).desc}</small></button>`).join('')}</div>
     <button class="btn orange advStart" data-a="start">開始測驗</button>
     <details class="advHow"><summary>測驗方式說明</summary><ul>
-      <li>每個單字出 1 題克漏字，少於 5 個字時每字 2 題，題目全部打散。</li>
+      <li>每個${ck?'語塊':'單字'}出 1 題克漏字，少於 5 個時每個 2 題，題目全部打散。</li>${ck?'<li>選項寫的是原形，填進句子會跟著時態變化，例如 look for 寫成 looking for。</li>':''}
       <li>作答時不會提示對錯，按「交卷」才公布分數與解析，答錯的題目自動收進錯題本。</li>
       <li>「再挑戰一次」會換成沒做過的例句、重新洗牌；得分 80% 以上可以升級到下一級。</li></ul></details>
   </div>`;
-  const ta=$('#advIn'); const upd=()=>{ const r=advParse(ta.value); $('#advCount').innerHTML=`可測驗 <b>${r.ok.length}</b> 個字`+(r.over?`（超過 ${ADV_MAX} 個，只取前 ${ADV_MAX} 個）`:'')+(r.bad.length?`<br><span style="color:#b3480f">字典找不到：${esc(r.bad.slice(0,12).join('、'))}${r.bad.length>12?'…':''}</span>`:''); };
+  const ta=$('#advIn'); const upd=()=>{ const r=(isCk()?ckParse:advParse)(ta.value); $('#advCount').innerHTML=`可測驗 <b>${r.ok.length}</b> 個${isCk()?'語塊':'字'}`+(r.over?`（超過 ${ADV_MAX} 個，只取前 ${ADV_MAX} 個）`:'')+(r.bad.length?`<br><span style="color:#b3480f">${isCk()?'還沒有收錄':'字典找不到'}：${esc(r.bad.slice(0,12).join('、'))}${r.bad.length>12?'…':''}</span>`:''); };
   ta.oninput=upd; upd();
 }
 function advRender(){
   const el=advEl(); const qs=ADV.qs; const review = ADV.mode==='review';
   if(!qs.length){ el.innerHTML = advHead(review?'錯題本複習':'進階單字測驗') + '<div class="card empty">這些字目前找不到可出題的例句，換幾個字試試。</div>'; return; }
-  const lv = review? 1 : ADV.level; const L=LV[lv];
-  const title = review? '錯題本重測' : `進階單字測驗・${L.icon} ${L.name}`+(ADV.round? `・再挑戰第 ${ADV.round} 次` : '');
-  el.innerHTML = advHead(title, review? `共 ${qs.length} 題。答對的題目會從錯題本移除。` : `共 ${ADV.words.length} 個單字、${qs.length} 題。全部作答後按「交卷」。`) +
-  `<div class="advTools"><button class="pill" data-a="setup">✏️ 換單字／題型</button><button class="pill" data-a="print" title="列印紙本試卷（不含答案）">🖨 列印試卷</button><button class="pill" data-a="printkey" title="另外列印答案卷">🖨 列印答案卷</button></div>
+  const lv = review? 1 : ADV.level; const L=lvOf(lv);
+  const title = review? '錯題本重測' : `進階${isCk()?'語塊':'單字'}測驗・${L.icon} ${L.name}`+(ADV.round? `・再挑戰第 ${ADV.round} 次` : '');
+  el.innerHTML = advHead(title, review? `共 ${qs.length} 題。答對的題目會從錯題本移除。` : `共 ${ADV.words.length} 個${isCk()?'語塊':'單字'}、${qs.length} 題。全部作答後按「交卷」。`) +
+  `<div class="advTools"><button class="pill" data-a="setup">✏️ 換${isCk()?'語塊':'單字'}／題型</button><button class="pill" data-a="print" title="列印紙本試卷（不含答案）">🖨 列印試卷</button><button class="pill" data-a="printkey" title="另外列印答案卷">🖨 列印答案卷</button></div>
   <div class="card advCard"><div id="advQs">${qs.map((q,i)=>`<div class="q advQ" data-i="${i}">
       <div class="stem">${lv<3?`<span class="qplay"><button class="icon" data-a="say" data-i="${i}" title="播放題目">🔊</button>${lv===1?`<button class="icon" data-a="say" data-slow="1" data-i="${i}" title="慢速播放">🐢</button>`:''}</span>`:''}${i+1}. ${esc(q.before)}<span class="blank">&nbsp;</span>${esc(q.after)}</div>${lv===1&&q.zh?`<div class="advZh">💡 ${esc(q.zh)}</div>`:''}
       <div class="opts">${q.opts.map(o=>`<button data-a="pick" data-i="${i}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
@@ -1299,7 +1366,7 @@ function advRender(){
       ${!review&&lv===3?'<span class="advTimer" id="advTimer"></span>':''}<button class="btn orange" data-a="submit">📝 交卷</button></div></div>`;
   qs.forEach(q=>{ q.sel=null; });
   clearInterval(ADV.timer); ADV.timer=null;
-  if(!review && lv===3){ ADV.left = qs.length*20; const tick=()=>{ const t=$('#advTimer'); if(!t||ADV.done){ clearInterval(ADV.timer); return; } const m=Math.floor(ADV.left/60), s=ADV.left%60; t.textContent=`⏱ ${m}:${String(s).padStart(2,'0')}`; t.classList.toggle('low', ADV.left<=30); if(ADV.left<=0){ clearInterval(ADV.timer); toast('時間到！自動交卷'); advSubmit(true); return; } ADV.left--; }; tick(); ADV.timer=setInterval(tick,1000); }
+  if(!review && lv===3){ ADV.left = qs.length*(isCk()?25:20); const tick=()=>{ const t=$('#advTimer'); if(!t||ADV.done){ clearInterval(ADV.timer); return; } const m=Math.floor(ADV.left/60), s=ADV.left%60; t.textContent=`⏱ ${m}:${String(s).padStart(2,'0')}`; t.classList.toggle('low', ADV.left<=30); if(ADV.left<=0){ clearInterval(ADV.timer); toast('時間到！自動交卷'); advSubmit(true); return; } ADV.left--; }; tick(); ADV.timer=setInterval(tick,1000); }
 }
 function advPick(i,o,btn){
   const q=ADV.qs[i]; if(ADV.done){ speak(o); return; }
@@ -1314,39 +1381,39 @@ function advSubmit(force){
   qs.forEach((q,i)=>{
     const el=document.querySelector(`.advQ[data-i="${i}"]`); const ok=q.sel===q.ans; if(ok) right++;
     el.querySelectorAll('.opts button').forEach(b=>{ b.classList.add('after'); if(b.dataset.o===q.ans) b.classList.add('ok'); if(b.dataset.o===q.sel&&!ok) b.classList.add('bad');
-      const lab=infoLabel(wordInfo(b.dataset.o, q.pos)); if(lab) b.insertAdjacentHTML('beforeend',`<small class="ozh">${esc(lab)}</small>`); });
-    el.querySelector('.blank').textContent=q.ans;
+      const lab=q.ck? ckZh(ckFind(b.dataset.o)) : infoLabel(wordInfo(b.dataset.o, q.pos)); if(lab) b.insertAdjacentHTML('beforeend',`<small class="ozh">${esc(lab)}</small>`); });
+    el.querySelector('.blank').textContent=q.surf||q.ans;
     const fb=el.querySelector('.fb'); fb.className='fb '+(ok?'ok':'bad');
-    fb.innerHTML=(ok?'✅ 答對了！':(q.sel?`❌ 你選 ${esc(q.sel)}，正確答案是 <b>${esc(q.ans)}</b>`:`⭕ 沒作答，正確答案是 <b>${esc(q.ans)}</b>`))+` <button class="icon" style="padding:2px 8px" data-a="sayfull" data-i="${i}" title="聽整句">🔊</button>`+explainQ(q);
+    fb.innerHTML=(ok?'✅ 答對了！':(q.sel?`❌ 你選 ${esc(q.sel)}，正確答案是 <b>${esc(q.ans)}</b>`:`⭕ 沒作答，正確答案是 <b>${esc(q.ans)}</b>`))+` <button class="icon" style="padding:2px 8px" data-a="sayfull" data-i="${i}" title="聽整句">🔊</button>`+(q.ck?ckExplain(q):explainQ(q));
     const key=q.en;
-    if(!ok){ const e=book.find(x=>x.en===key); if(e){ e.n=(e.n||1)+1; e.t=Date.now(); } else book.unshift({en:q.en, zh:q.zh, ans:q.ans, opts:q.opts, pos:q.pos, before:q.before, after:q.after, word:q.word, lemma:q.lemma, n:1, t:Date.now()}); }
+    if(!ok){ const e=book.find(x=>x.en===key); if(e){ e.n=(e.n||1)+1; e.t=Date.now(); } else book.unshift({ck:q.ck, surf:q.surf, en:q.en, zh:q.zh, ans:q.ans, opts:q.opts, pos:q.pos, before:q.before, after:q.after, word:q.word, lemma:q.lemma, n:1, t:Date.now()}); }
     else if(ADV.mode==='review'){ book=book.filter(x=>x.en!==key); }
   });
   store.set('advWrong', book.slice(0,300));
   const pct=Math.round(right/qs.length*100);
-  const grade = pct>=90? '🏆 太厲害了！這些單字已經真正內化。' : pct>=75? '👍 大部分都掌握了，把錯題再練一次就更穩。' : pct>=50? '💪 有一半以上會了，先看錯題本，再挑戰一次。' : '🌱 還在熟悉中，回到練習室把例句多唸幾次，再來挑戰。';
+  const grade = pct>=90? `🏆 太厲害了！這些${isCk()?'語塊':'單字'}已經真正內化。` : pct>=75? '👍 大部分都掌握了，把錯題再練一次就更穩。' : pct>=50? '💪 有一半以上會了，先看錯題本，再挑戰一次。' : '🌱 還在熟悉中，回到練習室把例句多唸幾次，再來挑戰。';
   const bar=document.querySelector('.advBar'); bar.classList.add('done');
   bar.innerHTML = `<div class="advResult"><div class="big">${right} / ${qs.length}　<b>${pct}%</b></div><div>${grade}</div>
     <div class="muted" style="font-size:.88rem">${ADV.mode==='review'?`答對的題目已從錯題本移除，錯題本還有 ${book.length} 題。`:`答錯或沒作答的 ${qs.length-right} 題已收進錯題本。`}</div></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap">${ADV.mode==='review'? `<button class="btn" data-a="bookquiz">🔁 再測一次錯題</button>` : `<button class="btn" data-a="again">🔁 再挑戰一次（換題・重新洗牌）</button>${pct>=80&&ADV.level<3?`<button class="btn orange" data-a="up">⬆️ 升級挑戰 ${LV[ADV.level+1].icon} ${LV[ADV.level+1].name}</button>`:''}`}
-    <button class="btn light" data-a="book">📕 看錯題本</button><button class="btn light" data-a="setup">✏️ 改單字清單</button></div>`;
+    <div style="display:flex;gap:8px;flex-wrap:wrap">${ADV.mode==='review'? `<button class="btn" data-a="bookquiz">🔁 再測一次錯題</button>` : `<button class="btn" data-a="again">🔁 再挑戰一次（換題・重新洗牌）</button>${pct>=80&&ADV.level<3?`<button class="btn orange" data-a="up">⬆️ 升級挑戰 ${lvOf(ADV.level+1).icon} ${lvOf(ADV.level+1).name}</button>`:''}`}
+    <button class="btn light" data-a="book">📕 看錯題本</button><button class="btn light" data-a="setup">✏️ 改${isCk()?'語塊':'單字'}清單</button></div>`;
   bar.scrollIntoView({behavior:'smooth', block:'center'});
 }
 function advPrint(key){
   const qs=ADV.qs; if(!qs.length) return;
-  const review=ADV.mode==='review', lv=review?1:ADV.level, L=LV[lv];
+  const review=ADV.mode==='review', lv=review?1:ADV.level, L=lvOf(lv), hasCk=qs.some(q=>q.ck);
   const d=new Date(), date=`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`;
   const AB='ABCDE';
-  const title = review? '錯題本複習測驗' : `英文單字克漏字測驗（${L.name}）`;
+  const title = review? '錯題本複習測驗' : `英文${isCk()?'語塊':'單字'}克漏字測驗（${L.name}）`;
   const head = `<header><h1>${esc(title)}${key?'<span class="tag">答案卷</span>':''}</h1>
     <div class="info"><span>測驗日期：${date}</span><span>姓名：<i class="ln"></i></span><span>座號：<i class="ln s"></i></span>${key?'':'<span>得分：<i class="ln s"></i></span>'}</div>
-    <p class="hint">${key? `共 ${qs.length} 題，每題 ${Number.isInteger(100/qs.length)?100/qs.length:(100/qs.length).toFixed(1)} 分。` : `請選出最適合填入空格的答案，把代號寫在題號前的括號內。共 ${qs.length} 題。`}</p></header>`;
+    <p class="hint">${key? `共 ${qs.length} 題，每題 ${Number.isInteger(100/qs.length)?100/qs.length:(100/qs.length).toFixed(1)} 分。` : `請選出最適合填入空格的答案，把代號寫在題號前的括號內。${hasCk?'語塊選項寫的是原形，填入時會依句子變化。':''}共 ${qs.length} 題。`}</p></header>`;
   let body;
   if(!key){
     body = '<ol class="qs">'+qs.map((q,i)=>`<li><div class="stem"><span class="br">（　　）</span>${i+1}. ${esc(q.before)}<span class="blank"></span>${esc(q.after)}</div>${lv===1&&q.zh?`<div class="zh">${esc(q.zh)}</div>`:''}<div class="opts">${q.opts.map((o,k)=>`<span>(${AB[k]}) ${esc(o)}</span>`).join('')}</div></li>`).join('')+'</ol>';
   }else{
     body = `<table class="grid"><tr>${qs.map((q,i)=>`<td><b>${i+1}</b>${AB[q.opts.indexOf(q.ans)]}</td>`).join('').replace(/((?:<td>.*?<\/td>){10})/g,'$1</tr><tr>')}</tr></table>
-    <ol class="keys">${qs.map((q,i)=>`<li><b>${i+1}. (${AB[q.opts.indexOf(q.ans)]}) ${esc(q.ans)}</b>　${esc(q.before)}<u>${esc(q.ans)}</u>${esc(q.after)}<div class="zh">${esc(q.zh||'')}</div></li>`).join('')}</ol>`;
+    <ol class="keys">${qs.map((q,i)=>`<li><b>${i+1}. (${AB[q.opts.indexOf(q.ans)]}) ${esc(q.ans)}</b>　${esc(q.before)}<u>${esc(q.surf||q.ans)}</u>${esc(q.after)}<div class="zh">${esc(q.zh||'')}</div></li>`).join('')}</ol>`;
   }
   const css=`@page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0}body{padding:0 14mm;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:#111;font-size:12pt;line-height:1.55;margin:0}
 header{border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}h1{font-size:17pt;margin:0 0 8px;display:flex;align-items:center;gap:10px}.tag{font-size:11pt;border:1.5px solid #111;border-radius:6px;padding:1px 8px}
@@ -1368,11 +1435,12 @@ function advBook(){
   const el=advEl(); const book=wrongBook();
   el.innerHTML = advHead('錯題本', book.length? `共 ${book.length} 題。先唸熟句子，再按「錯題重測」。答對就會從錯題本移除。` : '') +
   `<div class="card advCard">${book.length? `<div class="advRow" style="margin-bottom:10px"><button class="btn" data-a="bookquiz">🎯 錯題重測（隨機 ${Math.min(20,book.length)} 題）</button><button class="btn light" data-a="setup">🎓 回到進階測驗</button><button class="pill ghost" data-a="bookclear" style="margin-left:auto">🗑 清空錯題本</button></div>
-    ${book.map((x,i)=>`<div class="advWrong"><button class="icon" data-a="booksay" data-i="${i}" title="聽整句">🔊</button><div><div class="en">${esc(x.before)}<mark>${esc(x.ans)}</mark>${esc(x.after)}</div><div class="muted">${esc(x.zh||'')}</div></div><span class="cnt" title="答錯次數">錯 ${x.n||1} 次</span><button class="icon" data-a="bookdel" data-i="${i}" title="移除這題">✕</button></div>`).join('')}`
+    ${book.map((x,i)=>`<div class="advWrong"><button class="icon" data-a="booksay" data-i="${i}" title="聽整句">🔊</button><div><div class="en">${esc(x.before)}<mark>${esc(x.surf||x.ans)}</mark>${esc(x.after)}</div><div class="muted">${esc(x.zh||'')}</div></div><span class="cnt" title="答錯次數">錯 ${x.n||1} 次</span><button class="icon" data-a="bookdel" data-i="${i}" title="移除這題">✕</button></div>`).join('')}`
   : '<div class="empty">🎉 錯題本是空的！做完進階測驗，答錯的題目會自動收進來。</div><div style="text-align:center"><button class="btn" data-a="setup">🎓 開始進階測驗</button></div>'}</div>`;
 }
 function advBookQuiz(){
   const book=shuffle(wrongBook().slice()).slice(0,20);
+  if(book.some(x=>x.ck)&&!window.CHUNKS){ needChunks().then(advBookQuiz).catch(()=>toast('語塊資料載入失敗，請確認網路')); return; }
   ADV.qs = book.map(x=>({...x, opts:shuffle(x.opts.slice())})); ADV.mode='review'; ADV.done=false; advRender();
 }
 function advClick(e){
@@ -1382,9 +1450,14 @@ function advClick(e){
   if(a==='up'){ ADV.level=Math.min(3,ADV.level+1); store.set('advLevel',ADV.level); ADV.round=0; advBuild(); $('#adv').scrollTop=0; window.scrollTo(0,0); return; }
   if(a==='book'){ clearInterval(ADV.timer); return advBook(); }
   if(a==='setup'){ clearInterval(ADV.timer); return advSetup(); }
+  if(a==='kind') return advKind(t.dataset.k);
+  if(a==='ckg'||a==='ckr'||(a==='hist'&&isCk())){ const ta=$('#advIn'); const cur=ckParse(ta.value).ok; let add;
+    if(a==='ckg') add=window.CHUNKS.filter(d=>d.g===t.dataset.k).map(d=>d.c); else if(a==='ckr'){ ta.value=shuffle(window.CHUNKS.map(d=>d.c)).slice(0,20).join(', '); ta.oninput(); return; }
+    else { let p={}; try{ p=JSON.parse(localStorage.getItem('chunkProg')||'{}'); }catch(_){} add=Object.keys(p).filter(ckFind); if(!add.length){ toast('還沒有練過的語塊，先按分類帶入'); return; } }
+    const all=[...cur,...add.filter(c=>!cur.includes(c))]; if(all.length>ADV_MAX) toast(`最多 ${ADV_MAX} 個，只帶入前 ${ADV_MAX} 個`); ta.value=all.slice(0,ADV_MAX).join(', '); ta.oninput(); return; }
   if(a==='hist'){ const h=store.get('hist',[]); const ta=$('#advIn'); const cur=advParse(ta.value).ok; const add=h.filter(w=>!cur.includes(w)); ta.value=[...cur,...add].slice(0,ADV_MAX).join(', '); ta.oninput(); if(!h.length) toast('還沒有查過的字'); return; }
   if(a==='clear'){ $('#advIn').value=''; $('#advIn').oninput(); return; }
-  if(a==='start'){ const r=advParse($('#advIn').value); if(r.ok.length<2){ toast('至少輸入 2 個單字'); return; } store.set('advWords', r.ok.join(', ')); ADV.words=r.ok; ADV.round=0; ADV.used=new Set(); advBuild(); $('#adv').scrollTop=0; window.scrollTo(0,0); return; }
+  if(a==='start'){ const r=(isCk()?ckParse:advParse)($('#advIn').value); if(r.ok.length<2){ toast(isCk()?'至少選 2 個語塊':'至少輸入 2 個單字'); return; } store.set(isCk()?'advChunks':'advWords', r.ok.join(', ')); ADV.words=r.ok; ADV.round=0; ADV.used=new Set(); advBuild(); $('#adv').scrollTop=0; window.scrollTo(0,0); return; }
   if(a==='again'){ ADV.round++; advBuild(); $('#adv').scrollTop=0; window.scrollTo(0,0); return; }
   if(a==='pick') return advPick(i, t.dataset.o, t);
   if(a==='submit') return advSubmit();
@@ -1397,9 +1470,9 @@ function advClick(e){
   if(a==='bookclear'){ if(confirm('確定要清空錯題本嗎？')){ store.set('advWrong',[]); advBook(); } return; }
   if(a==='bookquiz'){ if(!wrongBook().length){ toast('錯題本是空的'); return; } advBookQuiz(); $('#adv').scrollTop=0; window.scrollTo(0,0); return; }
 }
-document.addEventListener('click', e=>{ if(e.target.closest('[data-adv]')) advOpen(); });
+document.addEventListener('click', e=>{ const b=e.target.closest('[data-adv]'); if(b) advOpen(b.dataset.adv); });
 document.addEventListener('click', e=>{ const j=e.target.closest('[data-jump]'); if(!j) return; e.preventDefault(); const t=document.getElementById(j.dataset.jump); if(t) t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}); });
-if(new URLSearchParams(location.search).has('adv')) advOpen();
+{ const a=new URLSearchParams(location.search).get('adv'); if(a!==null) advOpen(a); }
 window.__test = {speakable, syllabify, parseArpa, kkWord, ipaToArpa, lookup, makeQ, lemmaOf, formsOf, getCur:()=>cur};
 })();
 </script>
