@@ -418,6 +418,7 @@ footer p{margin:0 0 6px}footer summary{cursor:pointer;font-weight:700}
 @media(max-width:350px){.chips{grid-template-columns:repeat(2,1fr)}.seg button{padding-left:8px;padding-right:8px;font-size:.84rem}.intro h1{font-size:1.25rem}.advBar:not(.done){gap:5px;font-size:.88rem;padding-left:8px}.advBar:not(.done) .advTimer{padding-left:6px;padding-right:6px}}
 .hist{align-items:center}
 @media(max-width:350px){.search input{padding-left:12px;padding-right:8px}}
+.hist .histClr{border-style:dashed;color:var(--muted);font-weight:600;min-height:32px;white-space:nowrap}.hist .histClr:hover{border-color:var(--accent);color:var(--accent)}.hist button{min-height:32px}
 
 .advQ .opts button.bad,.advQ .opts button.sel.bad{border-color:#d2584f;background:#fde9e7;box-shadow:none}.advQ .opts button.ok,.advQ .opts button.sel.ok{border-color:#2c9a5e;background:#e2f5ea;box-shadow:none}
 .advKind{display:inline-flex;gap:4px;margin:14px 0 0;padding:5px;border-radius:16px;background:var(--brand)}
@@ -1155,8 +1156,9 @@ function buildQuiz(mode){
 function addHist(w){ let h=store.get('hist',[]); h=[w,...h.filter(x=>x!==w)].slice(0,30); store.set('hist',h); renderHist(); }
 function renderHist(){
   const h=store.get('hist',[]);
-  $('#hist').innerHTML = h.length? '<span class="muted" style="font-size:.85rem">最近查過：</span>'+h.slice(0,15).map(w=>`<button data-w="${esc(w)}">${esc(w)}</button>`).join('') : '';
-  $('#hist').querySelectorAll('button').forEach(b=>b.onclick=()=>lookup(b.dataset.w));
+  $('#hist').innerHTML = h.length? '<span class="muted" style="font-size:.85rem">最近查過：</span>'+h.slice(0,15).map(w=>`<button data-w="${esc(w)}">${esc(w)}</button>`).join('')+'<button class="histClr" id="histClr" title="清除最近查過的單字">✕ 清除</button>' : '';
+  $('#hist').querySelectorAll('button[data-w]').forEach(b=>b.onclick=()=>lookup(b.dataset.w));
+  if($('#histClr')) $('#histClr').onclick=()=>{ const old=store.get('hist',[]); store.set('hist',[]); $('#hist').innerHTML='<span class="muted" style="font-size:.85rem">已清除最近查過的單字</span><button class="histClr" id="histUndo">↩ 復原</button>'; $('#histUndo').onclick=()=>{ store.set('hist',old); renderHist(); }; };
 }
 function copyWord(){
   const w = cur? cur.word : $('#q').value.trim();
