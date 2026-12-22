@@ -1156,7 +1156,7 @@ function advPrint(key){
     body = `<table class="grid"><tr>${qs.map((q,i)=>`<td><b>${i+1}</b>${AB[q.opts.indexOf(q.ans)]}</td>`).join('').replace(/((?:<td>.*?<\/td>){10})/g,'$1</tr><tr>')}</tr></table>
     <ol class="keys">${qs.map((q,i)=>`<li><b>${i+1}. (${AB[q.opts.indexOf(q.ans)]}) ${esc(q.ans)}</b>　${esc(q.before)}<u>${esc(q.ans)}</u>${esc(q.after)}<div class="zh">${esc(q.zh||'')}</div></li>`).join('')}</ol>`;
   }
-  const css=`@page{size:A4;margin:16mm 14mm}*{box-sizing:border-box}body{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:#111;font-size:12pt;line-height:1.55;margin:0}
+  const css=`@page{size:A4;margin:0}*{box-sizing:border-box}html,body{margin:0}body{padding:0 14mm;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:#111;font-size:12pt;line-height:1.55;margin:0}
 header{border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}h1{font-size:17pt;margin:0 0 8px;display:flex;align-items:center;gap:10px}.tag{font-size:11pt;border:1.5px solid #111;border-radius:6px;padding:1px 8px}
 .info{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:12pt}.ln{display:inline-block;width:9em;border-bottom:1px solid #111;height:1.1em;vertical-align:bottom}.ln.s{width:4em}
 .hint{margin:8px 0 0;font-size:10.5pt;color:#333}
@@ -1164,8 +1164,8 @@ ol{padding:0;margin:0;list-style:none}.qs li{break-inside:avoid;margin:0 0 11px}
 .blank{display:inline-block;width:6.5em;border-bottom:1px solid #111;margin:0 4px}.opts{display:flex;flex-wrap:wrap;gap:4px 28px;margin:3px 0 0 4.6em;font-family:Georgia,"Times New Roman",serif}
 .zh{font-size:10pt;color:#444;margin-left:4.6em}.grid{border-collapse:collapse;margin:4px 0 14px;width:100%}.grid td{border:1px solid #111;text-align:center;padding:4px;width:10%;font-size:12pt}.grid td b{display:block;font-size:9pt;color:#444}
 .keys li{break-inside:avoid;margin:0 0 7px;font-family:Georgia,"Times New Roman",serif}.keys .zh{margin-left:2.2em;font-family:inherit}.keys u{text-decoration:underline;font-weight:700}
-footer{margin-top:14px;font-size:9pt;color:#666;text-align:right}`;
-  const html=`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>${esc(title)}${key?'－答案卷':''}</title><style>${css}</style></head><body>${head}${body}<footer>英文口說一點通・單字練習室｜進階單字測驗</footer></body></html>`;
+table.pg{width:100%;border-collapse:collapse}table.pg td{padding:0}.sp{height:15mm}`;
+  const html=`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title> </title><style>${css}</style></head><body><table class="pg"><thead><tr><td><div class="sp"></div></td></tr></thead><tfoot><tr><td><div class="sp"></div></td></tr></tfoot><tbody><tr><td>${head}${body}</td></tr></tbody></table></body></html>`;
   let f=document.getElementById('advPrintF'); if(f) f.remove();
   f=document.createElement('iframe'); f.id='advPrintF'; f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
   document.body.appendChild(f);
