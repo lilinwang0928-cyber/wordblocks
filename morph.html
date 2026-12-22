@@ -699,7 +699,8 @@ $('sorBtn').onclick=()=>{sorOpen=!sorOpen;renderMore()}
 function fromHash(){const h=decodeURIComponent((location.hash||'').slice(1)).toLowerCase();if(!h)return false;const v=allWords.find(a=>a.w===h)||allWords.find(a=>a.r===h);if(v){playing=false;pick(v);return true}return false}
 window.addEventListener('hashchange',fromHash)
 if(!fromHash())render()
-</script>
+</script></html>
+<script src="sorfill.js" defer></script>
 <script>
 /* ===== 單字變形記 2.0・八大探索館 ===== */
 (()=>{
@@ -1083,4 +1084,4 @@ async function load(){
 init()
 addEventListener('hashchange',()=>{const h=decodeURIComponent((location.hash||'').slice(1)).toLowerCase();if(DATA&&DATA.D[h]&&h!==cur)go(h)})
 })()
-</script></html>
+</script>
