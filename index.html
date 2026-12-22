@@ -243,6 +243,7 @@ body.advOn{overflow:hidden}
 .advWrong{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line,#e1e6e8)}
 .advWrong>div{flex:1}.advWrong .en{font-size:17px;font-weight:600}.advWrong mark{background:#ffe1ac;color:#864607;border-radius:5px;padding:0 3px}
 .advWrong .cnt{font-size:12.5px;background:#fde8dc;color:#b3480f;border-radius:999px;padding:2px 9px;white-space:nowrap}
+.advHero{display:block;width:100%;max-width:600px;height:auto;border-radius:22px;margin:12px auto 0;box-shadow:0 8px 24px #17304a1f}
 .lvPick{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:12px 0 4px}
 .lvCard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px 14px;border-radius:16px;background:#fff;border:2px solid var(--line,#e1e6e8);box-shadow:0 3px 0 var(--line,#e1e6e8);cursor:pointer;font:inherit}
 .lvCard b{font-size:17px}.lvCard small{color:var(--muted,#55687b);line-height:1.5;font-size:13px}
@@ -1077,7 +1078,7 @@ function advHead(title, sub){
 }
 function advSetup(){
   const el=advEl(); const last = store.get('advWords', '');
-  el.innerHTML = advHead('進階單字測驗','把學過的單字一次混在一起考，看看是不是真的內化了。') + `
+  el.innerHTML = advHead('進階單字測驗','把學過的單字一次混在一起考，看看是不是真的內化了。') + `<img class="advHero" src="img/adv-hero.jpg" alt="進階單字測驗：小木偶在白板前選出 enormous 的同義字 huge" width="1200" height="800" decoding="async">`+`
   <div class="card advCard">
     <label class="lbl" for="advIn">輸入要測驗的單字（最多 ${ADV_MAX} 個，用空白、逗號或換行隔開）</label>
     <textarea id="advIn" rows="5" placeholder="例：beautiful, borrow, decide, kitchen, quickly…">${esc(last)}</textarea>
