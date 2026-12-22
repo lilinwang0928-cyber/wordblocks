@@ -326,6 +326,7 @@ body.advOn{overflow:hidden}
   <p>按上方或克漏字旁的「🎓 進階單字測驗」，一次輸入<strong>最多 50 個單字</strong>（也可以帶入最近查過的字），全部混在一起出克漏字題。分三種題型模式：<strong>🌱 初級</strong>（附中文翻譯、可慢速聽題目）、<strong>🌿 中級</strong>（不附中文，選項改成學過的單字）、<strong>🌳 高級</strong>（不能聽題目、5 個選項、限時作答）。作答時不提示對錯，按「交卷」才公布分數與解析，可以實測學生是否<strong>真正內化</strong>。</p>
   <ul>
     <li><strong>🔁 再挑戰一次</strong>：換成沒做過的例句、題目重新洗牌；得分 80% 以上會出現「⬆️ 升級挑戰」，直接進到下一級。</li>
+    <li><strong>🖨 列印試卷／答案卷</strong>：出好題目後可以直接列印紙本試卷（上方有測驗日期、姓名、座號欄位），答案卷另外列印，方便老師批改。</li>
     <li><strong>📕 錯題本</strong>：答錯或沒作答的題目自動收進錯題本，可以聽整句複習、按「錯題重測」再考一次；答對的題目會自動移除。</li>
   </ul>
   <h4>其他小工具</h4>
@@ -1103,7 +1104,7 @@ function advRender(){
       <div class="opts">${q.opts.map(o=>`<button data-a="pick" data-i="${i}" data-o="${esc(o)}">${esc(o)}</button>`).join('')}</div>
       <div class="fb"></div></div>`).join('')}</div>
     <div class="advBar"><span id="advProg" class="score">已作答 0 / ${qs.length}</span><span class="prog" aria-hidden="true"><i id="advBarI"></i></span>
-      ${!review&&lv===3?'<span class="advTimer" id="advTimer"></span>':''}<button class="btn light" data-a="setup">✏️ 換單字／題型</button><button class="btn" data-a="submit">📝 交卷</button></div></div>`;
+      ${!review&&lv===3?'<span class="advTimer" id="advTimer"></span>':''}<button class="btn light" data-a="setup">✏️ 換單字／題型</button><button class="btn light" data-a="print" title="列印紙本試卷（不含答案）">🖨 列印試卷</button><button class="btn light" data-a="printkey" title="另外列印答案卷">🖨 列印答案卷</button><button class="btn" data-a="submit">📝 交卷</button></div></div>`;
   qs.forEach(q=>{ q.sel=null; });
   clearInterval(ADV.timer); ADV.timer=null;
   if(!review && lv===3){ ADV.left = qs.length*20; const tick=()=>{ const t=$('#advTimer'); if(!t||ADV.done){ clearInterval(ADV.timer); return; } const m=Math.floor(ADV.left/60), s=ADV.left%60; t.textContent=`⏱ ${m}:${String(s).padStart(2,'0')}`; t.classList.toggle('low', ADV.left<=30); if(ADV.left<=0){ clearInterval(ADV.timer); toast('時間到！自動交卷'); advSubmit(true); return; } ADV.left--; }; tick(); ADV.timer=setInterval(tick,1000); }
@@ -1139,6 +1140,38 @@ function advSubmit(force){
     <button class="btn light" data-a="book">📕 看錯題本</button><button class="btn light" data-a="setup">✏️ 改單字清單</button></div>`;
   bar.scrollIntoView({behavior:'smooth', block:'center'});
 }
+function advPrint(key){
+  const qs=ADV.qs; if(!qs.length) return;
+  const review=ADV.mode==='review', lv=review?1:ADV.level, L=LV[lv];
+  const d=new Date(), date=`${d.getFullYear()} 年 ${d.getMonth()+1} 月 ${d.getDate()} 日`;
+  const AB='ABCDE';
+  const title = review? '錯題本複習測驗' : `英文單字克漏字測驗（${L.name}）`;
+  const head = `<header><h1>${esc(title)}${key?'<span class="tag">答案卷</span>':''}</h1>
+    <div class="info"><span>測驗日期：${date}</span><span>姓名：<i class="ln"></i></span><span>座號：<i class="ln s"></i></span>${key?'':'<span>得分：<i class="ln s"></i></span>'}</div>
+    <p class="hint">${key? `共 ${qs.length} 題，每題 ${Number.isInteger(100/qs.length)?100/qs.length:(100/qs.length).toFixed(1)} 分。` : `請選出最適合填入空格的答案，把代號寫在題號前的括號內。共 ${qs.length} 題。`}</p></header>`;
+  let body;
+  if(!key){
+    body = '<ol class="qs">'+qs.map((q,i)=>`<li><div class="stem"><span class="br">（　　）</span>${i+1}. ${esc(q.before)}<span class="blank"></span>${esc(q.after)}</div>${lv===1&&q.zh?`<div class="zh">${esc(q.zh)}</div>`:''}<div class="opts">${q.opts.map((o,k)=>`<span>(${AB[k]}) ${esc(o)}</span>`).join('')}</div></li>`).join('')+'</ol>';
+  }else{
+    body = `<table class="grid"><tr>${qs.map((q,i)=>`<td><b>${i+1}</b>${AB[q.opts.indexOf(q.ans)]}</td>`).join('').replace(/((?:<td>.*?<\/td>){10})/g,'$1</tr><tr>')}</tr></table>
+    <ol class="keys">${qs.map((q,i)=>`<li><b>${i+1}. (${AB[q.opts.indexOf(q.ans)]}) ${esc(q.ans)}</b>　${esc(q.before)}<u>${esc(q.ans)}</u>${esc(q.after)}<div class="zh">${esc(q.zh||'')}</div></li>`).join('')}</ol>`;
+  }
+  const css=`@page{size:A4;margin:16mm 14mm}*{box-sizing:border-box}body{font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif;color:#111;font-size:12pt;line-height:1.55;margin:0}
+header{border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}h1{font-size:17pt;margin:0 0 8px;display:flex;align-items:center;gap:10px}.tag{font-size:11pt;border:1.5px solid #111;border-radius:6px;padding:1px 8px}
+.info{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:12pt}.ln{display:inline-block;width:9em;border-bottom:1px solid #111;height:1.1em;vertical-align:bottom}.ln.s{width:4em}
+.hint{margin:8px 0 0;font-size:10.5pt;color:#333}
+ol{padding:0;margin:0;list-style:none}.qs li{break-inside:avoid;margin:0 0 11px}.stem{font-family:Georgia,"Times New Roman",serif;font-size:12.5pt}.br{font-family:inherit;margin-right:2px}
+.blank{display:inline-block;width:6.5em;border-bottom:1px solid #111;margin:0 4px}.opts{display:flex;flex-wrap:wrap;gap:4px 28px;margin:3px 0 0 4.6em;font-family:Georgia,"Times New Roman",serif}
+.zh{font-size:10pt;color:#444;margin-left:4.6em}.grid{border-collapse:collapse;margin:4px 0 14px;width:100%}.grid td{border:1px solid #111;text-align:center;padding:4px;width:10%;font-size:12pt}.grid td b{display:block;font-size:9pt;color:#444}
+.keys li{break-inside:avoid;margin:0 0 7px;font-family:Georgia,"Times New Roman",serif}.keys .zh{margin-left:2.2em;font-family:inherit}.keys u{text-decoration:underline;font-weight:700}
+footer{margin-top:14px;font-size:9pt;color:#666;text-align:right}`;
+  const html=`<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>${esc(title)}${key?'－答案卷':''}</title><style>${css}</style></head><body>${head}${body}<footer>英文口說一點通・單字練習室｜進階單字測驗</footer></body></html>`;
+  let f=document.getElementById('advPrintF'); if(f) f.remove();
+  f=document.createElement('iframe'); f.id='advPrintF'; f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+  document.body.appendChild(f);
+  const doc=f.contentWindow.document; doc.open(); doc.write(html); doc.close();
+  setTimeout(()=>{ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ const w=window.open('','_blank'); if(w){ w.document.write(html); w.document.close(); w.print(); } else toast('無法開啟列印，請允許彈出視窗'); } }, 400);
+}
 function advBook(){
   const el=advEl(); const book=wrongBook();
   el.innerHTML = advHead('錯題本', book.length? `共 ${book.length} 題。先唸熟句子，再按「錯題重測」。答對就會從錯題本移除。` : '') +
@@ -1163,6 +1196,8 @@ function advClick(e){
   if(a==='again'){ ADV.round++; advBuild(); $('#adv').scrollTop=0; window.scrollTo(0,0); return; }
   if(a==='pick') return advPick(i, t.dataset.o, t);
   if(a==='submit') return advSubmit();
+  if(a==='print') return advPrint(false);
+  if(a==='printkey') return advPrint(true);
   if(a==='say'){ const q=ADV.qs[i]; const s=ADV.done? q.en : (q.before+' blank '+q.after).replace(/\s+/g,' ').replace(/ ([?.!,;:])/g,'$1').trim(); speak(s,{rate:t.dataset.slow?0.6:undefined}); return; }
   if(a==='sayfull'){ speak(ADV.qs[i].en); return; }
   if(a==='booksay'){ speak(wrongBook()[i].en); return; }
