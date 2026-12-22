@@ -1,15 +1,17 @@
 <!doctype html><html lang="zh-Hant"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>單字變形記 2.0｜SoR</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="theme-color" content="#8dddfd">
 <meta name="claude:search" content="英文單字拆解互動學習頁：輸入單字，在八大探索館拆音素、字素、音節、語素，看單字家族、合體字、文法變化與一字多義；另有精選字族變形台，含英文口說一點通注音積木、例句朗讀與字義挑戰題。像字族變形實驗台與單字小測驗。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f8f8f3;color:#192f44;font:16px/1.55 system-ui,sans-serif}button,select,input{font:inherit;color:inherit;border:1.5px solid #d7dfe3;background:white;border-radius:14px;padding:10px 15px;cursor:pointer;font-weight:650}button:hover,select:hover{border-color:#6852c6;transform:translateY(-1px)}button:focus-visible{outline:3px solid #efa342}header,main{width:min(1100px,93%);margin:auto}.row,header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:20px 0;justify-content:space-between;border-bottom:1px solid #dfe4df}a{color:#41536a;text-decoration:none;font-size:14px;font-weight:700}header b{font-size:19px}.logo{background:#65e1bb;border-radius:60% 40% 45% 55%;width:41px;height:36px;display:grid;place-items:center;box-shadow:inset 0 -4px #38c5a5}nav{justify-content:space-between;margin:26px auto 22px}h1,h2,p{margin:0}h1{font-size:clamp(30px,4vw,42px);letter-spacing:.04em}small,.muted{color:#55687b;font-size:14px}.tabs{padding:5px;border-radius:17px;background:#eaece9}.tabs button{border:none;background:none;color:#536277}.tabs .on,.primary{background:#5642bc;color:white;box-shadow:0 3px 7px #4732a624}article{display:grid;grid-template-columns:1.38fr 1fr;gap:20px}section,aside,.foot{background:white;border:1px solid #dce5e3;border-radius:26px;overflow:hidden;box-shadow:0 5px 0 #192f4406}.stage{background:radial-gradient(#bbe7dd 1px,transparent 1.3px) 0 0/20px 20px,#e4faf3;position:relative;isolation:isolate;height:340px;display:grid;place-items:center}.stage .row{position:absolute;top:16px;left:18px;right:18px;justify-content:space-between;font-size:14px;color:#186254;font-weight:bold}.stage button{border:none;background:#ffffffcf;color:#215e57;padding:7px 13px}.cell{position:relative;display:grid;place-items:center;top:10px;width:76%;height:73%;transition:width .55s cubic-bezier(.2,1.5,.3,1)}#bodyShape{transition:d .6s ease}.cell svg{position:absolute;width:100%;height:100%;overflow:visible;z-index:-1;filter:drop-shadow(0 10px 5px #319a942b)}.face{position:absolute;top:22%;display:flex;align-items:center;gap:13px}.face i{width:14px;height:21px;background:#153746;border-radius:50%;box-shadow:inset 3px 4px #ffffff30}.face em{width:24px;height:14px;border:4px solid #153746;border-radius:0 0 24px 24px;border-top:0;transform:translateY(7px)}.face:before,.face:after{content:"";width:28px;height:13px;border-radius:50%;background:#ffada7;transform:translateY(17px)}.word{font:900 50px/1.15 'Trebuchet MS',sans-serif;letter-spacing:-.035em;margin-top:32px;color:#10463e}.pre{color:#7b299f}.suf{color:#a33d0f}.bubble{position:absolute;border:2px solid #72cfba88;border-radius:50%;background:radial-gradient(circle at 30% 23%,white 9%,transparent 12%),#a1eeda70;animation:float 4s ease-in-out infinite alternate}@keyframes float{to{translate:0 -12px}}.pop{animation:pop .55s}@keyframes pop{35%{scale:1.06 .87}65%{scale:.97 1.05}}.info,aside{padding:23px 26px}.info h2{font-size:25px}.tag{font-size:14px;background:#e0f8ef;color:#176655;padding:4px 10px;border-radius:9px}.listen{margin-left:auto;border:none;background:#eeeafd;color:#5740ba;padding:8px 13px}#sentence{font-size:20px;margin:15px 0 3px;font-weight:550}mark{color:#583ec1;background:#f0ebff;padding:1px 3px;border-radius:4px}aside h2{font-size:21px}label,h3{display:block;font-size:15px;margin:18px 0 8px;font-weight:750}select{width:100%;background:#fafbfa}aside button{flex:1;white-space:nowrap;padding:9px 11px}button small{display:block;font-weight:500;font-size:13px}.active{background:#f1edff;border-color:#6951c6;color:#5938a9;box-shadow:inset 0 0 0 1px #6951c6}#suffix .active{background:#fff1e3;color:#943708;border-color:#e59759;box-shadow:inset 0 0 0 1px #e59759}.note{border-radius:15px;background:#f6f5fc;padding:14px 16px;margin-top:20px;font-size:15px}.note b{display:block;color:#5941b3;font-size:18px;margin-bottom:4px}.foot{margin:20px 0;padding:19px 24px}.foot h3{margin:0 0 12px}.foot button{font-size:17px}footer{display:flex;align-items:center;gap:10px;margin:18px 0 32px;flex-wrap:wrap}footer select{width:auto;font-size:14px;padding:7px}#quiz button{width:100%;margin:6px 0}#quiz h2{margin:12px 0} [hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:#f8f3ea;color:#17383c;font:16px/1.55 system-ui,sans-serif}button,select,input{font:inherit;color:inherit;border:1.5px solid #d7dfe3;background:white;border-radius:14px;padding:10px 15px;cursor:pointer;font-weight:650}button:hover,select:hover{border-color:#1f6b66;transform:translateY(-1px)}button:focus-visible{outline:3px solid #efa342}header,main{width:min(1100px,93%);margin:auto}.row,header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:20px 0;justify-content:space-between;border-bottom:1px solid #dfe4df}a{color:#41536a;text-decoration:none;font-size:14px;font-weight:700}header b{font-size:19px}.logo{background:#65e1bb;border-radius:60% 40% 45% 55%;width:41px;height:36px;display:grid;place-items:center;box-shadow:inset 0 -4px #38c5a5}nav{justify-content:space-between;margin:26px auto 22px}h1,h2,p{margin:0}h1{font-size:clamp(30px,4vw,42px);letter-spacing:.04em}small,.muted{color:#56696c;font-size:14px}.tabs{padding:5px;border-radius:17px;background:#eaece9}.tabs button{border:none;background:none;color:#536277}.tabs .on,.primary{background:#1f6b66;color:white;box-shadow:0 3px 7px #154f4b24}article{display:grid;grid-template-columns:1.38fr 1fr;gap:20px}section,aside,.foot{background:white;border:1px solid #dce5e3;border-radius:26px;overflow:hidden;box-shadow:0 5px 0 #17383c06}.stage{background:radial-gradient(#bbe7dd 1px,transparent 1.3px) 0 0/20px 20px,#e4faf3;position:relative;isolation:isolate;height:340px;display:grid;place-items:center}.stage .row{position:absolute;top:16px;left:18px;right:18px;justify-content:space-between;font-size:14px;color:#186254;font-weight:bold}.stage button{border:none;background:#ffffffcf;color:#215e57;padding:7px 13px}.cell{position:relative;display:grid;place-items:center;top:10px;width:76%;height:73%;transition:width .55s cubic-bezier(.2,1.5,.3,1)}#bodyShape{transition:d .6s ease}.cell svg{position:absolute;width:100%;height:100%;overflow:visible;z-index:-1;filter:drop-shadow(0 10px 5px #319a942b)}.face{position:absolute;top:22%;display:flex;align-items:center;gap:13px}.face i{width:14px;height:21px;background:#153746;border-radius:50%;box-shadow:inset 3px 4px #ffffff30}.face em{width:24px;height:14px;border:4px solid #153746;border-radius:0 0 24px 24px;border-top:0;transform:translateY(7px)}.face:before,.face:after{content:"";width:28px;height:13px;border-radius:50%;background:#ffada7;transform:translateY(17px)}.word{font:900 50px/1.15 'Trebuchet MS',sans-serif;letter-spacing:-.035em;margin-top:32px;color:#10463e}.pre{color:#7b299f}.suf{color:#a33d0f}.bubble{position:absolute;border:2px solid #72cfba88;border-radius:50%;background:radial-gradient(circle at 30% 23%,white 9%,transparent 12%),#a1eeda70;animation:float 4s ease-in-out infinite alternate}@keyframes float{to{translate:0 -12px}}.pop{animation:pop .55s}@keyframes pop{35%{scale:1.06 .87}65%{scale:.97 1.05}}.info,aside{padding:23px 26px}.info h2{font-size:25px}.tag{font-size:14px;background:#e0f8ef;color:#176655;padding:4px 10px;border-radius:9px}.listen{margin-left:auto;border:none;background:#e0efec;color:#154f4b;padding:8px 13px}#sentence{font-size:20px;margin:15px 0 3px;font-weight:550}mark{color:#154f4b;background:#e0efec;padding:1px 3px;border-radius:4px}aside h2{font-size:21px}label,h3{display:block;font-size:15px;margin:18px 0 8px;font-weight:750}select{width:100%;background:#fafbfa}aside button{flex:1;white-space:nowrap;padding:9px 11px}button small{display:block;font-weight:500;font-size:13px}.active{background:#e0efec;border-color:#1f6b66;color:#154f4b;box-shadow:inset 0 0 0 1px #1f6b66}#suffix .active{background:#fff1e3;color:#943708;border-color:#e59759;box-shadow:inset 0 0 0 1px #e59759}.note{border-radius:15px;background:#eff6f4;padding:14px 16px;margin-top:20px;font-size:15px}.note b{display:block;color:#154f4b;font-size:18px;margin-bottom:4px}.foot{margin:20px 0;padding:19px 24px}.foot h3{margin:0 0 12px}.foot button{font-size:17px}footer{display:flex;align-items:center;gap:10px;margin:18px 0 32px;flex-wrap:wrap}footer select{width:auto;font-size:14px;padding:7px}#quiz button{width:100%;margin:6px 0}#quiz h2{margin:12px 0} [hidden]{display:none!important}
 @media(max-width:800px){article{grid-template-columns:1fr}main,header{max-width:610px}.stage{height:265px}header{padding:12px 0}header b{font-size:16px}nav{margin:15px 0}.tabs{width:100%}.tabs button{flex:1;padding:8px}.info,aside,.foot{padding:16px}.info h2{font-size:21px}.face{scale:.8}.row{gap:7px}article{gap:12px}.foot{margin-top:12px}.stage .row{top:9px}.info .listen{font-size:14px}#sentence{font-size:18px}h3,label{margin-top:12px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#find{width:100%;cursor:text;margin-top:10px;font-size:16px;font-weight:400}#matches{max-height:190px;overflow:auto}#matches button{display:block;text-align:left;width:100%;border:none;border-radius:6px;font-size:15px}#matches button:hover{background:#eeeaff}#matches button span{float:right;color:#52667a;font-size:13px}#matches small{display:block;padding:5px}aside button{min-width:70px} .note{overflow-wrap:anywhere}.stage{height:clamp(310px,27vw,390px)}@media(max-width:800px){.stage{height:230px} .info{padding:12px} #sentence{margin-top:7px}} #tools{margin-top:12px}#tools a.listen{margin-left:0;display:inline-flex;align-items:center;border-radius:14px;padding:8px 13px;font-weight:650}#sorBtn{margin-left:0}#sorBtn.on{background:#5642bc;color:#fff}
-#sorbox iframe{display:block;width:100%;height:460px;border:1.5px solid #dce5e3;border-radius:16px;margin-top:12px;background:#f8fafc}#sorbox .fb{display:block;margin-top:4px}#sorbox a{color:#5642bc}
-#more h4{margin:16px 0 6px;font-size:15px}.ms{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px dashed #dce5e3}.ms .listen{margin-left:0;padding:4px 10px}.ms small{color:#55687b}
-#choices small.om{display:block;font-weight:500;font-size:13px;color:#55687b;min-height:0}#choices button.wrong{opacity:.55;border-color:#e59759}
-.exp{margin-top:12px;background:#f6f5fc;border-radius:15px;padding:12px 14px;font-size:15px;line-height:1.7}.exp ul{margin:4px 0 0;padding-left:1.1em}.tagx{display:inline-block;background:#192f44;color:#fff;border-radius:6px;font-size:12px;padding:0 7px;margin-right:6px}
-.src{font-size:13px;color:#55687b;margin:-18px 0 30px}.src a{font-size:13px;text-decoration:underline}
+#find{width:100%;cursor:text;margin-top:10px;font-size:16px;font-weight:400}#matches{max-height:190px;overflow:auto}#matches button{display:block;text-align:left;width:100%;border:none;border-radius:6px;font-size:15px}#matches button:hover{background:#e0efec}#matches button span{float:right;color:#52667a;font-size:13px}#matches small{display:block;padding:5px}aside button{min-width:70px} .note{overflow-wrap:anywhere}.stage{height:clamp(310px,27vw,390px)}@media(max-width:800px){.stage{height:230px} .info{padding:12px} #sentence{margin-top:7px}} #tools{margin-top:12px}#tools a.listen{margin-left:0;display:inline-flex;align-items:center;border-radius:14px;padding:8px 13px;font-weight:650}#sorBtn{margin-left:0}#sorBtn.on{background:#1f6b66;color:#fff}
+#sorbox iframe{display:block;width:100%;height:460px;border:1.5px solid #dce5e3;border-radius:16px;margin-top:12px;background:#f8fafc}#sorbox .fb{display:block;margin-top:4px}#sorbox a{color:#1f6b66}
+#more h4{margin:16px 0 6px;font-size:15px}.ms{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px dashed #dce5e3}.ms .listen{margin-left:0;padding:4px 10px}.ms small{color:#56696c}
+#choices small.om{display:block;font-weight:500;font-size:13px;color:#56696c;min-height:0}#choices button.wrong{opacity:.55;border-color:#e59759}
+.exp{margin-top:12px;background:#eff6f4;border-radius:15px;padding:12px 14px;font-size:15px;line-height:1.7}.exp ul{margin:4px 0 0;padding-left:1.1em}.tagx{display:inline-block;background:#17383c;color:#fff;border-radius:6px;font-size:12px;padding:0 7px;margin-right:6px}
+.src{font-size:13px;color:#56696c;margin:-18px 0 30px}.src a{font-size:13px;text-decoration:underline}
 @media(max-width:800px){#sorbox iframe{height:520px}}
 
 #ex2{--ph:#3f7fc4;--phb:#e4effb;--gr:#e06a2c;--grb:#fde9dd;--sy:#20977f;--syb:#dcf4ef;--mo:#6852c6;--mob:#ece8fb;margin:18px 0 34px}
@@ -143,8 +145,87 @@
 
 #ex2 .exhero{display:block;width:100%;max-width:720px;height:auto;margin:4px auto 16px;border-radius:24px;box-shadow:0 8px 24px #17304a1f}
 @media(max-width:760px){#ex2 .exhero{border-radius:18px}}
+
+/* ===== 共用導覽列（練習室、變形記同一套） ===== */
+.rooms{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 18px;padding:0;flex-wrap:wrap}
+.roomTabs{display:flex;gap:4px;padding:5px;border-radius:18px;background:#1f6b66}
+.room{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;box-shadow:none;color:#eaf6f3;font:inherit;font-weight:800;font-size:16px;line-height:1.3;text-decoration:none;padding:8px 15px;border-radius:14px;cursor:pointer;white-space:nowrap}
+.room:hover{background:#ffffff24;transform:none}
+.room.on{background:#fff8ec;color:#154f4b}
+.room i,.roomTools i{font-style:normal}
+.room .blobFace{display:inline-grid;place-items:center;width:32px;height:25px;border-radius:60% 40% 45% 55%/55% 50% 50% 45%;background:#93f4cd;color:#153746;font-size:13px;letter-spacing:-1px;font-weight:800}
+.roomTools{display:flex;gap:2px}
+.roomTools a,.roomTools button{display:inline-flex;align-items:center;gap:5px;border:0;background:none;box-shadow:none;color:#1f5a56;font:inherit;font-size:14px;font-weight:700;text-decoration:none;padding:8px 10px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.roomTools a:hover,.roomTools button:hover{background:#dcece8;transform:none}
+.roomTools [hidden]{display:none}
+@media(max-width:760px){
+  .rooms{gap:6px;margin-bottom:12px}
+  .roomTabs{width:100%}.room{flex:1;flex-direction:column;gap:2px;font-size:14px;padding:7px 4px}.room i{font-size:18px;line-height:25px}
+  .roomTools{width:100%}.roomTools a,.roomTools button{flex:1;justify-content:center;font-size:13px;padding:7px 2px;gap:3px}
+}
+@media(max-width:380px){.roomTools i{display:none}}
+
+/* ===== 2026-12-22 版面重整：與練習室同一套配色字體；紫色只留給「語素」 ===== */
+body{background:linear-gradient(180deg,#e3f1f3 0,#f1f3ea 300px,#f8f3ea 620px) no-repeat #f8f3ea;color:#17383c;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+header,main{width:min(1040px,calc(100% - 40px));max-width:none}
+header{display:block;border:0;padding:16px 0 0}
+header nav.rooms{margin:0 0 18px}
+button:hover,select:hover{border-color:#1f6b66;transform:none}
+section,aside,.foot{border-color:#e6dccb;box-shadow:0 8px 22px rgba(60,45,20,.06);background:#fffdf9}
+#ex2{margin:0 0 34px;--ph:#2f6fb3;--gr:#c9500f;--sy:#1c8476}
+#ex2 .exintro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px;align-items:center;margin-bottom:16px}
+#ex2 .exhero{max-width:none;margin:0;border:4px solid #fff;box-shadow:0 10px 28px rgba(23,59,71,.14)}
+#ex2 .exintro h1{font-size:clamp(28px,4vw,40px);font-weight:900;color:#154f4b;letter-spacing:.02em}
+#ex2 .exintro h1 small{font-size:.45em;background:#1f6b66;color:#fff;border-radius:9px;padding:3px 10px;margin-left:6px;vertical-align:middle;letter-spacing:0;font-weight:800}
+#ex2 .motto{font-size:16px;color:#46595b;margin:6px 0 16px;line-height:1.7}
+#ex2 .exbar{flex-wrap:nowrap}
+#ex2 .exbar input{flex:1;min-width:0;font-family:Nunito,"Noto Sans TC",sans-serif;font-size:20px;font-weight:700;border:2px solid #c6dedb;border-radius:16px;padding:12px 16px;background:#fff}
+#ex2 .exbar input:focus{outline:none;border-color:#1f6b66;box-shadow:0 0 0 4px #e0efec}
+#ex2 .exbar .go{flex:none;background:#c9500f;border-color:#c9500f;box-shadow:0 4px 0 #9f3f0c;border-radius:16px;font-weight:900;font-size:18px;padding:12px 20px}
+#ex2 .starter{margin:14px 0 12px;gap:7px}
+#ex2 .starter button{background:#fff;border-color:#d9cfbd;color:#17383c;font-family:Nunito,sans-serif;font-weight:800;font-size:16px;padding:5px 14px}
+#ex2 .starter button:hover{background:#e0efec;border-color:#1f6b66}
+#ex2 .prog{background:#fdeadd;color:#8a3a0c}
+#ex2 .guide{background:#fffdf9;border:1.5px solid #e6dccb;font-size:15.5px;padding:10px 18px;margin:0 0 14px}
+#ex2 .guide summary{cursor:pointer;font-weight:800;color:#154f4b}
+#ex2 .legend{margin:14px 0 8px;font-size:14px}
+#ex2 .ring{gap:12px}
+#ex2 .hall{display:grid;grid-template-columns:auto 1fr;align-content:center;gap:0 12px;border-color:#e0d5c2;box-shadow:none;background:#fffdf9;padding:12px 16px}
+#ex2 .hall i{grid-row:1/3;align-self:center;font-size:28px;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--cb)}
+#ex2 .hall b{font-size:17px;align-self:end;line-height:1.35}#ex2 .hall small{font-size:13.5px;color:#56696c;line-height:1.4}
+#ex2 .hall:hover{transform:none;border-color:var(--c)}
+#ex2 .hall.on{box-shadow:inset 0 0 0 1px var(--c)}
+#ex2 .hall.on b{color:var(--c)}
+#ex2 #exShow{background:#1f6b66;border-color:#1f6b66}
+#ex2 .mins{color:#a83a08;background:#ffe6d6}
+#ex2 .core .zh{font-size:15.5px}
+#ex2 .panel{background:#fffdf9;border-width:2px;box-shadow:0 8px 22px rgba(60,45,20,.06);padding:20px 24px}
+#ex2 .panel h3{font-size:22px;font-weight:900}
+#ex2 .panel .sub{font-size:15px}
+#ex2 .br{padding:16px 0 10px;border-top-color:#e6dccb}
+#ex2 .br h4{font-size:17.5px;font-weight:900}#ex2 .br h4 em{font-size:14.5px}
+#ex2 .chips{gap:8px}
+#ex2 .chip{background:#fff;border-color:#e0d5c2;font-family:Nunito,"Noto Sans TC",sans-serif;font-weight:800;font-size:17px;padding:6px 7px 6px 14px}
+#ex2 .chip .zh{font-size:13.5px;font-family:"Noto Sans TC",sans-serif}
+#ex2 .chip button,#ex2 .sbtn{background:#e0efec;color:#154f4b}
+#ex2 .chip button{padding:4px 9px;font-size:13px}
+#ex2 .sbtn{padding:6px 13px;font-size:14.5px}
+#ex2 .tip{background:#f7efdf;font-size:15px;padding:11px 15px}
+#ex2 .ptabs button.on{box-shadow:none}
+#ex2 .sorx a{color:#1f6b66}
+.exsep{font-size:24px;font-weight:900;color:#154f4b;margin-top:36px;border-top:0;padding-top:0}
+.word,#sentence,#family button{font-family:Nunito,"Noto Sans TC",sans-serif}
+@media(max-width:760px){
+  header,main{width:calc(100% - 28px)}header{padding-top:10px}header nav.rooms{margin-bottom:12px}
+  #ex2 .exintro{display:block}#ex2 .exhero{margin-bottom:14px}
+  #ex2 .motto{margin-bottom:12px;font-size:15px}#ex2 .motto br{display:none}
+  #ex2 .hall{padding:9px 10px;gap:0 9px}#ex2 .hall i{grid-row:1;width:36px;height:36px;font-size:22px;border-radius:11px}#ex2 .hall b{font-size:15.5px;align-self:center}
+  #ex2 .legend{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px}#ex2 .legend span{padding:4px 8px}
+  #ex2 .panel{padding:16px 14px}
+}
 </style>
-<header><b class=row><span class=logo>•ᴗ•</span>SoR 英文探索室</b><a href="./">← 回單字練習室</a></header>
+<header><nav class=rooms aria-label=導覽><div class=roomTabs><a class=room href="./"><i>🧱</i>單字練習室</a><a class="room on" href="morph.html" aria-current=page><span class=blobFace>•ᴗ•</span>單字變形記</a><a class=room href="./?adv=1"><i>🎓</i>進階測驗</a></div>
+<div class=roomTools><a href="https://sor-tone.web.app/" target="_blank" rel="noopener" title="開啟英文口說一點通"><i>🗣️</i>一點通 ↗</a><button onclick="location.reload()" title="重新整理，取得最新版"><i>🔄</i>重新整理</button></div></nav></header>
 <main><nav><div><h1>單字變形記</h1><p class=muted id=sub></p></div><div class=tabs><button id=free class=on>自由變形</button><button id=game>字義挑戰</button></div></nav>
 <article><section><div class=stage id=stage><div class=row><span id=count></span><button id=shuffle>⤨ 換一組</button></div>
 <div class=cell id=cell><svg viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden=true><defs><linearGradient id=g x2="0" y2="1"><stop stop-color="#93f4cd"/><stop offset=".55" stop-color="#abf6de"/><stop offset="1" stop-color="#40d5b0"/></linearGradient></defs>
@@ -755,7 +836,8 @@ function sound(w){
   if(!idx)buildIdx()
   const same=(idx.key.get(k)||[]).filter(x=>x!==w)
   const ex=new Set([w,...same]);const lim=a=>a.slice(0,12)
-  const B=(t,em,ws)=>br(t,em,chips(ws)+`<div style="margin-top:6px">${cmpBtn(ws)}</div>`)
+  const none=[]
+  const B=(t,em,ws)=>{ws=ws.filter(x=>!BADW.has(x));if(!ws.length){none.push(t);return ''}return br(t,em,chips(ws)+`<div style="margin-top:8px">${cmpBtn(ws)}</div>`)}
   const wild=i=>{const q=[...p];q[i]='*';return (idx.wild.get(i+'|'+q.join(' '))||[])}
   if(p.length<=8){
     const vi=p.map((x,i)=>VOW.has(x)?i:-1).filter(i=>i>=0)
@@ -768,6 +850,8 @@ function sound(w){
     out+=B('音素重組','同樣的積木，換個順序',(lim(uniq(idx.bag.get([...p].sort().join(' '))||[],ex).filter(x=>strip(ent(x).p).join(' ')!==k))))
   }else out+=`<p class=tip>這個字有 ${p.length} 個音素，比較長；換音遊戲先用短一點的字玩，例如 cat、ship、smile。</p>`
   if(same.length)out+=B('同音不同字','聲音一樣，拼法不同',same.slice(0,8))
+  const nn=none.filter(t=>t!=='同音不同字')
+  if(nn.length)out+=`<p class=tip>${nn.length===6?`<b>${H(w)}</b> 換一個音不會變成別的常用字。想玩換音遊戲，試試短一點的字：`:`這幾項沒有找到常用字：${nn.join('、')}。`}${nn.length===6?['cat','ship','light','make'].map(x=>`<button class=sbtn data-go=${x}>${x}</button>`).join(' '):''}</p>`
   return out
 }
 function graphemes(w){const g=X(w).g;if(!g)return null;return g.split(' ').map(s=>{const i=s.lastIndexOf(':');return [s.slice(0,i),s.slice(i+1)]})}
@@ -842,8 +926,9 @@ function root(w){
     if(rf.length)out+=br(`同字根 ${H(r.root)}（${H(r.m)}）的字`,'',chips(rf))
   }else out+=br('拆語素','',`<p class=tip><b>${H(w)}</b> 本身就是一個基底字（不能再拆的語素）。試試在它前後加字首、字尾，或點下面的變形字。</p>`)
   const {pw,sw}=affixes(base)
-  out+=br('字首變形蟲',`在 ${H(base)} 前面加字首`,chips(pw))
-  out+=br('字尾變形蟲',`在 ${H(base)} 後面加字尾`,chips(sw))
+  if(pw.length)out+=br('字首變形蟲',`在 ${H(base)} 前面加字首`,chips(pw))
+  if(sw.length)out+=br('字尾變形蟲',`在 ${H(base)} 後面加字尾`,chips(sw))
+  if(!pw.length||!sw.length)out+=`<p class=tip>${!pw.length&&!sw.length?'字首和字尾':!pw.length?'字首':'字尾'}還沒有收錄 ${H(base)} 的變形字。</p>`
   return out
 }
 function lemmaOf(w){const e=ent(w);const m=e&&e.x.match(/(?:^|\/)0:([^/]+)/);if(m&&DATA.D[m[1]]&&m[1]!==w)return m[1];if(!INV)buildInv();const iv=INV[w];return iv&&DATA.D[iv[0]]?iv[0]:null}
@@ -1037,9 +1122,13 @@ function go(w,push=true){
 }
 function init(){
   const box=document.createElement('div');box.id='ex2'
-  box.innerHTML=`<img class=exhero src="img/morph-hero.jpg" alt="單字變形記：小木偶把 un 積木接到 happy 前面，變成 unhappy" width=1200 height=800 decoding=async><div class=exhead><div><h1>單字變形記 <small>2.0</small> <span class=prog id=exProg></span></h1><p class=motto>拆得開，拼得回；聽得見，唸得出；看得懂，變得通；學一字，識一家。</p></div></div>
-  <div class=exbar><input id=exIn type=search placeholder="輸入一個英文單字，例如 unhappiness" aria-label="輸入英文單字" autocomplete=off spellcheck=false><button class=go id=exGo>🦠 變形！</button></div>
-  <div class=guide><b>怎麼玩？</b><ol><li>在上面輸入一個英文單字，按「🦠 變形！」，或直接點下面的推薦字。</li><li>單字會出現在中間的變形蟲身上。點變形蟲周圍的<b>八個館</b>，下面就會長出拆解的積木。</li><li>點任何單字聽發音；點單字旁的 <b>↪</b>，它就變成中間的新字，繼續探索。</li><li>按變形蟲身上的「<b>▶ 變形秀</b>」，看整個字族一個一個變身；每一館右上角切到「<b>🎯 闖關練習</b>」可以答題闖關。</li></ol><div class=starter>推薦字：${['cat','light','banana','happy','unhappiness','rainbow','run','care','transport','teacher'].map(w=>`<button data-go="${w}">${w}</button>`).join('')}</div></div>
+  let seen=false;try{seen=!!localStorage.getItem('morphGuide');localStorage.setItem('morphGuide','1')}catch(e){}
+  box.innerHTML=`<div class=exintro><img class=exhero src="img/morph-hero.jpg" alt="單字變形記：安迪哥把 un 積木接到 happy 前面，變成 unhappy" width=1200 height=800 decoding=async>
+  <div><h1>單字變形記 <small>2.0</small></h1><p class=motto>拆得開，拼得回；聽得見，唸得出；<br>看得懂，變得通；學一字，識一家。</p>
+  <div class=exbar><input id=exIn type=search placeholder="輸入英文單字，例：happy" aria-label="輸入英文單字" autocomplete=off autocapitalize=off spellcheck=false><button class=go id=exGo>變形！</button></div>
+  <div class=starter>${['cat','light','happy','unhappiness','rainbow','run','care','transport'].map(w=>`<button data-go="${w}">${w}</button>`).join('')}</div>
+  <span class=prog id=exProg></span></div></div>
+  <details class=guide${seen?'':' open'}><summary>怎麼玩？</summary><ol><li>輸入一個英文單字按「變形！」，或直接點推薦字，單字就會出現在變形蟲身上。</li><li>點變形蟲旁邊的<b>八個館</b>，下面會打開拆解內容。</li><li>點任何單字聽發音；點單字旁的 <b>↪</b>，它就變成中間的新字，繼續探索。</li><li>按「<b>▶ 變形秀</b>」看整個字族一個一個變身；在每一館切到「<b>🎯 闖關練習</b>」可以答題。</li></ol></details>
   <div class=msg id=exMsg aria-live=polite></div><div class=trail id=exTrail></div>
   <div class=legend><span class=u-ph>音素：最小的聲音（看注音積木）</span><span class=u-gr>字素：寫出聲音的字母</span><span class=u-sy>音節：一拍一拍的節奏</span><span class=u-mo>語素：有意思的最小單位</span></div>
   <div class=ring>${HALLS.slice(0,3).map(hb).join('')}<div class=blob id=exBlob><svg viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden=true><defs><linearGradient id=exg x2="0" y2="1"><stop stop-color="#bfeaff"/><stop offset=".6" stop-color="#9fe3d6"/><stop offset="1" stop-color="#6fd3b6"/></linearGradient></defs><path fill="url(#exg)" stroke="#45bfa3" stroke-width="3" d="M24 110 Q18 44 98 40 T210 14 Q292 6 320 50 T388 118 Q404 196 334 210 T214 244 Q132 262 98 220 T24 110Z"/><ellipse cx="104" cy="64" rx="24" ry="9" fill="#fff" opacity=".7" transform="rotate(-16 104 64)"/></svg>

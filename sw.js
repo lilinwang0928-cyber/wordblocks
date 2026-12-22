@@ -1,5 +1,5 @@
 /* 單字練習室：離線快取。網頁與探索館資料先抓最新版；Kokoro 錄音檔聽過就存起來。一點通積木仍需連網。 */
-const CACHE = 'wordblocks-v16';
+const CACHE = 'wordblocks-v17';
 const CORE = ['./', './index.html', './morph.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-32.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
