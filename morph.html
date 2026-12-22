@@ -197,7 +197,8 @@ section,aside,.foot{border-color:#e6dccb;box-shadow:0 8px 22px rgba(60,45,20,.06
 #ex2 .hall.on{box-shadow:inset 0 0 0 1px var(--c)}
 #ex2 .hall.on b{color:var(--c)}
 #ex2 #exShow{background:#1f6b66;border-color:#1f6b66}
-#ex2 .mins{color:#a83a08;background:#ffe6d6}
+#ex2 .mins{color:#a83a08;background:#ffe6d6;animation:minsOff .5s 1.8s forwards}#ex2 .mins.all{color:inherit;background:none;padding:0;animation:none}
+@keyframes minsOff{to{color:#10463e;background:transparent;padding:0}}
 #ex2 .core .zh{font-size:15.5px}
 #ex2 .panel{background:#fffdf9;border-width:2px;box-shadow:0 8px 22px rgba(60,45,20,.06);padding:20px 24px}
 #ex2 .panel h3{font-size:22px;font-weight:900}
@@ -1015,7 +1016,7 @@ function morphTo(w){
   // 第一步：要被換掉的字母變紅、彈走
   el.innerHTML=H(old.slice(0,a))+(delS?`<span class=mdel>${H(delS)}</span>`:'')+H(old.slice(old.length-b))
   const d=el.querySelector('.mdel')
-  const step2=()=>{el.innerHTML=[...w.slice(0,a)].map(c=>`<span>${H(c)}</span>`).join('')+(insS?`<span class=mins>${H(insS)}</span>`:'')+[...w.slice(w.length-b)].map(c=>`<span>${H(c)}</span>`).join('');
+  const step2=()=>{el.innerHTML=[...w.slice(0,a)].map(c=>`<span>${H(c)}</span>`).join('')+(insS?`<span class="mins${insS===w?" all":""}">${H(insS)}</span>`:'')+[...w.slice(w.length-b)].map(c=>`<span>${H(c)}</span>`).join('');
     const i=el.querySelector('.mins');if(i)i.animate([{transform:'translateY(26px) scale(.3)',opacity:0},{transform:'translateY(-6px) scale(1.15)',opacity:1,offset:.7},{transform:'none',opacity:1}],{duration:520,easing:'cubic-bezier(.2,1.4,.4,1)'});bounce()}
   if(d){d.animate([{transform:'none',opacity:1},{transform:'translateY(-30px) rotate(-12deg) scale(.4)',opacity:0}],{duration:380,easing:'ease-in',fill:'forwards'});setTimeout(step2,360)}else step2()
 }
