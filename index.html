@@ -416,6 +416,8 @@ footer p{margin:0 0 6px}footer summary{cursor:pointer;font-weight:700}
 
 @media(max-width:350px){.advBar:not(.done) .prog{display:none}.advBar .btn{padding-left:10px;padding-right:10px}}
 @media(max-width:350px){.chips{grid-template-columns:repeat(2,1fr)}.seg button{padding-left:8px;padding-right:8px;font-size:.84rem}.intro h1{font-size:1.25rem}.advBar:not(.done){gap:5px;font-size:.88rem;padding-left:8px}.advBar:not(.done) .advTimer{padding-left:6px;padding-right:6px}}
+.hist{align-items:center}
+@media(max-width:350px){.search input{padding-left:12px;padding-right:8px}}
 
 .advQ .opts button.bad,.advQ .opts button.sel.bad{border-color:#d2584f;background:#fde9e7;box-shadow:none}.advQ .opts button.ok,.advQ .opts button.sel.ok{border-color:#2c9a5e;background:#e2f5ea;box-shadow:none}
 .advKind{display:inline-flex;gap:4px;margin:14px 0 0;padding:5px;border-radius:16px;background:var(--brand)}
@@ -451,7 +453,7 @@ footer p{margin:0 0 6px}footer summary{cursor:pointer;font-weight:700}
 <section class="card searchCard">
   <label class="lbl" for="q">查一個英文單字</label>
   <div class="search">
-    <input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="輸入英文單字，例：beautiful">
+    <input id="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例：beautiful">
     <button class="go" id="go">查詢</button>
     <div class="sugg" id="sugg"></div>
   </div>
