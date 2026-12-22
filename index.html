@@ -257,18 +257,18 @@ body.advOn{overflow:hidden}
 /* ===== 共用導覽列（練習室、變形記同一套） ===== */
 .rooms{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;margin:0 0 18px;padding:0;flex-wrap:wrap}
 .roomTabs{display:flex;gap:4px;padding:5px;border-radius:18px;background:#1f6b66}
-.room{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;box-shadow:none;color:#eaf6f3;font:inherit;font-weight:800;font-size:16px;line-height:1.3;text-decoration:none;padding:8px 15px;border-radius:14px;cursor:pointer;white-space:nowrap}
+.room{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:none;box-shadow:none;color:#eaf6f3;font:inherit;font-weight:800;font-size:16px;line-height:1.3;text-decoration:none;padding:8px 11px;border-radius:14px;cursor:pointer;white-space:nowrap}
 .room:hover{background:#ffffff24;transform:none}
 .room.on{background:#fff8ec;color:#154f4b}
 .room i,.roomTools i{font-style:normal}
 .room .blobFace{display:inline-grid;place-items:center;width:32px;height:25px;border-radius:60% 40% 45% 55%/55% 50% 50% 45%;background:#93f4cd;color:#153746;font-size:13px;letter-spacing:-1px;font-weight:800}
 .roomTools{display:flex;gap:2px}
-.roomTools a,.roomTools button{display:inline-flex;align-items:center;gap:5px;border:0;background:none;box-shadow:none;color:#1f5a56;font:inherit;font-size:14px;font-weight:700;text-decoration:none;padding:8px 10px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.roomTools a,.roomTools button{display:inline-flex;align-items:center;gap:5px;border:0;background:none;box-shadow:none;color:#1f5a56;font:inherit;font-size:14px;font-weight:700;text-decoration:none;padding:8px 7px;border-radius:12px;cursor:pointer;white-space:nowrap}
 .roomTools a:hover,.roomTools button:hover{background:#dcece8;transform:none}
 .roomTools [hidden]{display:none}
 @media(max-width:760px){
   .rooms{gap:6px;margin-bottom:12px}
-  .roomTabs{width:100%}.room{flex:1;flex-direction:column;gap:2px;font-size:14px;padding:7px 4px}.room i{font-size:18px;line-height:25px}
+  .roomTabs{width:100%}.room{flex:1;flex-direction:column;gap:2px;font-size:13.5px;padding:7px 1px}.room i{font-size:18px;line-height:25px}
   .roomTools{width:100%}.roomTools a,.roomTools button{flex:1;justify-content:center;font-size:13px;padding:7px 2px;gap:3px}
 }
 @media(max-width:380px){.roomTools i{display:none}}
@@ -404,6 +404,15 @@ footer p{margin:0 0 6px}footer summary{cursor:pointer;font-weight:700}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 @media(max-width:560px){.advBar{gap:8px;flex-wrap:nowrap;padding:8px 8px 8px 12px}.advBar .prog{min-width:0}.advBar:not(.done)>*{white-space:nowrap}.advBar .btn{padding-left:12px;padding-right:12px}.advBar.done{flex-wrap:wrap}}
+
+/* 語塊練習室入口 */
+.doors{grid-template-columns:repeat(3,1fr)}
+.door{grid-template-columns:1fr;gap:0;padding:0;align-items:start}.door img,.doorArt{height:auto;aspect-ratio:3/2;min-height:0}.door>span:last-child{padding:12px 16px 14px}
+.doorArt{display:flex;flex-wrap:wrap;gap:8px;align-content:center;justify-content:center;padding:0 14px;background:#1f6b66}
+.doorArt i{font-style:normal;font-weight:900;font-size:1.15rem;line-height:1.3;color:#17383c;background:#fff8ec;border-radius:10px;padding:6px 11px;box-shadow:0 3px 0 #0f3f3b}.doorArt .k{background:#ffc9a3}
+.chkRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.chkRow>b{font-size:.92rem;color:var(--brand-d)}
+.chkRow a{display:inline-flex;gap:7px;align-items:baseline;border:1.5px solid #e6c9a0;background:#fff;border-radius:12px;padding:6px 12px;font-weight:800;color:var(--ink);text-decoration:none}.chkRow a:hover{border-color:var(--accent);background:#fdeadd}.chkRow small{font-weight:500;color:var(--muted)}
+@media(max-width:760px){.doors{grid-template-columns:1fr}.door{grid-template-columns:44% 1fr;align-items:center}.door img,.doorArt{height:100%;aspect-ratio:auto;min-height:112px}.doorArt i{font-size:.95rem;padding:4px 8px}}
 </style>
 </head>
 <body>
@@ -411,6 +420,7 @@ footer p{margin:0 0 6px}footer summary{cursor:pointer;font-weight:700}
 <nav class="rooms" aria-label="單字練習室導覽">
   <div class="roomTabs">
     <a class="room on" id="btnHome" href="./" aria-current="page"><i>🧱</i>單字練習室</a>
+    <a class="room" href="chunk.html" title="語塊練習室：一次記一整塊"><i>🔗</i>語塊練習室</a>
     <a class="room" id="btnMorph" href="morph.html" title="單字變形記：八大探索館"><span class="blobFace">•ᴗ•</span>單字變形記</a>
     <button class="room" data-adv="1" title="最多 50 個單字的混合克漏字測驗"><i>🎓</i>進階測驗</button>
   </div>
@@ -460,6 +470,7 @@ footer p{margin:0 0 6px}footer summary{cursor:pointer;font-weight:700}
     <h3 class="subh">點一個字，馬上開始</h3>
     <div class="chips" id="starter"></div>
     <div class="doors">
+      <a class="door" href="chunk.html"><span class="doorArt" aria-hidden="true"><i>I'm</i><i class="k">looking for</i><i>my cat</i></span><span><b>語塊練習室</b>198 個常用語塊：例句、克漏字、排句子</span></a>
       <a class="door" href="morph.html"><img src="img/morph-hero.jpg" alt="" width="1200" height="800" loading="lazy"><span><b>單字變形記</b>把單字拆開來玩：聲音、拼字、音節、字首字尾</span></a>
       <button class="door" data-adv="1"><img src="img/adv-hero.jpg" alt="" width="1200" height="800" loading="lazy"><span><b>進階單字測驗</b>最多 50 個單字混合出題，可列印試卷</span></button>
     </div>
@@ -493,7 +504,7 @@ footer p{margin:0 0 6px}footer summary{cursor:pointer;font-weight:700}
   <h4>其他小工具</h4>
   <ul>
     <li><strong>口音與速度</strong>：查詢框下方可切換美式、英式或 Kokoro AI 語音，並調整朗讀速度。</li>
-    <li><strong>單字變形記</strong>：拆解音素、字素、音節、字首字根字尾，看單字家族怎麼變身。</li>
+    <li><strong>語塊練習室</strong>：把常常一起出現的字（例如 look for）整塊練熟，有例句、克漏字和排句子。</li>\n    <li><strong>單字變形記</strong>：拆解音素、字素、音節、字首字根字尾，看單字家族怎麼變身。</li>
     <li><strong>🔄 重新整理／📲 安裝成 App</strong>：取得最新版，或把練習室放到手機桌面。</li>
   </ul>
   <div style="text-align:right;margin-top:12px"><button class="pill orange" id="guideOk">開始練習</button></div>
@@ -845,6 +856,10 @@ function meaningHtml(t){
   if(!rows.length) return `<div class="meaning"><p>${esc(all.join('；'))}</p></div>`;
   return `<div class="meaning">${rows.map(([p,z])=>`<p><span class="posx">${p}</span>${esc(z.replace(/\s*[,，]\s*/g,'、'))}</p>`).join('')}</div>`;
 }
+const CHK=[["get up","起床","get up"],["wake up","醒來；叫醒","wake up"],["go to bed","上床睡覺","go to bed"],["get dressed","穿好衣服","get dressed"],["put on","穿上、戴上","put on"],["take off","脫下；（飛機）起飛","take off"],["turn on","打開（電器）","turn on"],["turn off","關掉（電器）","turn off"],["have breakfast","吃早餐","have breakfast"],["have dinner","吃晚餐","have dinner"],["take a shower","淋浴、沖澡","take a shower"],["take a bath","泡澡、洗澡","take a bath"],["take a walk","散步","take a walk"],["take a break","休息一下","take a break"],["take a nap","小睡、睡午覺","take a nap"],["go shopping","去購物","go shopping"],["go home","回家","go home"],["stay up","熬夜","stay up"],["clean up","清理、打掃乾淨","clean up"],["throw away","丟掉","throw away"],["pick up","撿起；接（人）","pick up"],["listen to","聽","listen to"],["look at","看著","look at"],["look for","尋找","look for"],["wait for","等待","wait for"],["take care of","照顧","take care of"],["get on","上（公車、火車）","get on"],["get off","下（公車、火車）","get off"],["do my homework","寫功課","do my homework"],["get good grades","拿到好成績","get good grades"],["take a test","參加考試","take a test"],["study for","為…讀書準備","study for"],["work on","致力於、做（作業、專題）","work on"],["work hard","努力","work hard"],["write down","寫下來","write down"],["look up","查（單字、資料）","look up"],["hand in","繳交","hand in"],["pay attention to","注意、專心於","pay attention to"],["make a mistake","犯錯","make a mistake"],["make mistakes","犯錯（複數）","make mistakes"],["do my best","盡全力","do my best"],["take part in","參加","take part in"],["ask for","要求、請求","ask for"],["give up","放棄","give up"],["find out","查明、發現","find out"],["figure out","想出、弄懂","figure out"],["raise your hand","舉手","raise your hand"],["be afraid of","害怕","afraid of"],["be interested in","對…有興趣","interested in"],["be good at","擅長","good at"],["be proud of","以…為榮","proud of"],["be worried about","擔心","worried about"],["be angry with","對（人）生氣","angry with"],["be excited about","對…感到興奮","excited about"],["be tired of","對…感到厭煩","tired of"],["be famous for","以…聞名","famous for"],["be different from","和…不同","different from"],["be similar to","和…相似","similar to"],["be full of","充滿","full of"],["be ready for","為…準備好了","ready for"],["be late for","（做某事）遲到","late for"],["be good for","對…有益","good for"],["be bad for","對…有害","bad for"],["be kind to","對…友善","kind to"],["be sorry for","為…感到抱歉、難過","sorry for"],["be busy with","忙著","busy with"],["fall in love with","愛上","fall in love with"],["have fun","玩得開心","have fun"],["have a good time","玩得很愉快","have a good time"],["get angry","生氣","get angry"],["laugh at","嘲笑；因…而笑","laugh at"],["calm down","冷靜下來","calm down"],["cheer up","振作起來","cheer up"],["at night","在晚上","at night"],["in the morning","在早上","in the morning"],["in the afternoon","在下午","in the afternoon"],["in the evening","在傍晚、晚上","in the evening"],["on time","準時","on time"],["in time","及時","in time"],["at the same time","同時","at the same time"],["right away","馬上、立刻","right away"],["at first","起初","at first"],["at last","終於","at last"],["in the end","最後、到頭來","in the end"],["at the end of","在…的盡頭、末尾","at the end of"],["in the past","在過去","in the past"],["in the future","在未來","in the future"],["all day","整天","all day"],["every day","每天","every day"],["once a week","一週一次","once a week"],["from now on","從現在起","from now on"],["at the moment","此刻、目前","at the moment"],["these days","最近、這些日子","these days"],["all the time","一直、總是","all the time"],["once upon a time","從前、很久以前","once upon a time"],["as soon as","一…就…","as soon as"],["on the weekend","在週末","on the weekend"],["next to","在…旁邊","next to"],["in front of","在…前面","in front of"],["on the way to","在去…的路上","on the way to"],["in the middle of","在…中間","in the middle of"],["at home","在家","at home"],["at school","在學校","at school"],["at work","在上班、在工作","at work"],["on foot","步行","on foot"],["by bus","搭公車","by bus"],["by train","搭火車","by train"],["on the left","在左邊","on the left"],["on the right","在右邊","on the right"],["over there","在那邊","over there"],["all over the world","全世界、遍及全球","all over the world"],["be close to","靠近、接近","close to"],["get to","到達","get to"],["arrive at","抵達（較小的地點）","arrive at"],["arrive in","抵達（城市、國家）","arrive in"],["come back","回來","come back"],["go back","回去","go back"],["go out","外出","go out"],["go away","離開、走開","go away"],["come from","來自","come from"],["get lost","迷路","get lost"],["turn left","左轉","turn left"],["turn right","右轉","turn right"],["how about","…如何？…怎麼樣？","how about"],["what about","那…呢？…怎麼樣？","what about"],["would you like","你想要…嗎？","would you like"],["why don't you","你何不…？","why don't you"],["why don't we","我們何不…？","why don't we"],["could you please","可以請你…嗎？","could you please"],["do you mind","你介意…嗎？","do you mind"],["what kind of","哪一種…？","what kind of"],["how much","多少（錢／不可數）","how much"],["how many","多少（可數）","how many"],["how often","多久一次","how often"],["how long","多久、多長","how long"],["how far","多遠","how far"],["thank you for","謝謝你…","thank you for"],["excuse me","不好意思、請問","excuse me"],["of course","當然","of course"],["I'm sorry","對不起；很遺憾","I'm sorry"],["talk about","談論","talk about"],["talk to","和…說話","talk to"],["agree with","同意（某人）","agree with"],["hear from","收到…的消息","hear from"],["shake hands","握手","shake hands"],["make friends","交朋友","make friends"],["get along with","和…相處融洽","get along with"],["think about","考慮、想著","think about"],["think of","想到、想出","think of"],["would like to","想要（做）","would like to"],["want to","想要（做）","want to"],["be going to","將要、打算","be going to"],["have to","必須","have to"],["had better","最好（做）","had better"],["used to","過去曾經、以前常","used to"],["be able to","能夠","be able to"],["look forward to","期待","look forward to"],["feel like","想要；感覺像","feel like"],["try to","試著、努力去","try to"],["decide to","決定（做）","decide to"],["make up your mind","下定決心","make up your mind"],["change my mind","改變主意","change my mind"],["make a decision","做決定","make a decision"],["have no idea","完全不知道","have no idea"],["dream of","夢想","dream of"],["depend on","取決於；依賴","depend on"],["believe in","相信、信仰","believe in"],["come up with","想出（點子）","come up with"],["come true","實現、成真","come true"],["make sure","確定、確保","make sure"],["plan to","計畫（做）","plan to"],["a lot of","很多","a lot of"],["lots of","很多","lots of"],["a few","一些、幾個（可數）","a few"],["a little","一點、少量（不可數）","a little"],["a piece of","一張、一片、一塊","a piece of"],["a cup of","一杯","a cup of"],["a glass of","一杯（玻璃杯裝）","a glass of"],["a pair of","一雙、一副","a pair of"],["plenty of","充足的、大量的","plenty of"],["most of","大部分的","most of"],["because of","因為","because of"],["instead of","代替、而不是","instead of"],["according to","根據","according to"],["such as","例如、像是","such as"],["as well as","以及、和…一樣好","as well as"],["even if","即使","even if"],["even though","雖然、儘管","even though"],["as long as","只要","as long as"],["so that","以便、為了","so that"],["in fact","事實上","in fact"],["for example","舉例來說","for example"],["by the way","順便一提","by the way"],["on the other hand","另一方面","on the other hand"],["at least","至少","at least"],["on purpose","故意地","on purpose"],["for free","免費","for free"],["by myself","我自己、獨自","by myself"]];
+const CHSTOP=new Set('a an the to of in on at for with and be you your my i do up by is it as or no not all from out off that kind so what how why who'.split(' '));
+function chunkRow(w){ w=w.toLowerCase(); if(CHSTOP.has(w)) return ''; const r=CHK.filter(c=>c[0].toLowerCase().split(/[^a-z]+/).includes(w)); if(!r.length) return '';
+  return `<div class="chkRow"><b>常用語塊</b>${r.slice(0,8).map(c=>`<a href="chunk.html#${encodeURIComponent(c[2])}">${esc(c[0])}<small>${esc(c[1])}</small></a>`).join('')}</div>`; }
 function renderAll(loadingAI){
   document.body.classList.add('hasWord');
   const w=cur.word, L=cur.lemma, e=(D[w]&&D[w].t)? D[w] : (D[L]||{});
@@ -868,7 +883,7 @@ function renderAll(loadingAI){
       <button class="icon" id="playRec" disabled>▶️ 聽我的錄音</button>
       ${`<a class="blobBtn sm" href="morph.html#${encodeURIComponent(w)}" title="到單字變形記的八大探索館拆解 ${esc(w)}"><span class="blobFace">•ᴗ•</span><span class="blobTxt">拆解這個字</span></a>`}
     </div>
-    ${meaningHtml(meaning)}
+    ${meaningHtml(meaning)}${chunkRow(w)}
     ${formsHtml?`<div class="forms">${formsHtml}</div>`:''}
   </section>
 

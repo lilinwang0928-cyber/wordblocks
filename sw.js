@@ -1,6 +1,6 @@
 /* 單字練習室：離線快取。網頁與探索館資料先抓最新版；Kokoro 錄音檔聽過就存起來。一點通積木仍需連網。 */
-const CACHE = 'wordblocks-v18';
-const CORE = ['./', './index.html', './morph.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-32.png'];
+const CACHE = 'wordblocks-v19';
+const CORE = ['./', './index.html', './morph.html', './chunk.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png', './icons/icon-32.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
@@ -13,7 +13,7 @@ self.addEventListener('fetch', e => {
   const isPage = e.request.mode === 'navigate' || /\/$|\.html$/.test(u.pathname);
   if (isPage) {
     // 網頁：先抓最新版，連不上才用快取（練習室、變形記各自存）
-    const key = u.pathname.endsWith('morph.html') ? './morph.html' : './index.html';
+    const key = u.pathname.endsWith('morph.html') ? './morph.html' : u.pathname.endsWith('chunk.html') ? './chunk.html' : './index.html';
     e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put(key, cp)); return r; })
       .catch(() => caches.match(key)));
   } else if (u.pathname.endsWith('.json')) {
