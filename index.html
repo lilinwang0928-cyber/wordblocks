@@ -220,6 +220,13 @@ footer{background:#fffdf9cc;border:1.5px solid var(--line);border-radius:18px;pa
 .sent>div:last-child{flex-direction:row!important;flex-wrap:wrap;justify-content:flex-end;max-width:150px;align-self:center}
 .sent>div:last-child .icon{padding:5px 10px}
 @media (max-width:600px){.sent{flex-wrap:wrap}.sent>div:last-child{max-width:none;width:100%;padding-left:44px;justify-content:flex-start}.wrap{padding:12px 12px 60px}.card{padding:16px;border-radius:20px}.hdrBtns{width:100%}.hdrSmall{margin-left:auto}.prog{width:110px}.sent .en{font-size:1.1rem}}
+.guideDlg{max-width:620px;width:92vw;border:0;border-radius:22px;padding:22px 26px;box-shadow:0 20px 60px #17304a40;line-height:1.75;font-size:15.5px}
+.guideDlg h3{margin:0 0 6px;font-size:21px}.guideDlg h4{margin:16px 0 4px;font-size:16.5px}
+.guideDlg ol,.guideDlg ul{padding-left:1.3em;margin:6px 0}.guideDlg li{margin:5px 0}
+.guideDlg .g139{font-size:17px;font-weight:700;background:#f3f6fb;border-radius:12px;padding:8px 12px;margin:8px 0}
+.guideDlg .g139 b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#3f7fc4;color:#fff;margin:0 4px}
+.guideDlg::backdrop{background:#17304a66}
+.linkBtn{border:0;background:none;color:var(--accent,#ef7339);font-weight:700;cursor:pointer;padding:0;font-size:inherit;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -231,6 +238,7 @@ footer{background:#fffdf9cc;border:1.5px solid var(--line);border-radius:18px;pa
     <a class="blobBtn" id="btnMorph" href="morph.html" title="單字變形記：字首字尾變形實驗台"><span class="blobFace">•ᴗ•</span><span class="blobTxt">單字變形記</span></a>
     <a class="pill orange" id="btnOfficial" href="https://sor-tone.web.app/" target="_blank" rel="noopener">開啟英文口說一點通 ↗</a>
     <span class="hdrSmall">
+      <button class="pill ghost" data-guide="1" title="怎麼使用單字練習室">📖 使用說明</button>
       <button class="pill ghost" id="btnReload" title="重新整理，取得最新版">🔄 重新整理</button>
       <button class="pill ghost" id="btnInstall" hidden>📲 安裝成 App</button>
     </span>
@@ -262,11 +270,11 @@ footer{background:#fffdf9cc;border:1.5px solid var(--line);border-radius:18px;pa
   <section class="card welcome">
     <h2>今天練哪個字？</h2>
     <div class="steps">
-      <div><b class="s1">1</b>輸入單字，看一點通<strong>注音積木</strong></div>
-      <div><b class="s2">2</b>聽發音、讀<strong>三句例句</strong></div>
-      <div><b class="s3">3</b>做 <strong>9 題克漏字</strong>，看解析</div>
+      <div><b class="s1">1</b>輸入 <strong>1 個單字</strong>：看注音積木、聽發音</div>
+      <div><b class="s2">3</b>產生 <strong>3 個例句</strong>：跟著唸，把字放進句子</div>
+      <div><b class="s3">9</b>測驗 <strong>9 個題目</strong>：先唸出題目，唸熟了再選</div>
     </div>
-    <p class="muted" style="margin:14px 0 8px">點一個字馬上開始：</p>
+    <p class="muted" style="margin:14px 0 8px">點一個字馬上開始，或先看 <button class="linkBtn" data-guide="1">📖 使用說明</button>：</p>
     <div class="chips" id="starter"></div>
     <a class="blobBtn" href="morph.html" style="margin-top:16px"><span class="blobFace">•ᴗ•</span><span class="blobTxt">也可以到單字變形記，玩字首字尾</span></a>
   </section>
@@ -277,6 +285,26 @@ footer{background:#fffdf9cc;border:1.5px solid var(--line);border-radius:18px;pa
   <p>例句優先取自「國中會考題型大解析（STAR 解題法）」與「國中英文轉運站：文法直達車」學習單，其次為「Aero 互動背單字」與「SoR 字典認證・冒險故事三部曲」學習單、國中字自編例句與 <a href="https://tatoeba.org/" target="_blank" rel="noopener">Tatoeba</a>（CC BY 2.0 FR，中文已轉為臺灣繁體）；內建例句不足 3 句時，依詞性套用句型模板補足。中文釋義取自 ECDICT（MIT 授權）並轉為繁體。</p>
 </footer>
 </div>
+
+<dialog id="guideDlg" class="guideDlg">
+  <h3>📖 單字練習室使用說明</h3>
+  <p class="g139"><b>1</b> 個單字 → <b>3</b> 個例句 → <b>9</b> 個題目</p>
+  <ol>
+    <li><strong>輸入 1 個單字</strong>：在上方查詢框輸入，按「查詢」。先看英文口說一點通的<strong>注音積木</strong>，按 🔊 聽發音、🐢 慢速再聽一次。</li>
+    <li><strong>產生 3 個例句</strong>：「無三不成禮」會給 3 句例句。每句都可以 🔊 聽、🐢 慢速聽、🧱 看整句的注音積木。跟著唸，感受這個字放進句子裡的樣子。</li>
+    <li><strong>測驗 9 個題目</strong>：9 題克漏字的<strong>選項完全相同</strong>，重點不是挑答案，而是<strong>唸出題目</strong>。先按題目旁的 🔊（空格會唸成 blank）跟著唸，把句子唸熟；唸熟了，回到選項時自然知道該選哪一個。</li>
+    <li><strong>看解析</strong>：作答後會出現題目中譯、每個選項的詞性與中文，以及為什麼對、為什麼錯。再點選項可以聽它的發音。</li>
+  </ol>
+  <h4>🧩 綜合挑戰</h4>
+  <p>克漏字選擇題右上角的「🧩 綜合挑戰」，會把<strong>最近查過的單字混在一起</strong>出題。多查幾個字，就能做一次總複習！</p>
+  <h4>其他小工具</h4>
+  <ul>
+    <li><strong>口音與速度</strong>：查詢框下方可切換美式、英式或 Kokoro AI 語音，並調整朗讀速度。</li>
+    <li><strong>🦠 單字變形記</strong>：拆解音素、字素、音節、字首字根字尾，看單字家族怎麼變身。</li>
+    <li><strong>🔄 重新整理／📲 安裝成 App</strong>：取得最新版，或把練習室放到手機桌面。</li>
+  </ul>
+  <div style="text-align:right;margin-top:12px"><button class="pill orange" id="guideOk">開始練習</button></div>
+</dialog>
 
 <dialog id="installDlg">
   <h3 style="margin-top:0">把單字練習室裝到主畫面</h3>
@@ -660,7 +688,7 @@ function renderAll(loadingAI){
   </section>
 
   <section class="card sec3">
-    <h2><span class="num">3</span>克漏字選擇題 <small class="muted" style="font-weight:400;font-size:.85rem">每個單字隨機 9 題，選出最適合填入空格的字</small>
+    <h2><span class="num">3</span>克漏字選擇題 <small class="muted" style="font-weight:400;font-size:.85rem">9 題選項都一樣：先按 🔊 唸出題目，唸熟了再選</small>
       <span style="margin-left:auto;display:flex;gap:6px;flex-wrap:wrap">
         <button class="pill" id="mixQ">🧩 綜合挑戰（最近查過的字）</button>
       </span></h2>
@@ -830,6 +858,9 @@ function buildQuiz(mode){
   const box=$('#quiz'); let qs=[];
   if(mode==='one'){
     qs = shuffle(quizSents().map(s=>makeQ(s, cur.word, cur.lemma, cur.forms)).filter(Boolean)).slice(0,QN);
+    // 1 個單字的 9 題用同一組選項：重點是唸熟題目，不是猜選項
+    if(qs.length){ const fixed=qs[0].opts.filter(o=>o!==qs[0].ans);
+      qs.forEach(q=>{ if(fixed.includes(q.ans)) return; q.opts=[q.ans,...fixed].sort((a,b)=>a.toLowerCase().localeCompare(b.toLowerCase())); }); }
   }else{
     const hist = store.get('hist',[]).slice(0,12);
     if(!INDEX) buildIndex();
@@ -938,6 +969,10 @@ const start = decodeURIComponent((location.hash||'').slice(1));
 if(start) lookup(start);
 window.__test = {speakable, syllabify, parseArpa, kkWord, ipaToArpa, lookup, makeQ, lemmaOf, formsOf, getCur:()=>cur};
 })();
+</script>
+<script>
+document.addEventListener('click',e=>{const t=e.target.closest('[data-guide]');if(t){const d=document.getElementById('guideDlg');try{d.showModal()}catch(_){d.setAttribute('open','')}}});
+document.getElementById('guideOk').onclick=()=>document.getElementById('guideDlg').close();
 </script>
 <script src="sorfill.js" defer></script>
 </body>
