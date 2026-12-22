@@ -719,8 +719,7 @@ const recFnv=t=>{let h=0x811c9dc5;for(const b of new TextEncoder().encode(t)){h^
 let recSet=null; const REC_BASE=/github\.io$|^localhost$/.test(location.hostname)?'':'https://lilinwang0928-cyber.github.io/wordblocks/';
 function recLoad(){ if(recSet) return; recSet=new Set(); fetch(REC_BASE+'audio/index.json').then(x=>x.json()).then(a=>{ recSet=new Set(a); }).catch(()=>{ recSet=null; }); }
 const isPhone=()=>matchMedia('(pointer:coarse)').matches;
-function recPlay(raw, r, onEnd){ const h=recFnv(String(raw).trim()); if(!recSet||!recSet.has(h)) return false; try{ speechSynthesis.cancel(); }catch(e){} if(kAudio) kAudio.pause();
-  kAudio=new Audio(REC_BASE+'audio/morph/'+h+'.mp3'); kAudio.playbackRate=r||rate; kAudio.onended=()=>onEnd&&onEnd(); kAudio.play().catch(e=>{ if(e.name!=='AbortError') speakWeb(speakable(raw),r,null,onEnd); }); return true; }
+function recPlay(raw, r, onEnd){ const h=recFnv(String(raw).trim()); if(!recSet||!recSet.has(h)) return false; try{ speechSynthesis.cancel(); }catch(e){} kAudio=kAudio||new Audio(); kAudio.src=REC_BASE+'audio/morph/'+h+'.mp3'; kAudio.defaultPlaybackRate=kAudio.playbackRate=r||rate; kAudio.onended=()=>onEnd&&onEnd(); kAudio.play().catch(e=>{ if(e.name!=='AbortError') speakWeb(speakable(raw),r,null,onEnd); }); return true; }
 async function speakKokoro(text, r, onEnd){
   try{
     const key=text+'|'+r;

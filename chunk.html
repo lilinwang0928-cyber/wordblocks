@@ -143,9 +143,9 @@ function fnv(t){let h=0x811c9dc5;for(const b of new TextEncoder().encode(t)){h^=
 let voices=[],au=null;function lv(){try{voices=speechSynthesis.getVoices()}catch(e){}}if('speechSynthesis' in window){lv();speechSynthesis.onvoiceschanged=lv}
 function pv(l){for(const n of l==='en-GB'?['Google UK English Female','Daniel','Serena']:['Google US English','Samantha','Microsoft Aria','Microsoft Jenny','Alex']){const v=voices.find(v=>v.name.indexOf(n)===0);if(v)return v}return voices.find(v=>(v.lang||'').replace('_','-')===l)||voices.find(v=>/^en/.test(v.lang))||null}
 function tts(t,l,r){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t),v=pv(l);u.lang=v?v.lang:l;if(v)u.voice=v;u.rate=r;speechSynthesis.speak(u)}catch(e){}}
-function say(t,slow){const a=$('#acc').value,r=slow?0.6:+$('#rate').value;if(au){au.pause();au=null}
+function say(t,slow){const a=$('#acc').value,r=slow?0.6:+$('#rate').value;if(au)au.pause()
   if(a==='kokoro'&&(HAS==='all'?REC.has(t)||/\bblank\b/.test(t)&&BL:HAS.includes(fnv(t)))){try{speechSynthesis.cancel()}catch(e){}
-    au=new Audio((/github\.io$|^localhost$/.test(location.hostname)?'audio/morph/':'https://lilinwang0928-cyber.github.io/wordblocks/audio/morph/')+fnv(t)+'.mp3');au.playbackRate=r;au.play().catch(e=>{if(e.name!=='AbortError')tts(t,'en-US',r)});return}
+    au=au||new Audio();au.src=((/github\.io$|^localhost$/.test(location.hostname)?'audio/morph/':'https://lilinwang0928-cyber.github.io/wordblocks/audio/morph/')+fnv(t)+'.mp3');au.defaultPlaybackRate=au.playbackRate=r;au.play().catch(e=>{if(e.name!=='AbortError')tts(t,'en-US',r)});return}
   tts(t,a==='kokoro'?'en-US':a,r)}
 const BL=false;
 const blankOf=q=>(q[0].slice(0,q[3])+'blank'+q[0].slice(q[4]));
