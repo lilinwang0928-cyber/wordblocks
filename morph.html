@@ -403,6 +403,27 @@ section,aside,.foot{border-color:#e6dccb;box-shadow:0 8px 22px rgba(60,45,20,.06
 #ex2 .plys li{display:none;border:0;padding:14px 0 4px}#ex2 .plys li.cur{display:grid}#ex2 .plys li>b{display:none}#ex2 .plys li>span{grid-column:1/3;font-size:16px;font-weight:700}#ex2 .psent{resize:none;overflow:hidden;min-height:96px}
 @media(min-width:761px){#ex2 .plys li:last-child .pigs{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){#ex2 .pig{grid-template-columns:34px 1fr;gap:6px}#ex2 .pig em{padding-top:13px;font-size:13.5px}#ex2 .plyt button{flex-direction:column;gap:3px;font-size:15px;padding:7px 2px}#ex2 .pbuild .pbtns button{padding:6px 10px;font-size:14px}}
+
+/* 引導組句 */
+#ex2 .pmd{display:inline-flex;gap:4px;background:#fffefb;border-radius:15px;padding:5px;margin-bottom:12px}#ex2 .pmd button{border:0;background:none;border-radius:11px;min-height:44px;padding:6px 17px;font-size:16px;font-weight:800;color:#3f4b4a}#ex2 .pmd .on{background:#176f62;color:#fff}
+#ex2 .pbuild{grid-template-columns:270px minmax(0,1fr);gap:22px}
+#ex2 .jel{display:flex;flex-direction:column;align-items:center;padding:14px 0 10px;background:radial-gradient(50% 13px at 50% calc(100% - 10px),#1f5a4e26,transparent)}
+#ex2 .jel button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:74px;padding:9px 26px 12px;margin-top:-9px;border:2.5px dashed #b9bdb0;background:#fffefbd0;border-radius:50%/52% 52% 48% 48%;color:#5b635d;line-height:1.3;transition:background .3s,border-color .3s}
+#ex2 .jel .j3{width:74%;z-index:4}#ex2 .jel .j2{width:84%;z-index:3}#ex2 .jel .j1{width:93%;z-index:2}#ex2 .jel .j0{width:100%;z-index:1}
+#ex2 .jel b{font-size:15px}#ex2 .jel small{font:700 14px/1.25 Nunito,'Noto Sans TC',sans-serif;text-align:center;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#ex2 .jel .on{background:radial-gradient(22px 8px at 24% 22%,#ffffffc0,transparent),linear-gradient(#ffffff55,transparent 55%),var(--l);border:2.5px solid #1f5a4e40;color:#142e29}#ex2 .jel .cur{border-color:#24423f;border-style:solid}#ex2 .jel button:hover{border-color:#24423f}
+#ex2 .jf{display:none;gap:9px;align-items:center;margin-bottom:1px}#ex2 .full .jf{display:flex}#ex2 .jf s{width:7px;height:11px;border-radius:50%;background:#153746}#ex2 .jf u{width:13px;height:7px;border:2.5px solid #153746;border-top:0;border-radius:0 0 12px 12px;margin-top:6px}
+#ex2 .pss{font:700 23px/1.95 Nunito,'Noto Sans TC',sans-serif;background:#fdf8ec;border-radius:16px;padding:12px 16px}#ex2 .seg{display:inline;font:inherit;border:0;background:none;padding:1px 3px;border-bottom:5px solid var(--l);border-radius:4px 4px 0 0;color:#17302c;text-align:left;white-space:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}#ex2 .seg:hover{background:#fff0a8}#ex2 .seg.em{font-size:16px;color:#5b635d;border:2px dashed var(--l);border-radius:10px;padding:4px 11px;background:#fff}
+#ex2 .pzh{margin:9px 2px 0;font-size:16px;line-height:1.6}#ex2 .pwhy{margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}#ex2 .pwhy span{background:#fff3bd;border-radius:10px;padding:4px 11px;font-size:14.5px;line-height:1.5}
+#ex2 .pq{margin:14px 0 0;font-size:17px;font-weight:800}#ex2 .pigs{display:grid;gap:10px}#ex2 .pig{grid-template-columns:48px 1fr}#ex2 .pins .on{background:#176f62;border-color:#176f62;color:#fff}#ex2 .pins .on small{color:#fff}#ex2 .pins .off{background:#f3f0e8;border-style:dashed;color:#767b74;cursor:not-allowed}#ex2 .pins .off small{color:#767b74}
+#ex2 .pcj{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px}#ex2 .pk2{background:#fbe9f0;border-radius:16px;padding:2px 14px 14px;margin-top:4px}#ex2 .pk2 .pins{margin-top:9px}
+@media(prefers-reduced-motion:no-preference){#ex2 .jel .nx{animation:jnx 1.5s ease-in-out infinite}@keyframes jnx{50%{transform:scale(1.035);border-color:#c9500f}}}
+@media(max-width:900px){#ex2 .pbuild{grid-template-columns:210px minmax(0,1fr);gap:14px}#ex2 .pcj{grid-template-columns:1fr}}
+@media(max-width:760px){#ex2 .pbuild{grid-template-columns:1fr;gap:10px}#ex2 .pstk{width:min(290px,100%)}#ex2 .jel button{min-height:62px;padding:6px 24px 10px}#ex2 .pss{font-size:20px;padding:10px 12px}#ex2 .pig{grid-template-columns:1fr;gap:4px}#ex2 .pig em{padding:0}#ex2 .pmd{display:flex}#ex2 .pmd button{flex:1;padding:6px 4px}#ex2 .pcj{grid-template-columns:1fr 1fr;gap:9px}}
+
+#ex2 .jel .on small{color:#142e29}#ex2 .jel button{padding-top:14px}#ex2 .pins .on:hover{background:#125a50}#ex2 .pins .off:hover{background:#f3f0e8}#ex2 .seg{cursor:pointer}#ex2 .pig{align-content:start}#ex2 .pss{line-height:1.85}
+@media(max-width:760px){#ex2 #psb{display:contents}#ex2 .pss{position:sticky;top:6px;z-index:6;font-size:19px;line-height:1.75;box-shadow:0 5px 14px #1f5a4e24}}
+@media(max-width:760px){#ex2 .plyt{scroll-margin-top:175px}}
 </style>
 <header><nav class=rooms aria-label=導覽><div class=roomTabs><a class=room href="./"><i>🧱</i>單字練習室</a><a class=room href="chunk.html"><i>🔗</i>語塊練習室</a><a class="room on" href="morph.html" aria-current=page><span class=blobFace>•ᴗ•</span>單字變形記</a><a class=room href="./?adv=1"><i>🎓</i>進階測驗</a></div>
 <div class=roomTools><a href="https://sor-tone.web.app/" target="_blank" rel="noopener" title="開啟英文口說一點通"><i>🗣️</i>一點通 ↗</a><button onclick="location.reload()" title="重新整理，取得最新版"><i>🔄</i>重新整理</button></div></nav></header>
@@ -1509,11 +1530,6 @@ function layers(t,w){const n=norm(t),ws=n.split(' ').filter(Boolean),R=fRe(w,'i'
   const lo=(/\b(because(?! of)|but|although|though|since|if|when|while|unless|until)\b/.test(n)||/\b(so|and|or|before|after) (i|you|he|she|it|we|they|someone|no one|everyone|my|your|his|her|our|their|the)\b/.test(n))&&ws.length>=7
   return [has,col,sc,lo].map(Number)}
 const LYN=[['主角',w=>`誰？選一個主詞，再用上 ${w}`],['搭配',w=>`常和 ${w} 黏在一起說的字`],['場景',()=>'什麼時候、在哪裡、和誰，至少加一個'],['理由',()=>'用連接詞接上另一句，說原因、結果或轉折']]
-const SUBJ=[['I','我'],['You','你'],['She','她'],['He','他'],['It','它'],['We','我們'],['You','你們'],['They','他們'],['Someone','有人'],['No one','沒有人'],['Everyone','每個人']]
-const TIMES=[['in the morning','早上'],['at noon','中午'],['in the evening','晚上'],['today','今天'],['yesterday','昨天'],['tomorrow','明天'],['the day after tomorrow','後天'],['three days from now','大後天'],['last week','上星期'],['next week','下星期'],['every day','每天']]
-const PLACES=[['at home','在家'],['at school','在學校'],['in the park','在公園'],['on the bus','在公車上'],['in Keelung','在基隆']]
-const WITHS=[['with my family','和家人'],['with my friends','和朋友'],['by myself','自己一個人']]
-const CONJ=[['原因',[['because','因為'],['since','既然、因為']]],['結果',[['so','所以']]],['轉折',[['but','但是'],['although','雖然'],['even though','即使']]],['時間',[['when','當…時'],['while','正在…時'],['before','在…之前'],['after','在…之後'],['until','直到']]],['條件',[['if','如果'],['unless','除非']]],['補充',[['and','而且'],['or','或者']]]]
 /* 沒有整理好語塊的字：依詞性給通用搭法 */
 function patOf(w){const p=posOf(w),L=(ent(w)||{}).t||'';if(/的(過去|複數|現在分詞|第三人稱|比較級|最高級)/.test(zh1(w)))return []
   if(/ness$/.test(w)&&w.length>6)return [['full of '+w,'充滿…'],['a lot of '+w,'很多…'],['because of '+w,'因為…'],['talk about '+w,'談論…']]
@@ -1521,26 +1537,125 @@ function patOf(w){const p=posOf(w),L=(ent(w)||{}).t||'';if(/的(過去|複數|�
   if(/動詞/.test(p))return [['want to '+w,'想要…'],['need to '+w,'需要…'],['try to '+w,'試著…'],['have to '+w,'必須…']]
   if(/名詞/.test(p))return [['my '+w,'我的…'],['this '+w,'這個…'],['about the '+w,'關於…'],['because of the '+w,'因為…']]
   return []}
-const subTip=q=>({I:'I 配 am、was，動詞不加 s。',It:'It 配 is、was，現在式動詞要加 s。',She:'She 配 is、was，現在式動詞要加 s。',He:'He 配 is、was，現在式動詞要加 s。'}[q]||(/^(You|We|They)$/.test(q)?`${q} 配 are、were，動詞不加 s。`:`${q} 當成一個人，配 is、was，現在式動詞要加 s。`))
-const timeTip=q=>/yesterday|last/.test(q)?`${q} 是過去的事，動詞用過去式。`:/tomorrow|next|from now/.test(q)?`${q} 是還沒發生的事，動詞前加 will。`:/every/.test(q)?`${q} 說的是習慣，動詞用現在式。`:''
-const conjTip=q=>q==='because'||q==='since'?`用了 ${q}，就不要再用 so。`:q==='so'?'用了 so，就不要再用 because。':/though/.test(q)?`用了 ${q}，就不要再用 but。`:q==='but'?'用了 but，就不要再用 although。':q==='if'||q==='unless'||q==='until'?`${q} 後面說未來的事，也用現在式。`:`${q} 後面要再接一個主詞和動詞。`
-const insB=(q,z,k)=>`<button data-ins="${H(q)}" data-k=${k}><b>${H(q)}</b>${z?`<small>${H(z)}</small>`:''}</button>`
-const insG=(n,a,k)=>a.length?`<div class=pig><em>${n}</em><div class=pins>${a.map(q=>insB(q[0],q[1],k)).join('')}</div></div>`:''
-function lyBody(i,w){
-  if(i===0)return insG('主詞',SUBJ,'s')+insG('單字',[w,...formsOf(w).filter(y=>y!==w&&ent(y)&&ent(y).f>0&&ent(y).f<15000).reverse()].slice(0,5).map(y=>[y,y===w?'原來的字':zh1(y).replace(w,'').replace(/^的/,'')]),'w')
-  if(i===1){const c=chunksOf(w),p=c.length?[]:patOf(w);return `<p class=pn>搭配就是<b>英文習慣放在一起的字</b>，要整組記。例如「大雨」要說 <b>heavy rain</b>，不說 big rain；「做決定」要說 <b>make a decision</b>，不說 do a decision。</p>`+(c.length?insG('常用',c.map(q=>[q[0],q[1]]),'c'):p.length?insG('通用',p,'c')+'<p class=pn>這個字還沒有專屬語塊，先用通用的說法。</p>':'<p class=pn>這個字還沒有整理好的搭配，把句子寫到六個字以上，這一層就會亮。</p>')}
-  if(i===2)return insG('時間',TIMES,'t')+insG('地點',PLACES,'p')+insG('和誰',WITHS,'p')
-  return CONJ.map(g=>insG(g[0],g[1],'j')).join('')}
 const LYC=['#7fd0bb','#f8b184','#8fc3ec','#e59ab4']
-function stackSvg(l){const n=l.reduce((a,b)=>a+b,0);let y=176,o='';for(let i=0;i<4;i++){const w=78-i*13,on=l[i];o+=`<g class="ly${on?' on':''}"><ellipse cx=100 cy=${y-i*36} rx=${w} ry=24 fill="${on?LYC[i]:'none'}"/>${on?`<ellipse cx=${100-w*.55} cy=${y-i*36-9} rx=11 ry=4 fill="#fff" opacity=".65"/>`:''}<text x=100 y=${y-i*36+(i===3?12:6)}>${LYN[i][0]}</text></g>`}
-  const fy=y-108-9;return `<svg viewBox="0 0 200 214" role=img aria-label="疊了 ${n} 層"><ellipse cx=100 cy=203 rx=76 ry=6 fill="#1f5a4e" opacity=".12"/>${o}${l[3]?`<g fill="#153746"><ellipse cx=91 cy=${fy} rx=2.6 ry=4 /><ellipse cx=109 cy=${fy} rx=2.6 ry=4 /></g>`:''}</svg>`}
-function p3(w){const t=pg(w).s||'',l=layers(t,w),m=PD[w]&&PD[w].m,c=chunksOf(w)
-  return `<p class=plead>想到什麼先寫什麼。句子裡有幾層，左邊的變形蟲就疊幾層。點下面四個分頁挑選項，或直接打字。</p>
-  <div class=pbuild><div class=pstk id=pstk>${stackSvg(l)}</div><div><label class=plab for=psent>用 <b>${H(w)}</b> 寫一句英文</label><textarea id=psent class="pin psent" data-sent rows=3 spellcheck=true autocapitalize=sentences placeholder="在這裡寫你的句子">${H(t)}</textarea>
-  <div class=pbtns><button data-psay>🔊 聽我的句子</button><button data-pcopy>📋 複製給老師或 AI 看</button><button data-pclr>清空</button></div><p class=pfb id=pcfb aria-live=polite></p>
-  <div class=plyt id=plyt role=tablist aria-label="四層選項">${LYN.map((a,i)=>`<button role=tab aria-selected=${i===lyOpen} data-ly=${i} class="${l[i]?'on':''}${i===lyOpen?' cur':''}" style="--l:${LYC[i]}"><i>${l[i]?'✓':i+1}</i>${a[0]}</button>`).join('')}</div><ol class=plys id=plys>${LYN.map((a,i)=>`<li class="${l[i]?'on':''}${i===lyOpen?' cur':''}" style="--l:${LYC[i]}"><b>${a[0]}</b><span>${H(a[1](w))}</span><div class=pigs>${lyBody(i,w)}</div></li>`).join('')}</ol></div></div>
+/* ===== 引導組句：選零件，文法自動排好 ===== */
+const PR={"happy":[["be","happy with {my} new class","對新班級很滿意","p"],["feel","happy","覺得很快樂",""],["look","happy","看起來很快樂","i"]],"sad":[["feel","sad","覺得難過",""],["look","sad","看起來很難過","i"],["be","sad about the news","為這個消息難過",""]],"close":[["close","the door","關門",""],["close","{my} eyes","閉上眼睛",""],["live","close to the station","住在車站附近","pw"]],"sign":[["sign","{my} name","簽名",""],["sign","up for the art club","報名美術社",""],["see","a road sign","看到路標",""]],"light":[["turn","on the light","開燈",""],["have","a light lunch","吃簡單的午餐",""],["wear","a light blue shirt","穿淺藍色襯衫",""]],"cat":[["feed","the cat","餵貓",""],["play","with the cat","跟貓玩","w"],["draw","a cat","畫一隻貓",""]],"rainbow":[["see","a rainbow","看到彩虹",""],["draw","a rainbow","畫彩虹",""],["take","a picture of the rainbow","拍彩虹",""]],"run":[["go","for a run","去跑步",""],["run","very fast","跑得很快","i"],["run","out of money","把錢用完",""]],"transport":[["use","public transport","搭大眾運輸","p"],["talk","about public transport","談論大眾運輸",""],["need","public transport","需要大眾運輸","p"]],"travel":[["travel","by train","搭火車旅行","p"],["travel","abroad","出國旅行","p"],["want","to travel","想要旅行","p"]],"decide":[["decide","to join the team","決定加入球隊",""],["decide","on the blue one","選定藍色的",""],["try","to decide quickly","試著快點決定",""]],"hospital":[["go","to the hospital","去醫院","p"],["leave","the hospital","出院","p"],["work","at the hospital","在醫院工作","p"]],"friend":[["make","friends with a new student","和新同學交朋友","w"],["visit","a friend","拜訪朋友","p"],["help","a friend","幫助朋友",""]],"help":[["help","{my} mother cook","幫媽媽煮飯",""],["ask","for help","求助",""],["help","an old man","幫助一位老先生",""]],"teach":[["teach","English","教英文",""],["teach","a child how to swim","教小孩游泳",""],["want","to teach music","想要教音樂",""]],"learn":[["learn","how to cook","學做菜",""],["learn","a new song","學一首新歌",""],["learn","from {my} mistakes","從錯誤中學習",""]],"beautiful":[["look","beautiful","看起來很美","i"],["enjoy","the beautiful view","欣賞美麗的景色",""],["take","a beautiful picture","拍一張美麗的照片",""]],"careful":[["be","careful with the knife","小心用刀",""],["be","very careful","非常小心",""],["need","to be more careful","需要更小心",""]],"play":[["play","basketball","打籃球",""],["play","the piano","彈鋼琴",""],["play","a game","玩遊戲",""]],"rain":[["walk","in the rain","在雨中走路",""],["watch","the rain","看雨",""],["rain","heavily","下大雨","ow"]],"water":[["drink","a glass of water","喝一杯水",""],["water","the plants","澆花",""],["need","some water","需要一些水",""]],"book":[["read","a book","看書",""],["book","a table","訂位",""],["buy","a comic book","買一本漫畫",""]],"health":[["take","care of {my} health","照顧健康",""],["worry","about {my} health","擔心健康",""],["talk","about health","談論健康",""]],"use":[["use","a computer","用電腦",""],["use","{my} phone","用手機",""],["learn","to use a new app","學用新的應用程式",""]],"act":[["act","fast","快速行動","i"],["act","like a child","表現得像小孩",""],["act","in a play","演一齣戲",""]],"change":[["change","{my} mind","改變主意",""],["change","{my} clothes","換衣服",""],["make","a big change","做出很大的改變",""]],"break":[["take","a break","休息一下",""],["break","a cup","打破杯子",""],["break","{my} promise","不守承諾",""]],"win":[["win","the game","贏得比賽",""],["win","a prize","得獎",""],["want","to win","想要贏",""]],"lose":[["lose","{my} keys","弄丟鑰匙",""],["lose","the game","輸掉比賽",""],["lose","some money","弄丟一些錢",""]],"clean":[["clean","the room","打掃房間",""],["keep","the room clean","保持房間乾淨",""],["clean","up the table","把桌子清乾淨",""]],"buy":[["buy","a gift","買禮物",""],["buy","some fruit","買一些水果",""],["want","to buy a new bag","想買新包包",""]],"cook":[["cook","dinner","煮晚餐",""],["learn","to cook","學做菜",""],["cook","a simple meal","做簡單的一餐",""]]}
+const SB=[['I','我','I','my','myself'],['You','你','you','your','yourself'],['She','她','she','her','herself'],['He','他','he','his','himself'],['It','它','it','its','itself'],['We','我們','we','our','ourselves'],['You','你們','you','your','yourselves'],['They','他們','they','their','themselves'],['Someone','有人','they','their',''],['No one','沒有人','they','their',''],['Everyone','每個人','they','their','']]
+const DAY=[['yesterday','昨天','p'],['today','今天','t'],['tomorrow','明天','f'],['the day after tomorrow','後天','f'],['three days from now','大後天','f'],['last week','上星期','p'],['next week','下星期','f'],['every day','每天','n']]
+const DTM=[['morning','早上'],['noon','中午'],['evening','晚上']]
+const PLC=[['at home','在家'],['at school','在學校'],['in the park','在公園'],['on the bus','在公車上'],['in Keelung','在基隆']]
+const WHO=[['with {my} family','和家人'],['with {my} friends','和朋友'],['self','自己一個人']]
+/* 連接詞：中文、類別、後半句清單；後半句：主詞(p=同一個人)、動詞、其餘、中文 */
+const CL={why:[['p','have','some free time','有空'],['p','want','to try something new','想試試新的事'],['it','be','important','這很重要'],['the weather','be','nice','天氣很好']],
+ so:[['p','feel','proud','覺得很自豪'],['p','need','some rest','需要休息'],['it','be','a special day','這是特別的一天']],
+ but:[['it','be!','easy','並不容易'],['p','feel','a little nervous','有點緊張'],['no one','know','why','沒有人知道為什麼']],
+ tho:[['p','be','tired','很累'],['it','be!','easy','並不容易'],['the weather','be','bad','天氣不好']],
+ when:[['the class','end','','下課'],['the rain','stop','','雨停'],['p','have','time','有空']],
+ bef:[['the class','start','','上課'],['it','get','dark','天黑'],['p','go','home','回家']],
+ aft:[['the class','end','','下課'],['p','finish','{my} homework','寫完功課'],['p','get','home','到家']],
+ unt:[['the class','end','','下課'],['it','get','dark','天黑'],['the rain','stop','','雨停']],
+ whi:[['p','wait','for the bus','等公車','g'],['p','listen','to music','聽音樂','g'],['it','rain','','下雨','g']],
+ iff:[['p','have','time','有空'],['the weather','be','nice','天氣很好'],['it','be!','too late','還不會太晚']],
+ unl:[['p','be','too busy','太忙'],['it','rain','','下雨'],['the weather','be','bad','天氣不好']],
+ and:[['p','enjoy','it a lot','非常樂在其中'],['it','be','fun','很好玩'],['p','feel','great','感覺很棒']],
+ or:[['p','stay','home and rest','待在家休息'],['p','watch','a movie','看電影']]}
+const CJ=[['because','因為','原因','why'],['since','既然','原因','why'],['so','所以','結果','so'],['but','但是','轉折','but'],['although','雖然','轉折','tho'],['even though','即使','轉折','tho'],['when','當','時間','when'],['while','正當','時間','whi'],['before','在…之前','時間','bef'],['after','在…之後','時間','aft'],['until','直到','時間','unt'],['if','如果','條件','iff'],['unless','除非','條件','unl'],['and','而且','補充','and'],['or','或者','補充','or']]
+const STAT=new Set(['be','look','feel','need','want','like','live','know','have'])
+const IVB=new Set('arrive sleep come go die fall happen appear disappear exist laugh cry smile sit stand lie wait rise sneeze cough talk walk swim dance jump hurry rest stay agree complain'.split(' '))
+const TVB=new Set('make take get put give bring find keep hold carry send show choose build catch cut hit join love hate enjoy remember forget describe invent create control protect collect discover explain finish follow introduce prepare save share solve throw touch wear'.split(' '))
+const THG=new Set('delicious expensive cheap important necessary possible impossible useful useless wooden electric convenient available digital national international public daily weekly monthly easy difficult hard empty tasty spicy sour salty fresh boring interesting exciting surprising amazing common rare modern ancient popular true false real wrong correct different similar complete final main'.split(' '))
+const UNC=new Set('communication information education music art science history math homework housework money food rice bread milk tea coffee juice weather nature love peace knowledge advice news furniture luggage transportation pollution electricity technology medicine time work fun life traffic air light energy paper sugar salt meat pork beef soup equipment experience research safety freedom culture society business english chinese'.split(' '))
+const NOBUS=new Set('cook clean water feed play walk run turn sign win book close wear leave live work teach keep change act buy visit draw watch speak do'.split(' '))
+const vx=(v,k)=>{const e=ent(v),m=e&&e.x&&e.x.split('/').find(s=>s.startsWith(k+':'));return m?m.slice(2):''}
+const V3={be:'is',have:'has',go:'goes',do:'does'},VP={be:'was',have:'had',go:'went',do:'did',get:'got',feel:'felt',keep:'kept',leave:'left',make:'made',take:'took',teach:'taught',buy:'bought',break:'broke',win:'won',lose:'lost',know:'knew',see:'saw',wear:'wore',draw:'drew',feed:'fed',drink:'drank',read:'read',learn:'learned',begin:'began',run:'ran',stop:'stopped',travel:'traveled',sign:'signed',think:'thought',speak:'spoke'}
+const VG={travel:'traveling',run:'running',get:'getting',stop:'stopping'}
+const v3=v=>V3[v]||(/(s|x|z|ch|sh|o)$/.test(v)?v+'es':/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ies':v+'s')
+const vp=v=>VP[v]||vx(v,'p')||(/e$/.test(v)?v+'d':/[^aeiou]y$/.test(v)?v.slice(0,-1)+'ied':v+'ed')
+const vg=v=>VG[v]||vx(v,'i')||(/[^e]e$/.test(v)?v.slice(0,-1)+'ing':v+'ing')
+/* s: 主詞小寫；t: n 現在 p 過去 f 未來 */
+function conj(s,v,t){const neg=v.endsWith('!');if(neg)v=v.slice(0,-1);const pl=/^(you|we|they)$/.test(s),i=s==='i';let o
+  if(t==='f')return (neg?'will not ':'will ')+v
+  if(v==='be')o=t==='p'?(pl?'were':'was'):(i?'am':pl?'are':'is');else o=t==='p'?vp(v):(pl||i?v:v3(v))
+  return o+(neg?' not':'')}
+const z0=w=>zh1(w).split(/[、，；]/)[0].replace(/的$/,'')
+let SBZ={}
+function predsOf(w){if(PR[w])return PR[w];if(SBZ[w])return SBZ[w];const e=ent(w)||{},L=e.t||'',z=zh1(w),lm=lemmaOf(w);let r=[]
+  const obj=v=>{const T=(ent(v)||{}).t||'';return IVB.has(v)?'':TVB.has(v)||!/\bvi\./.test(T)?' it':''}
+  if(/的比較級/.test(z))r=[['be',w+' than before','比以前更'+z0(lm),'i'],['look',w+' than before','看起來比以前更'+z0(lm),'i']]
+  else if((/的現在分詞/.test(z)||(/ing$/.test(w)&&/動詞/.test(posOf(lm))))&&lm!==w)r=[['be',w+obj(lm),'正在'+z0(lm),''],['enjoy',w+obj(lm),'喜歡'+z0(lm),'']]
+  else if(/的複數/.test(z)&&lm!==w)r=[['talk','about '+w,'談論'+z0(lm),''],['like',w,'喜歡'+z0(lm),''],['ask','about the '+w,'問起'+z0(lm),'']]
+  else if(/的(過去|第三人稱)/.test(z)&&lm!==w)r=predsOf(lm)
+  else{const p=posOf(w)
+    if(/形容/.test(p)){const f=THG.has(w)?'it':'i';r=[['be',w,'很'+z0(w),f],['look',w,'看起來很'+z0(w),f],['be','very '+w,'非常'+z0(w),f]]}
+    else if(/動詞/.test(p)){const o=obj(w),a=o?'這個':'';r=[['want','to '+w+o,'想要'+z0(w)+a,''],['try','to '+w+o,'試著'+z0(w)+a,''],['need','to '+w+o,'需要'+z0(w)+a,'']]}
+    else if(/ness$/.test(w)&&w.length>6)r=[['be','full of '+w,'充滿'+z0(w),''],['talk','about '+w,'談論'+z0(w),''],['think','about '+w,'思考'+z0(w),'']]
+    else if(/名詞/.test(p)){const a=UNC.has(w)?'about ':'about the ';r=[['talk',a+w,'談論'+z0(w),''],['think',a+w,'想著'+z0(w),''],['ask',a+w,'問起'+z0(w),'']]}
+    else if(/副詞/.test(p)&&/ly$/.test(w)&&w.length>4)r=[['do','it '+w,z0(w)+'做這件事',''],['speak',w,z0(w)+'說話','']]}
+  return SBZ[w]=r}
+const sbOf=w=>Object.assign({s:-1,v:-1,w:-1,p:-1,d:-1,m:-1,c:-1,k:-1,o:''},pg(w).b)
+function tenseOf(b,P){if(b.d<0)return 'n';const k=DAY[b.d][2];if(k!=='t')return k;if(b.m===0)return 'p';return P&&STAT.has(P[0])&&b.m<0?'n':'f'}
+function timeTxt(b){const d=b.d<0?'':DAY[b.d][0],m=b.m<0?'':DTM[b.m][0];if(!m)return d;if(!d)return m==='noon'?'at noon':'in the '+m
+  if(m==='noon')return 'at noon '+d;return {yesterday:'yesterday '+m,today:'this '+m,tomorrow:'tomorrow '+m,'every day':'every '+m,'the day after tomorrow':'on the '+m+' of the day after tomorrow'}[d]||'in the '+m+' '+d}
+/* 每個選項能不能選，不能的話說明原因 */
+function whyNot(g,i,b,w){const P=predsOf(w)[b.v],f=P?P[3]:'';const it=b.s===4
+  if(g==='s'&&P){if(/t/.test(f)&&i!==4)return `${w} 用來形容東西，主詞用 It。`;if(/o/.test(f)&&i!==4)return '下雨的主詞要用 It。';if(i===4&&!/[io]/.test(f))return 'It 指東西，不會做這件事。'}
+  if(g==='v'&&b.s>=0){const q=predsOf(w)[i][3];if(/o/.test(q)&&!it)return '下雨的主詞要用 It。';if(/t/.test(q)&&!it)return `${w} 用來形容東西，主詞用 It。`;if(it&&!/[io]/.test(q))return 'It 指東西，不會做這件事。'}
+  if(g==='p'&&/p/.test(f))return '前面已經說到地點，不用再加。'
+  if(g==='p'&&i===3&&P&&NOBUS.has(P[0]))return '在公車上不方便做這件事，換一個地點。'
+  if(g==='w'&&P&&/^(be|look)$/.test(P[0]))return '這句在說樣子或狀態，不用加和誰。'
+  if(g==='w'&&i===2&&P&&P[0]==='feel')return '這句在說感覺，不用加自己一個人。'
+  if(g==='w'&&(/w/.test(f)||it))return it?'It 指東西，不用說和誰。':'前面已經有對象，不用再加。'
+  if(g==='m'&&b.d>=0&&/week/.test(DAY[b.d][0]))return '上星期、下星期範圍太大，不搭配早中晚。'
+  if(g==='c'){const t=tenseOf(b,P);if(t==='p'&&/^(if|unless|or)$/.test(CJ[i][0]))return `已經發生的事不用 ${CJ[i][0]}，換成現在或未來的時間才能選。`}
+  if(g==='k'&&it&&CL[CJ[b.c][3]][i][0]==='p')return 'It 指東西，不會做這件事。'
+  return ''}
+function fixB(b,w){for(const g of ['v','w','p','m','c'])if(b[g]>=0&&(g==='v'?!predsOf(w)[b.v]||whyNot(g,b[g],b,w):whyNot(g,b[g],b,w)))b[g]=-1;if(b.c<0){b.k=-1;b.o=''}else if(b.k>=0&&(!CL[CJ[b.c][3]][b.k]||whyNot('k',b.k,b,w)))b.k=-1;return b}
+function build(b,w){const S=SB[b.s],P=predsOf(w)[b.v],my=t=>t.replace(/\{my\}/g,S?S[3]:'my'),t=tenseOf(b,P),sg=[],zz=[]
+  const sl=S?S[0].toLowerCase():'i'
+  sg.push([0,S?S[0]:'',S?'':'主詞']);sg.push([1,P?((S?conj(sl,P[0],t):P[0])+(P[1]?' '+my(P[1]):'')):'',P?'':'動詞＋搭配'])
+  const who=b.w<0?'':WHO[b.w][0]==='self'?(S&&S[4]?'by '+S[4]:'alone'):my(WHO[b.w][0]),sc=[who,b.p<0?'':PLC[b.p][0],timeTxt(b)].filter(Boolean).join(' ')
+  sg.push([2,sc,sc?'':'場景'])
+  let c='',cz='',cf=false,ok=false;if(b.c>=0){const C=CJ[b.c],q=b.k>=0?CL[C[3]][b.k]:null,j=(/^(so|but|and|or)$/.test(C[0])?', ':' ')+C[0]
+    if(q){const same=q[0]==='p',s2=same?(S?S[2]:'I'):q[0],sub=s2.toLowerCase();const t2=t==='f'?(/^(so|but|and|or)$/.test(C[0])?'f':'n'):t
+      const vb=q[4]==='g'?conj(sub,'be',t2)+' '+vg(q[1]):conj(sub,q[1],t2);c=j+' '+s2+' '+vb+(q[2]?' '+my(q[2]):'');ok=true
+      const z=(same&&S?(b.s>7?'他們':S[1]):'')+q[3];cz=C[0]==='before'?z+'之前，':C[0]==='after'?z+'之後，':C[0]==='when'||C[0]==='while'?z+'的時候，':/^(so|but|and|or|until)$/.test(C[0])?'，'+C[1]+z:C[1]+z+'，';cf=!/^，/.test(cz)}
+    else if(b.o.trim()){c=j+' '+b.o.trim().replace(/[.!?]+$/,'');ok=true;cz=`，${C[1].replace('…','')}…`}else c=j}
+  sg.push([3,c,c?(ok?'':'後半句'):'連接詞＋後半句'])
+  let txt='';if(S&&P){txt=[sg[0][1],sg[1][1],sc].filter(Boolean).join(' ')+(ok?c:'')+'.'}
+  if(S&&P){const when=(b.d<0?'':DAY[b.d][1])+(b.m<0?'':DTM[b.m][1]);zz.push((ok&&cf?cz:'')+S[1]+when+(t==='f'?'會':'')+(b.w<0?'':WHO[b.w][1])+(b.p<0?'':PLC[b.p][1])+P[2]+(ok&&!cf?cz:'')+'。')}
+  const why=[];if(S&&P){const v=P[0],f=conj(sl,v,t);if(t==='f')why.push(`${timeTxt(b)} 還沒發生，動詞前加 will`);else if(t==='p')why.push(`${timeTxt(b)} 是過去，${v} 變成 ${f}`);else if(v==='be')why.push(`${S[0]} 的 be 動詞用 ${f}`);else if(f!==v)why.push(`${S[0]} 是第三人稱單數，${v} 變成 ${f}`);else why.push(`${S[0]} 用現在式，${v} 不用變`)
+    if(ok){if(b.k<0)why.push('後半句是自己寫的，動詞時態要自己檢查');else if(t==='f'&&b.k>=0&&!/^(so|but|and|or)$/.test(CJ[b.c][0]))why.push(`${CJ[b.c][0]} 後面用現在式，不加 will`);else if(/^(so|because|since)$/.test(CJ[b.c][0]))why.push('because 和 so 只用一個');else if(/though/.test(CJ[b.c][0])||CJ[b.c][0]==='but')why.push('although 和 but 只用一個')}}
+  return {sg,txt,zh:zz.join(''),why,on:[!!S,!!P,!!sc,ok].map(Number)}}
+const freeM=w=>{const f=pg(w).f;return f===undefined?!predsOf(w).length||(!pg(w).b&&!!(pg(w).s||'').trim()):!!f}
+const curSent=w=>freeM(w)?(pg(w).s||'').trim():build(sbOf(w),w).txt
+/* 左邊的變形蟲：每一層都是按鈕 */
+function stackH(w){const fr=freeM(w),b=fr?null:build(sbOf(w),w),l=fr?layers(pg(w).s||'',w):b.on,nx=l.indexOf(0)
+  return `<div class="jel${l.every(Boolean)?' full':''}">${[3,2,1,0].map(i=>`<button data-ly=${i} class="j${i}${l[i]?' on':''}${!fr&&i===lyOpen?' cur':''}${i===nx?' nx':''}" style="--l:${LYC[i]}" aria-label="${LYN[i][0]}：${l[i]&&b?H(b.sg[i][1]):l[i]?'完成':'還沒選'}">${i===3?'<span class=jf aria-hidden=true><s></s><u></u><s></s></span>':''}<b>${LYN[i][0]}</b><small>${l[i]?(b?H(b.sg[i][1].replace(/^, /,'')):'✓ 有了'):(fr?LYF[i]:'點我選')}</small></button>`).join('')}</div>`}
+const LYF=['用上這個字','加上常用搭配','加時間或地點','加連接詞']
+function sbChips(w){const b=sbOf(w),ch=(g,i,t,z)=>{const n=whyNot(g,i,b,w),on=b[g]===i;return `<button data-sb=${g} data-i=${i} aria-pressed=${on} class="${on?'on':''}${n?' off':''}" ${n?`data-no="${H(n)}" aria-disabled=true`:''}><b>${H(t)}</b><small>${H(z)}</small></button>`}
+  const S=SB[b.s],my=t=>t.replace(/\{my\}/g,S?S[3]:'my'),G=(n,h)=>`<div class=pig><em>${n}</em><div class=pins>${h}</div></div>`,t=tenseOf(b,predsOf(w)[b.v]),sl=S?S[0].toLowerCase():''
+  if(lyOpen===0)return `<p class=pq>這句話在說誰？</p>`+G('主詞',SB.map((s,i)=>ch('s',i,s[0],s[1])).join(''))
+  if(lyOpen===1)return `<p class=pq>${S?H(S[0])+' ':'他'}做什麼，或怎麼樣？</p><p class=pn>搭配是<b>英文習慣放在一起的字</b>，要整組記。例如「大雨」說 <b>heavy rain</b>，不說 big rain。動詞會照主詞和時間自動變化。</p>`+G('搭配',predsOf(w).map((p,i)=>ch('v',i,(S?conj(sl,p[0],t):p[0])+(p[1]?' '+my(p[1]):''),p[2])).join(''))
+  if(lyOpen===2)return `<p class=pq>什麼時候、在哪裡、和誰？每排最多選一個</p>`+G('哪一天',DAY.map((d,i)=>ch('d',i,d[0],d[1])).join(''))+G('時段',DTM.map((d,i)=>ch('m',i,d[0],d[1])).join(''))+G('地點',PLC.map((d,i)=>ch('p',i,d[0],d[1])).join(''))+G('和誰',WHO.map((d,i)=>ch('w',i,d[0]==='self'?(S&&S[4]?'by '+S[4]:S?'alone':'by myself'):my(d[0]),d[1])).join(''))
+  const gs=[...new Set(CJ.map(c=>c[2]))];let o=`<p class=pq>用連接詞，再接一句</p><div class=pcj>${gs.map(g=>G(g,CJ.map((c,i)=>c[2]===g?ch('c',i,c[0],c[1]):'').join(''))).join('')}</div>`
+  if(b.c>=0){const C=CJ[b.c];o+=`<div class=pk2><p class=pq>${H(C[0])} 後面接哪一句？</p><div class=pins>${CL[C[3]].map((q,i)=>{const bb=build({...b,k:i,o:''},w).sg[3][1].replace(/^,? ?/,'').slice(C[0].length+1);return ch('k',i,bb,q[3])}).join('')}</div><label class=plab for=psbo>或自己寫後半句</label><input id=psbo class=pin data-sbo autocomplete=off placeholder="例：I love music" value="${H(b.o)}"></div>`}
+  return o}
+function sbSent(w){const r=build(sbOf(w),w);return `<div class=pss>${r.sg.map(([i,t,h])=>`${t?`<span role=button tabindex=0 data-ly=${i} class=seg style="--l:${LYC[i]}">${H(t.trim())}</span>`:''}${h?`<button data-ly=${i} class="seg em" style="--l:${LYC[i]}">${h}</button>`:''}`).join(' ').replace(/<\/span> (<span[^>]*>), ?/,'</span>, $1')}${r.txt&&(r.on[3]||!r.sg[3][1])&&r.on[3]?'.':''}</div>${r.zh?`<p class=pzh>${H(r.zh)}</p>`:'<p class=pzh>先選主角，再選搭配，就是一個完整的句子。</p>'}${r.why.length?`<p class=pwhy>${r.why.map(q=>`<span>💡 ${H(q)}</span>`).join('')}</p>`:''}`}
+function p3(w){const fr=freeM(w),can=predsOf(w).length,m=PD[w]&&PD[w].m,l=fr?layers(pg(w).s||'',w):build(sbOf(w),w).on
+  const btn=`<div class=pbtns><button data-psay>🔊 聽我的句子</button><button data-pcopy>📋 複製給老師或 AI 看</button><button data-pclr>↺ 重來</button></div><p class=pfb id=pcfb aria-live=polite></p>`
+  return `${can?`<div class=pmd role=group aria-label="造句方式"><button data-fm=0 aria-pressed=${!fr} class="${fr?'':'on'}">🧩 引導組句</button><button data-fm=1 aria-pressed=${fr} class="${fr?'on':''}">✍️ 自己寫</button></div>`:''}
+  <p class=plead>${fr?`${can?'':'這個字的詞性比較特別，請直接寫。'}用 <b>${H(w)}</b> 寫一句，寫到哪一層，變形蟲就亮到哪一層。這裡不會檢查文法。`:'從最下面的主角開始往上疊。點左邊變形蟲的任一層，就能選或更換那一層；每格選一個，再點一次就取消。'}</p>
+  <div class=pbuild><div class=pstk id=pstk>${stackH(w)}</div><div>${fr?`<label class=plab for=psent>我的句子</label><textarea id=psent class="pin psent" data-sent rows=3 spellcheck=true autocapitalize=sentences placeholder="在這裡寫你的句子">${H(pg(w).s||'')}</textarea>${btn}`:`<div id=psb>${sbSent(w)}</div>${btn}<div class=plyt role=tablist aria-label="四層選項">${LYN.map((a,i)=>`<button role=tab aria-selected=${i===lyOpen} data-ly=${i} class="${l[i]?'on':''}${i===lyOpen?' cur':''}" style="--l:${LYC[i]}"><i>${l[i]?'✓':i+1}</i>${a[0]}</button>`).join('')}</div><div class=pigs>${sbChips(w)}</div>`}</div></div>
   ${m?`<details class=pdemo><summary>看一個示範：從短句長成完整句</summary><ol>${m.map((s,i)=>{const pre=i?m[i-1]:'';let k=0;const a=pre.replace(/\.$/,'').split(' '),b=s.split(' ');return `<li style="--l:${LYC[i]}"><b>${LYN[i][0]}</b><span>${b.map(y=>{const z=y.replace(/[.,]$/,'');if(i&&a[k]&&a[k].replace(/[.,]$/,'')===z){k++;return H(y)}return i?`<mark class=hy>${H(y)}</mark>`:hiW(y,w)}).join(' ').replace(/<\/mark> <mark class=hy>/g,' ')}</span>${spk(s)}</li>`}).join('')}</ol></details>`:''}
-  <div class=pself><b>寫完自己檢查</b>${['把 '+w+' 遮住，別人也猜得出意思','大聲唸三次，沒有卡住','這句話我真的會對某個人說'].map((q,i)=>`<label><input type=checkbox data-ck=${i} ${(pg(w).c||[])[i]?'checked':''}><span>${H(q)}</span></label>`).join('')}<p class=pn>疊層只看有沒有放進去，不會改文法。文法請老師看，或貼給 AI 檢查。</p></div>`}
+  <div class=pself><b>完成後自己檢查</b>${['把 '+w+' 遮住，別人也猜得出意思','大聲唸三次，沒有卡住','這句話我真的會對某個人說'].map((q,i)=>`<label><input type=checkbox data-ck=${i} ${(pg(w).c||[])[i]?'checked':''}><span>${H(q)}</span></label>`).join('')}</div>`}
+function re3(){const y=scrollY;drawHall();scrollTo(0,y)}
+function sbPick(t){const g=t.dataset.sb,i=+t.dataset.i,f=()=>E('pcfb');if(t.dataset.no){f().textContent='🔒 '+t.dataset.no;return}
+  const b=sbOf(cur),o=build(b,cur).on;const had=b[g]===i;b[g]=had?-1:i;if(g==='c'){b.k=-1;b.o=''}if(g==='k')b.o='';const bf=JSON.stringify(b);fixB(b,cur);const cut=JSON.stringify(b)!==bf
+  ps(cur,{b});const n=build(b,cur).on;const at=lyOpen;if(!had&&g==='s'&&!n[1])lyOpen=1;else if(!had&&g==='v'&&!n[0])lyOpen=0;else if(!had&&g==='v'&&!n[2])lyOpen=2
+  re3();const j=document.querySelector('.jel .j'+at);if(n[at]>o[at])petMove('jump',j);else petMove('pop',j)
+  if(n.every(Boolean)&&!o.every(Boolean)){petWin();petMove('jump',document.querySelector('.jel'));f().textContent='🎉 四層都疊好了！按「聽我的句子」，跟著唸三次。'}
+  else if(cut)f().textContent='有些選項和新的選擇合不起來，已經幫你拿掉。'}
+
 /* ④ 擴展 */
 let SCI=null
 function sceneOf(w){if(!SCI){SCI={};for(const k in PSC){PSC[k].w.forEach(y=>SCI[y]=SCI[y]||k);PSC[k].g.flat().forEach(q=>q[0].split(' ').forEach(y=>{if(!STOPW.has(y)&&y.length>3)SCI[y]=SCI[y]||k}))}for(const y in PD)SCI[y]=PD[y].s}
@@ -1571,7 +1686,7 @@ function drawPond(){const el=document.getElementById('exPond');if(!el)return;con
   el.innerHTML=`<div class=pdh><h3>我的單字池<small>${ws.length?`${ws.length} 個字，${ws.filter(w=>PS[w].l>3).length} 個用得出來`:'選好熟悉度的字會游進來'}</small></h3>${ws.length?'<button data-pdel>🧹 清除</button>':''}</div>${due.length?`<p class=pdue><b>今天複習</b>${due.slice(0,8).map(w=>`<button data-go="${H(w)}">${H(w)}</button>`).join('')}</p>`:''}
   <div class=pdl>${LV.map((a,i)=>{const g=ws.filter(w=>PS[w].l===i+1).sort((p,q)=>PS[q].t-PS[p].t);return `<div class="pdc${i>2?' use':''}">${lvBlob(i+1,g.length)}<b>${a[0]}</b><span class=pdn>${g.length}</span><div>${g.slice(0,12).map(w=>`<button data-go="${H(w)}">${H(w)}</button>`).join('')||'<em>還沒有字</em>'}</div></div>`}).join('')}</div>`}
 function pathInit(box){const P=box.querySelector('#exPanel');let ft=0
-  box.addEventListener('click',ev=>{const t=ev.target.closest('[data-view],[data-step],[data-lv],[data-fin],[data-ly],[data-psyl],[data-psor],[data-peek],[data-gs],[data-ins],[data-psay],[data-pcopy],[data-pclr],[data-sc],[data-hide],[data-bl],[data-pdel]');if(!t||!DATA)return;const D=t.dataset
+  box.addEventListener('click',ev=>{const t=ev.target.closest('[data-view],[data-step],[data-lv],[data-fin],[data-ly],[data-psyl],[data-psor],[data-peek],[data-gs],[data-sb],[data-fm],[data-psay],[data-pcopy],[data-pclr],[data-sc],[data-hide],[data-bl],[data-pdel]');if(!t||!DATA)return;const D=t.dataset
     const top=()=>{const y=P.querySelector('.psteps');if(y&&y.getBoundingClientRect().top<0)y.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})}
     if(D.view){view=D.view;mode='explore';drawHall()}
     else if(D.step!==undefined){step=+D.step;drawHall();top()}
@@ -1581,26 +1696,24 @@ function pathInit(box){const P=box.querySelector('#exPanel');let ft=0
     else if('psor' in D){const b=E('psorb');b.innerHTML=b.innerHTML?'':sorBox(cur,'注音積木：')}
     else if('peek' in D){const c=t.closest('.pcard'),h=c.classList.toggle('hid');t.textContent=h?'👀 打開':'🙈 遮住';E('exPet').classList.toggle('hidw',h);E('pspell').focus()}
     else if(D.gs){guess=D.gs;const ok=guess===zh1(cur);const y=scrollY;drawHall();scrollTo(0,y);ok?petWin():petOops()}
-    else if(D.ins){const a=E('psent'),k=D.k;let v=a.value.replace(/\s+$/,''),q=D.ins,tip='';const st=!v||/[.!?]$/.test(v)
-      if(k==='s'){tip=subTip(q);if(!st&&q!=='I')q=q.toLowerCase()}
-      else if(k==='t'){tip=timeTip(q);if(!v)q=q[0].toUpperCase()+q.slice(1)+',';else v=v.replace(/[.!?]$/,'')}
-      else if(k==='p')v=v.replace(/[.!?]$/,'')
-      else if(k==='j'){if(!v){E('pcfb').textContent='先寫好前半句，再接連接詞。';a.focus();return}tip=conjTip(q);v=v.replace(/[.!?,]$/,'')+(/^(so|but|and|or)$/.test(q)?',':'')}
-      a.value=(v?v+' ':'')+q+' ';if(!matchMedia('(pointer:coarse)').matches){a.focus({preventScroll:true});a.setSelectionRange(a.value.length,a.value.length)}a.dispatchEvent(new Event('input',{bubbles:true}));if(tip)E('pcfb').textContent='💡 '+tip}
-    else if('psay' in D){const v=E('psent').value.trim();if(v)say(v);else E('pcfb').textContent='先寫一句再聽。'}
-    else if('pcopy' in D){const v=E('psent').value.trim(),f=E('pcfb');if(!v){f.textContent='先寫一句再複製。';return}const q=`我正在練習用英文單字「${cur}」造句。我的句子：${v}\n請用繁體中文告訴我：1. 文法對不對 2. ${cur} 用得自不自然 3. 給我一個更自然的說法，盡量保留我的意思。`;const ok=()=>f.textContent='已複製，貼到 AI 或傳給老師就可以了。',no=()=>f.textContent='這台裝置不能自動複製，請長按句子自己複製。';try{navigator.clipboard.writeText(q).then(ok,no)}catch(e){no()}}
-    else if('pclr' in D){const a=E('psent');a.value='';a.dispatchEvent(new Event('input',{bubbles:true}));a.focus()}
-    else if(D.ly){lyOpen=+D.ly;['plyt','plys'].forEach(k=>[...E(k).children].forEach((q,i)=>{q.classList.toggle('cur',i===lyOpen);if(k==='plyt')q.setAttribute('aria-selected',i===lyOpen)}))}
+    else if('psay' in D){const v=curSent(cur);if(v)say(v);else E('pcfb').textContent='先選主角和搭配，組成一句再聽。'}
+    else if('pcopy' in D){const v=curSent(cur),f=E('pcfb');if(!v){f.textContent='先完成一句再複製。';return}const q=`我正在練習用英文單字「${cur}」造句。我的句子：${v}\n請用繁體中文告訴我：1. 文法對不對 2. ${cur} 用得自不自然 3. 給我一個更自然的說法，盡量保留我的意思。`;const ok=()=>f.textContent='已複製，貼到 AI 或傳給老師就可以了。',no=()=>f.textContent='這台裝置不能自動複製，請長按句子自己複製。';try{navigator.clipboard.writeText(q).then(ok,no)}catch(e){no()}}
+    else if('pclr' in D){if(freeM(cur))ps(cur,{s:''});else{ps(cur,{b:undefined,f:0});lyOpen=0}re3()}
+    else if(D.fm!==undefined){const f=+D.fm,b=curSent(cur);const o={f};if(f&&b)o.s=b;ps(cur,o);re3()}
+    else if(D.sb)sbPick(t)
+    else if(D.ly){if(freeM(cur)){E('pcfb').textContent='這一層：'+LYF[+D.ly]+'。';petMove('pop',t);return}lyOpen=+D.ly;re3();petMove('pop',document.querySelector('.jel .j'+lyOpen));const q=P.querySelector('.plyt');if(q.getBoundingClientRect().bottom>innerHeight-120)q.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'})}
     else if(D.sc){scSel=D.sc;hidePara=false;const y=scrollY;drawHall();scrollTo(0,y)}
     else if('hide' in D){hidePara=!hidePara;const y=scrollY;drawHall();scrollTo(0,y)}
     else if(D.bl){t.outerHTML=`<mark class=hy>${H(D.bl)}</mark>`;say(D.bl)}
     else if('pdel' in D){if(!t.dataset.sure){t.dataset.sure=1;t.textContent='確定清除全部？';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='🧹 清除'}},4000);return}PS={};pSave();drawHall();drawPond()}
   })
+  box.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('.seg[role]')){ev.preventDefault();ev.target.click()}})
   box.addEventListener('input',ev=>{const t=ev.target,D=t.dataset;if(!D)return
     if('spell' in D){const v=t.value.trim().toLowerCase(),f=E('pspfb');if(v===cur){t.classList.add('ok');f.textContent='拼對了！';const c=t.closest('.pcard');if(c.classList.contains('hid'))c.querySelector('[data-peek]').click();petWin();say(cur)}else{t.classList.remove('ok');f.textContent=v&&!cur.startsWith(v)?`第 ${[...v].findIndex((c,i)=>c!==cur[i])+1} 個字母再想想`:''}}
     else if('memo' in D)ps(cur,{m:t.value.slice(0,400)})
     else if(D.copy){const a=norm(t.value),b=norm(D.copy),k=t.nextElementSibling;const was=t.classList.contains('ok');t.classList.toggle('ok',a===b);t.classList.toggle('no',!!a&&!b.startsWith(a));k.textContent=a===b?'✓':'';if(a===b&&!was){say(D.copy);petWin()}}
-    else if('sent' in D){t.style.height='auto';t.style.height=Math.max(96,t.scrollHeight+4)+'px';const o=layers(pg(cur).s||'',cur),l=layers(t.value,cur);ps(cur,{s:t.value.slice(0,500)});if(String(o)!==String(l)){E('pstk').innerHTML=stackSvg(l);[...E('plys').children].forEach((q,i)=>q.classList.toggle('on',!!l[i]));[...E('plyt').children].forEach((q,i)=>{q.classList.toggle('on',!!l[i]);q.firstChild.textContent=l[i]?'✓':i+1});if(l.reduce((a,b)=>a+b)>o.reduce((a,b)=>a+b)){petMove('pop',E('pstk'));if(l.every(Boolean)){petWin();E('pcfb').textContent='四層都疊好了！唸出來聽聽看。'}}}}
+    else if('sent' in D){t.style.height='auto';t.style.height=Math.max(96,t.scrollHeight+4)+'px';const o=layers(pg(cur).s||'',cur),l=layers(t.value,cur);ps(cur,{s:t.value.slice(0,500)});if(String(o)!==String(l)){E('pstk').innerHTML=stackH(cur);if(l.reduce((a,b)=>a+b)>o.reduce((a,b)=>a+b)){petMove('pop',E('pstk'));if(l.every(Boolean)){petWin();E('pcfb').textContent='四層都有了！唸出來聽聽看，再請老師看文法。'}}}}
+    else if('sbo' in D){const b=sbOf(cur),was=build(b,cur).on[3];b.o=t.value.slice(0,200);b.k=-1;ps(cur,{b});E('psb').innerHTML=sbSent(cur);E('pstk').innerHTML=stackH(cur);t.closest('.pk2').querySelectorAll('.on').forEach(q=>q.classList.remove('on'));if(!was&&build(b,cur).on[3])petMove('jump',document.querySelector('.jel .j3'))}
   })
   box.addEventListener('change',ev=>{const D=ev.target.dataset;if(D&&D.ck!==undefined){const c=[...(pg(cur).c||[0,0,0])];c[+D.ck]=ev.target.checked?1:0;ps(cur,{c})}})
 }
