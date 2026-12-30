@@ -714,12 +714,19 @@ async function getKokoro(){
   }
   return kokoroLoading;
 }
+/* 喇叭／藍牙耳機剛醒來會吃掉開頭：隔一陣子沒出聲時，先放 0.45 秒幾乎聽不見的底音再播單字 */
+let warmT=-1e9,warmN=0,warmU='';
+function warmSrc(){if(warmU)return warmU;const n=3600,b=new Uint8Array(44+n*2),d=new DataView(b.buffer),s=(o,t)=>[...t].forEach((c,i)=>b[o+i]=c.charCodeAt(0));s(0,'RIFF');d.setUint32(4,36+n*2,true);s(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,16000,true);d.setUint16(32,2,true);d.setUint16(34,16,true);s(36,'data');d.setUint32(40,n*2,true);for(let i=0;i<n;i++)d.setInt16(44+i*2,(Math.random()*16-8)|0,true);let t='';for(const c of b)t+=String.fromCharCode(c);return warmU='data:audio/wav;base64,'+btoa(t)}
+function warmPlay(a,url,rate,onEnd,onErr){const id=++warmN,busy=!a.paused&&!a.ended&&!!a.src,real=()=>{if(id!==warmN)return;a.onerror=null;a.onended=()=>{warmT=performance.now();if(onEnd)onEnd()};a.src=url;a.defaultPlaybackRate=a.playbackRate=rate;a.play().catch(e=>{if(id===warmN&&onErr)onErr(e)})};
+  if(busy||performance.now()-warmT<1500){real();return}
+  try{fetch(url).catch(()=>{})}catch(e){}
+  a.onended=real;a.onerror=real;a.src=warmSrc();a.defaultPlaybackRate=a.playbackRate=1;a.play().catch(e=>{if(e.name!=='AbortError')real()})}
 /* 已錄好的 Kokoro 音檔（與變形記、語塊練習室共用）：有錄的直接播，不必下載模型 */
 const recFnv=t=>{let h=0x811c9dc5;for(const b of new TextEncoder().encode(t)){h^=b;h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
 let recSet=null; const REC_BASE=/github\.io$|^localhost$/.test(location.hostname)?'':'https://lilinwang0928-cyber.github.io/wordblocks/';
 function recLoad(){ if(recSet) return; recSet=new Set(); fetch(REC_BASE+'audio/index.json').then(x=>x.json()).then(a=>{ recSet=new Set(a); }).catch(()=>{ recSet=null; }); }
 const isPhone=()=>matchMedia('(pointer:coarse)').matches;
-function recPlay(raw, r, onEnd){ const h=recFnv(String(raw).trim()); if(!recSet||!recSet.has(h)) return false; try{ speechSynthesis.cancel(); }catch(e){} kAudio=kAudio||new Audio(); kAudio.src=REC_BASE+'audio/morph/'+h+'.mp3'; kAudio.defaultPlaybackRate=kAudio.playbackRate=r||rate; kAudio.onended=()=>onEnd&&onEnd(); kAudio.play().catch(e=>{ if(e.name!=='AbortError') speakWeb(speakable(raw),r,null,onEnd); }); return true; }
+function recPlay(raw, r, onEnd){ const h=recFnv(String(raw).trim()); if(!recSet||!recSet.has(h)) return false; try{ speechSynthesis.cancel(); }catch(e){} kAudio=kAudio||new Audio(); warmPlay(kAudio, REC_BASE+'audio/morph/'+h+'.mp3', r||rate, onEnd, e=>{ if(e.name!=='AbortError') speakWeb(speakable(raw),r,null,onEnd); }); return true; }
 async function speakKokoro(text, r, onEnd){
   try{
     const key=text+'|'+r;
