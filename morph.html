@@ -274,8 +274,8 @@ section,aside,.foot{border-color:#e6dccb;box-shadow:0 8px 22px rgba(60,45,20,.06
 .pet .nt,.pet .zz text{font:900 34px Nunito,sans-serif;fill:#ff8a50}.pet .zz text{fill:var(--kl);font-size:28px}.pet .ct{font:900 30px Nunito,sans-serif;fill:#fff;text-anchor:middle}.pet .puff circle{fill:#fff;stroke:#c9d9e4;stroke-width:3}
 .pet .look{transform:translate(var(--ex,0),var(--ey,0));transition:transform .12s}
 @media(prefers-reduced-motion:no-preference){
-.pet g,.pet path.star{transform-box:fill-box;transform-origin:50% 50%}
-.pet .look{transform-box:view-box}
+.pet :is(.look,.eN,.mO,.mZ,.sprout,.bfly,.star,.nt){transform-box:fill-box;transform-origin:50% 50%}
+
 .pet .eN{animation:pblink 4.6s infinite}@keyframes pblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
 .petbox[data-mood=open] .mO{transform-origin:50% 0;animation:ptalk .26s ease-in-out infinite alternate}@keyframes ptalk{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
 .petbox[data-mood=chew] .mZ{animation:pchew .2s linear infinite alternate}@keyframes pchew{from{translate:-3px 0}to{translate:3px 2px}}
@@ -329,6 +329,18 @@ section,aside,.foot{border-color:#e6dccb;box-shadow:0 8px 22px rgba(60,45,20,.06
 #ex2 .petbox.pw{width:min(100%,440px);margin:12px auto 4px}#ex2 .core{left:10%;right:10%;top:41%;height:44%}#ex2 .core .zh{font-size:17px}
 #ex2 .talk{top:-10px}#ex2 .blob{justify-content:space-between}
 @media(prefers-reduced-motion:no-preference){.pet .zz text{animation:pnote 2.6s ease-in-out infinite}}
+
+/* 隨情境變色、隨館換頭飾 */
+[data-skin=mint]{--k1:#eafbd9;--k2:#b4e5a0;--k3:#80cc7c;--kl:#58a556}[data-skin=blue]{--k1:#e3ecff;--k2:#aec3f1;--k3:#7e9ade;--kl:#5a77c4}
+[data-skin=auto]{--kl:#fff}
+.pet stop{transition:stop-color 1.1s}.pet .ol{transition:stroke 1.1s}#ex2 .blob{transition:background-color 1.1s}
+.petbox[data-cos=sound] .c-sound{display:block}.petbox[data-cos=spell] .c-spell{display:block}.petbox[data-cos=syll] .c-syll{display:block}.petbox[data-cos=root] .c-root{display:block}.petbox[data-cos=fam] .c-fam{display:block}.petbox[data-cos=comp] .c-comp{display:block}.petbox[data-cos=gram] .c-gram{display:block}.petbox[data-cos=mean] .c-mean{display:block}
+#ex2 .blob[data-skin=mint]{--sky1:#edf8e6}#ex2 .blob[data-skin=blue]{--sky1:#e6ecfb}#ex2 .blob[data-skin=sky]{--sky1:#e2effb}
+#ex2 .petbox.pw{margin:4px auto 0}#ex2 .core{top:49%;height:37%}#ex2 .sw[data-skin=auto] i{background:conic-gradient(#96e8d2,#a5d9f8,#d5c3f8,#ffbfcf,#ffcfab,#ffe78d,#96e8d2)}
+@media(prefers-reduced-motion:no-preference){.pet .sprout{transform-origin:50% 100%;animation:psway 2.6s ease-in-out infinite alternate}@keyframes psway{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.pet .puff circle,.pet .nt{animation:pnote 2.4s ease-in-out infinite}.pet .puff circle:nth-child(2),.pet .n2{animation-delay:-1.2s}.pet .bfly{transform-origin:50% 50%;animation:pbf .35s ease-in-out infinite alternate}@keyframes pbf{to{transform:scaleX(.5)}}}
+@media(prefers-reduced-motion:no-preference){.pet .star{animation:pstar 1.5s ease-in-out infinite alternate}@keyframes pstar{to{transform:rotate(26deg) scale(1.18)}}}
+.pet .face{scale:none;position:static}
 </style>
 <header><nav class=rooms aria-label=導覽><div class=roomTabs><a class=room href="./"><i>🧱</i>單字練習室</a><a class=room href="chunk.html"><i>🔗</i>語塊練習室</a><a class="room on" href="morph.html" aria-current=page><span class=blobFace>•ᴗ•</span>單字變形記</a><a class=room href="./?adv=1"><i>🎓</i>進階測驗</a></div>
 <div class=roomTools><a href="https://sor-tone.web.app/" target="_blank" rel="noopener" title="開啟英文口說一點通"><i>🗣️</i>一點通 ↗</a><button onclick="location.reload()" title="重新整理，取得最新版"><i>🔄</i>重新整理</button></div></nav></header>
@@ -795,7 +807,7 @@ c.style.width=hidden?'74%':Math.min(96,65+x.w.length*2.7)+'%'
 $('word').innerHTML=hidden?'? ? ?':'<span class=pre>'+x.p+'</span>'+x.b+'<span class=suf>'+x.s+'</span>'
 $('word').style.fontSize=Math.min(60,$('stage').offsetWidth*(hidden?.13:.115),$('stage').offsetWidth*.95/(hidden?3:x.w.length))+'px'
 let l=!hidden&&x.p?0:18,r=!hidden&&x.s?400:382
-$('bodyShape').setAttribute('d','M'+l+' 121 C'+l+' 53 57 61 89 37 S166 26 202 16 S291 6 314 40 S'+r+' 57 '+r+' 124 S345 174 316 202 S231 206 187 222 S107 202 75 198 S'+l+' 185 '+l+' 121Z')
+$('bodyShape').setAttribute('d',$('bodyShape').dataset.d='M'+l+' 121 C'+l+' 53 57 61 89 37 S166 26 202 16 S291 6 314 40 S'+r+' 57 '+r+' 124 S345 174 316 202 S231 206 187 222 S107 202 75 198 S'+l+' 185 '+l+' 121Z')
 c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')
 }
 function hl(en,w){return esc(en).replace(new RegExp('\\b'+w.replace(/[-]/g,'\\-')+'\\b','i'),'<mark>$&</mark>')}
@@ -1193,17 +1205,42 @@ function lessonTitle(h,a){
   return a[0].r+' 家族'
 }
 /* ===== 變形蟲角色：圓滾滾的身體、表情、造型 ===== */
-const SKIN=[['orig','原色'],['sky','天空'],['peach','蜜桃'],['lemon','檸檬'],['lilac','丁香'],['berry','莓果']]
-let pet={skin:'orig',fed:0};try{const o=JSON.parse(localStorage.getItem('morphPet')||'{}');pet.fed=o.fed||0;if(o.v===2&&SKIN.some(k=>k[0]===o.skin))pet.skin=o.skin}catch(e){}pet.v=2
+const HCOS={sound:'orig',spell:'peach',syll:'sky',root:'mint',fam:'lemon',comp:'berry',gram:'lilac',mean:'mint'}
+const MCOL={love:'berry',wow:'lemon',sad:'blue',sleep:'lilac',chew:'peach'}
+const SKIN=[['auto','隨情境變色'],['orig','原色'],['sky','天空'],['peach','蜜桃'],['lemon','檸檬'],['lilac','丁香'],['berry','莓果']]
+const COS=[['auto','🎲','隨館換裝'],['none','🫧','不戴'],['sound','🎧','耳機'],['spell','⛑️','工程帽'],['syll','🚂','車長帽'],['root','🌱','小芽'],['fam','🎀','蝴蝶結'],['comp','🦋','觸角'],['gram','🎩','魔術帽'],['mean','🎓','學士帽']]
+let pet={skin:'auto',cos:'auto',fed:0};try{const o=JSON.parse(localStorage.getItem('morphPet')||'{}');pet.fed=o.fed||0;if(o.v===3){if(SKIN.some(k=>k[0]===o.skin))pet.skin=o.skin;if(COS.some(k=>k[0]===o.cos))pet.cos=o.cos}}catch(e){}pet.v=3
 const petSave=()=>{try{localStorage.setItem('morphPet',JSON.stringify(pet))}catch(e){}}
 const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
-const PETD='M196 10 C225 9 248 9 272 14 C296 19 320 27 338 40 C356 53 370 73 378 92 C386 111 389 133 384 152 C379 171 367 193 350 206 C333 219 308 225 284 232 C260 239 234 248 208 250 C182 252 154 249 130 244 C106 239 82 230 64 218 C46 206 32 188 24 170 C16 152 13 131 16 112 C19 93 27 73 40 58 C53 43 70 30 96 22 C122 14 167 11 196 10Z'
-const petPath=ph=>PETD.replace(/(\d+) (\d+)/g,(m,x,y)=>{const u=x-200,v=y-130,a=Math.atan2(v/120,u/186),f=ph===null?1:1+.035*Math.sin(2*a+ph)+.04*Math.sin(3*a-ph);return (200+u*f).toFixed(1)+' '+(130+v*f).toFixed(1)})
+/* 身體：好幾個不同週期的波疊在一起，所以形狀和大小一直變、不會重複 */
+function petAt(a,t){const z=1+.075*Math.sin(t*.47)+.03*Math.sin(t*.83+1),q=.055*Math.sin(t*.36+2),c=Math.cos(a),n=Math.sin(a)
+  let f=1+.06*Math.sin(2*a+t*.41)+.06*Math.sin(3*a-t*.53+1)+.03*Math.sin(5*a+t*.67)+.022*Math.sin(4*a-t*.29+4);f=f*z-1;f=1+(f<0?.13*Math.tanh(f/.13):.15*Math.tanh(f/.15))
+  return [200+173*f*(1+q)*Math.sign(c)*Math.pow(Math.abs(c),.9),132+108*f*(1-q)*Math.sign(n)*Math.pow(Math.abs(n),.9)]}
+const smooth=(p,shut)=>{const n=p.length,g=i=>shut?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))],F=v=>v.toFixed(1);let d='M'+p[0].map(F);for(let i=0;i<n-(shut?0:1);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);d+='C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6,c[0],c[1]].map(F)}return d+(shut?'Z':'')}
+const HATY={spell:72,syll:64,root:48,fam:72,comp:50,gram:60,mean:66}
+function petShape(p,t){const q=s=>p.querySelector(s),pts=[];for(let i=0;i<18;i++)pts.push(petAt(i/18*2*Math.PI,t));q('.body').setAttribute('d',smooth(pts,1))
+  const c=p.dataset.cos,top=petAt(-Math.PI/2,t),l=petAt(-Math.PI/2-.3,t),r=petAt(-Math.PI/2+.3,t),deg=Math.atan2(r[1]-l[1],r[0]-l[0])*57.3
+  q('.face').setAttribute('transform',`translate(0 ${((top[1]-24)*.55).toFixed(1)}) rotate(${(deg*.3).toFixed(1)} 200 78)`)
+  q('.shine').setAttribute('transform',(m=>`translate(${(200+(m[0]-200)*.84).toFixed(1)} ${(132+(m[1]-132)*.8).toFixed(1)}) rotate(-34)`)(petAt(-2.42,t)))
+  if(HATY[c])q('.c-'+c+' .hat').setAttribute('transform',`translate(200 ${(top[1]+3).toFixed(1)}) rotate(${deg.toFixed(1)}) scale(.76) translate(-200 ${-HATY[c]})`)
+  else if(c==='sound'){const A=-Math.PI+.3,B=-.3,o=[];for(let i=0;i<=8;i++){const a=A+(B-A)*i/8,m=petAt(a,t),k=i%8?1.055:1;o.push([200+(m[0]-200)*k,132+(m[1]-132)*k])}q('.band').setAttribute('d',smooth(o,0));q('.cl').setAttribute('transform',`translate(${o[0].map(v=>v.toFixed(1))})`);q('.cr').setAttribute('transform',`translate(${o[8].map(v=>v.toFixed(1))})`)}}
+let petT0=0
+function petTick(t){requestAnimationFrame(petTick);if(t-petT0<32)return;petT0=t;const s=t/1000;pets().forEach((p,i)=>{const b=p.getBoundingClientRect();if(b.width&&b.bottom>-60&&b.top<innerHeight+60)petShape(p,s+i*9)})
+  const lab=document.getElementById('bodyShape');if(lab&&lab.dataset.d){const b=lab.ownerSVGElement.getBoundingClientRect();if(b.bottom>0&&b.top<innerHeight)labShape(lab,s)}}
+// 下方實驗室：在原來的外形上加同樣的流動
+function labShape(el,t){el.setAttribute('d',el.dataset.d.replace(/(-?[\d.]+)[ ,]+(-?[\d.]+)/g,(m,x,y)=>{const u=x-200,v=y-120,a=Math.atan2(v/110,u/190),f=1+.045*Math.sin(t*.47)+.045*Math.sin(2*a+t*.41)+.04*Math.sin(3*a-t*.53);return (200+u*f).toFixed(1)+' '+(120+v*f).toFixed(1)}))}
 let petN=0
-function petSvg(){const u='pg'+(++petN),D=[null,1.2,3.3,5.2,null].map(petPath)
-  return `<svg class=pet viewBox="0 -4 400 268" aria-hidden=true><defs><linearGradient id=${u} x2=0 y2=1><stop class=s1 /><stop offset=".6" class=s2 /><stop offset=1 class=s3 /></linearGradient></defs>
-  <path class="body ol" fill="url(#${u})" d="${D[0]}">${calm()?'':`<animate attributeName=d dur=9s repeatCount=indefinite calcMode=spline keyTimes="0;.25;.5;.75;1" keySplines=".4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1" values="${D.join(';')}"/>`}</path>
-  <ellipse cx=78 cy=64 rx=22 ry=9 fill="#fff" opacity=".7" transform="rotate(-32 78 64)"/>
+function petSvg(){const u='pg'+(++petN)
+  return `<svg class=pet viewBox="0 -56 400 326" aria-hidden=true><defs><linearGradient id=${u} x2=0 y2=1><stop class=s1 /><stop offset=".6" class=s2 /><stop offset=1 class=s3 /></linearGradient></defs>
+  <path class="body ol" fill="url(#${u})" d=""/><ellipse class=shine rx=22 ry=9 fill="#fff" opacity=".7"/>
+  <g class="c c-sound"><path class=band fill=none stroke="#34506e" stroke-width=11 stroke-linecap=round /><g class=cl><rect x=-17 y=-24 width=32 height=54 rx=16 fill="#ff9561" stroke="#d96b34" stroke-width=3 /></g><g class=cr><rect x=-15 y=-24 width=32 height=54 rx=16 fill="#ff9561" stroke="#d96b34" stroke-width=3 /></g><text class="nt n1" x=352 y=8>♪</text><text class="nt n2" x=22 y=12>♫</text></g>
+  <g class="c c-spell"><g class=hat><path d="M118 70C118-4 282-4 282 70Z" fill="#ffc83f" stroke="#d99a12" stroke-width=3 /><path d="M186 13h28v57h-28Z" fill="#ffe08d"/><rect x=94 y=62 width=212 height=17 rx=8.5 fill="#f3ae22" stroke="#d99a12" stroke-width=3 /></g></g>
+  <g class="c c-syll"><g class=hat><path d="M116 66C96 12 304 12 284 66Z" fill="#3b5d8f" stroke="#27426b" stroke-width=3 /><rect x=118 y=54 width=164 height=18 rx=6 fill="#e8604c"/><path d="M122 72Q200 100 278 72Q200 82 122 72Z" fill="#27426b" stroke="#27426b" stroke-width=5 stroke-linejoin=round /><circle cx=200 cy=42 r=12 fill="#ffd65c" stroke="#d99a12" stroke-width=2.5 /></g><g class=puff><circle cx=306 cy=4 r=8 /><circle cx=322 cy=-8 r=11 /><circle cx=342 cy=-20 r=14 /></g></g>
+  <g class="c c-root"><g class=hat><g class=sprout><path d="M200 52C202 30 196 20 200 4" fill=none stroke="#4d9a45" stroke-width=8 stroke-linecap=round /><path d="M200 8C176-22 146-18 140-4 154 16 182 18 200 8Z" fill="#8fd46f" stroke="#4d9a45" stroke-width=3 /><path d="M200 6C218-28 250-28 260-12 248 10 220 16 200 6Z" fill="#a9e288" stroke="#4d9a45" stroke-width=3 /></g></g></g>
+  <g class="c c-fam"><g class=hat><path d="M200 58C160 22 138 38 146 72 154 98 178 88 200 66 222 88 246 98 254 72 262 38 240 22 200 58Z" fill="#ff8fab" stroke="#d75f80" stroke-width=3 /><circle cx=200 cy=63 r=12 fill="#ffc0d0" stroke="#d75f80" stroke-width=3 /></g></g>
+  <g class="c c-comp"><g class=hat><path d="M184 52C176 18 158 10 148 10M216 52C224 18 242 10 252 10" fill=none stroke="#7c4a63" stroke-width=6 stroke-linecap=round /><circle cx=146 cy=10 r=10 fill="#ff8fb5"/><circle cx=254 cy=10 r=10 fill="#ff8fb5"/></g><g class=bfly><path d="M340-6C326-34 306-26 314-8 304 0 316 16 340 2Z" fill="#ffa94f"/><path d="M340-6C354-34 374-26 366-8 376 0 364 16 340 2Z" fill="#ffa94f"/><path d="M340-10V6" stroke="#6d4a2a" stroke-width=5 stroke-linecap=round /></g></g>
+  <g class="c c-gram"><g class=hat><path d="M152 58L146-14Q200-28 254-14L248 58Z" fill="#5b4a86" stroke="#3b2f5c" stroke-width=3 /><path d="M151 38h98l-1 20h-96Z" fill="#ef6f8f"/><ellipse cx=200 cy=62 rx=84 ry=12 fill="#5b4a86" stroke="#3b2f5c" stroke-width=3 /></g><path class=star d="M326-24l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z" fill="#ffd65c" stroke="#d99a12" stroke-width=2.5 stroke-linejoin=round /></g>
+  <g class="c c-mean"><g class=hat><path d="M144 44v26q56 20 112 0V44Z" fill="#2f4a63"/><path d="M200-8L306 32 200 70 94 32Z" fill="#3d5f7e" stroke="#2f4a63" stroke-width=3 stroke-linejoin=round /><path d="M200 32L292 38V78" fill=none stroke="#ffc83f" stroke-width=4 /><path d="M285 76h14l3 20h-20Z" fill="#ffc83f"/></g></g>
   <g class=face><ellipse cx=138 cy=86 rx=12 ry=5.5 class=chk /><ellipse cx=262 cy=86 rx=12 ry=5.5 class=chk />
    <g class=look><g class="e eN"><ellipse cx=169 cy=72 rx=7 ry=10.5 /><ellipse cx=231 cy=72 rx=7 ry=10.5 /><g fill="#fff" opacity=".85"><circle cx=171 cy=68 r=2.4 /><circle cx=233 cy=68 r=2.4 /></g></g></g>
    <path class="e eH ln" d="M160 76Q169 63 178 76M222 76Q231 63 240 76"/><path class="e eS ln" d="M160 71Q169 80 178 71M222 71Q231 80 240 71"/>
@@ -1212,11 +1249,13 @@ function petSvg(){const u='pg'+(++petN),D=[null,1.2,3.3,5.2,null].map(petPath)
 /* 表情：smile open wow sad love chew sleep */
 let petBase='smile',petT=null,petIdle=null
 const pets=()=>document.querySelectorAll('#ex2 .petbox')
-function petMood(m,ms){clearTimeout(petT);pets().forEach(p=>p.dataset.mood=m);if(ms)petT=setTimeout(()=>petMood(petBase),ms);petWake()}
-function petWake(){clearTimeout(petIdle);petIdle=setTimeout(()=>{const b=document.querySelector('#exPet');if(b&&!showT){pets().forEach(p=>p.dataset.mood='sleep')}},28000)}
+function petMood(m,ms){clearTimeout(petT);pets().forEach(p=>p.dataset.mood=m);petDress();if(ms)petT=setTimeout(()=>petMood(petBase),ms);petWake()}
+function petWake(){clearTimeout(petIdle);petIdle=setTimeout(()=>{const b=document.querySelector('#exPet');if(b&&!showT){{pets().forEach(p=>p.dataset.mood='sleep');petDress()}}},28000)}
 function petTalk(t){if(document.getElementById('exPet'))petMood('open',Math.min(4200,Math.max(750,String(t).length*75)))}
-function petDress(){document.querySelectorAll('#ex2 .petbox').forEach(p=>p.dataset.skin=pet.skin);const st=document.getElementById('exBlob');if(st)st.dataset.skin=pet.skin
-  document.querySelectorAll('#ex2 [data-skin1]').forEach(b=>b.classList.toggle('on',b.dataset.skin1===pet.skin))}
+function petDress(){const c=pet.cos==='auto'?hall:pet.cos,col=m=>pet.skin==='auto'?(MCOL[m]||HCOS[hall]):pet.skin
+  pets().forEach((p,i)=>{const n=p.dataset.cos!==c;p.dataset.cos=c;p.dataset.skin=col(p.dataset.mood);if(n||!p.dataset.ok){p.dataset.ok=1;petShape(p,calm()?1:performance.now()/1000+i*9)}})
+  const st=document.getElementById('exBlob'),e=document.getElementById('exPet');if(st&&e)st.dataset.skin=e.dataset.skin
+  document.querySelectorAll('#ex2 [data-skin1]').forEach(b=>b.classList.toggle('on',b.dataset.skin1===pet.skin));document.querySelectorAll('#ex2 [data-cos1]').forEach(b=>b.classList.toggle('on',b.dataset.cos1===pet.cos))}
 const MOVE={pop:[['scale(1,1)'],['scale(1.1,.88)'],['scale(.94,1.08)'],['scale(1.03,.98)'],['scale(1,1)']],jump:[['none'],['scale(1.12,.82)'],['translateY(-46px) scale(.94,1.08)'],['translateY(0) scale(1.14,.84)'],['scale(.97,1.04)'],['none']],spin:[['none'],['scale(1.08,.9)'],['translateY(-26px) rotate(180deg)'],['translateY(-10px) rotate(360deg)'],['rotate(360deg) scale(1.08,.9)'],['rotate(360deg)']],shake:[['none'],['translateX(-9px) rotate(-4deg)'],['translateX(9px) rotate(4deg)'],['translateX(-6px) rotate(-2deg)'],['none']]}
 function petMove(k,el){el=el||document.getElementById('exPet');if(!el||calm())return;el.animate(MOVE[k].map(a=>({transform:a[0]})),{duration:k==='spin'?900:k==='jump'?760:560,easing:'ease-out'})}
 function petSay(t){const b=document.getElementById('exTalk');if(!b)return;b.textContent=t;b.classList.remove('show');void b.offsetWidth;b.classList.add('show')}
@@ -1226,7 +1265,7 @@ function petWin(){setTimeout(()=>{petMood('love',1900);const m=document.querySel
 function petOops(){setTimeout(()=>{petMood('wow',900);petMove('shake',document.querySelector('#exPanel .mini'))},40)}
 let pokes=0
 function petPoke(){pokes++;const k=['pop','jump','spin','shake'][(pokes-1)%4];petMood(k==='shake'?'chew':'love',1300);petMove(k)
-  const n=(showSeq()||[]).length;petSay([`嘻嘻，好癢喔！`,`餵我上面的泡泡，我就會變身！`,`轉一圈給你看～`,n>1?`${cur} 家族有 ${n} 種樣子，按「變形秀」看看`:`換個顏色吧，按「顏色」`][(pokes-1)%4]);if(k!=='shake')burst(document.getElementById('exPet'),7,['💚','✨','🫧'])}
+  const n=(showSeq()||[]).length;petSay([`嘻嘻，好癢喔！`,`餵我上面的泡泡，我就會變身！`,`轉一圈給你看～`,n>1?`${cur} 家族有 ${n} 種樣子，按「變形秀」看看`:`幫我換裝吧，按「裝扮」`][(pokes-1)%4]);if(k!=='shake')burst(document.getElementById('exPet'),7,['💚','✨','🫧'])}
 /* 泡泡：字首、字尾做成點心，餵了就變身 */
 function eatList(w){
   const t=treeOf(w),x=X(w),pool=new Set();if(t){t.k.forEach(k=>{pool.add(k.w);k.k.forEach(c=>pool.add(c[0]))});t.d.forEach(c=>pool.add(c[0]))}(x.fam||[]).forEach(y=>pool.add(y))
@@ -1242,20 +1281,20 @@ function drawEats(){const el=document.getElementById('exEats');if(!el||!DATA)ret
 let eating=false
 function petEat(b){if(eating)return;const y=b.dataset.eat;eating=true;if(showT)playShow();say(y)
   const m=document.querySelector('#exPet .mO').getBoundingClientRect(),svg=document.getElementById('exPet').getBoundingClientRect(),r=b.getBoundingClientRect()
-  const mx=svg.left+svg.width*.5,my=svg.top+svg.height*.33,done=()=>{eating=false;pet.fed++;petSave();showProg();go(y);petMove('jump');petMood('love',1500);petSay(`${y}：${zh1(y)}`);burst(document.getElementById('exPet'),pet.fed%5?6:16,pet.fed%5?['🫧','✨']:['🎉','⭐','💚','🫧'])}
+  const mx=svg.left+svg.width*.5,my=svg.top+svg.height*.43,done=()=>{eating=false;pet.fed++;petSave();showProg();go(y);petMove('jump');petMood('love',1500);petSay(`${y}：${zh1(y)}`);burst(document.getElementById('exPet'),pet.fed%5?6:16,pet.fed%5?['🫧','✨']:['🎉','⭐','💚','🫧'])}
   if(calm()){done();return}
   petMood('wow');b.style.animation='none';b.animate([{transform:'none',opacity:1},{transform:`translate(${(mx-r.left-r.width/2)*.6}px,${(my-r.top)*.2-26}px) scale(1.1)`,opacity:1,offset:.45},{transform:`translate(${mx-r.left-r.width/2}px,${my-r.top-r.height/2}px) scale(.15)`,opacity:.4}],{duration:620,easing:'ease-in',fill:'forwards'}).onfinish=()=>{petMood('chew');petMove('pop');setTimeout(done,420)}}
 function petInit(box){
-  const w=box.querySelector('#exWard');w.innerHTML=`<div>${SKIN.map(([k,n])=>`<button class=sw data-skin1=${k} data-skin=${k}><i></i>${n}</button>`).join('')}</div>`
-  box.addEventListener('click',ev=>{const t=ev.target.closest('[data-eat],[data-skin1],#exDress,#exPet');if(!t){petWake();return}
-    if(t.dataset.eat)petEat(t);else if(t.dataset.skin1){pet.skin=t.dataset.skin1;petSave();petDress();petMove('pop')}
+  const w=box.querySelector('#exWard');w.innerHTML=`<p>顏色</p><div>${SKIN.map(([k,n])=>`<button class=sw data-skin1=${k} data-skin=${k}><i></i>${n}</button>`).join('')}</div><p>頭飾</p><div>${COS.map(([k,e,n])=>`<button class=sw data-cos1=${k}><b>${e}</b>${n}</button>`).join('')}</div>`
+  box.addEventListener('click',ev=>{const t=ev.target.closest('[data-eat],[data-cos1],[data-skin1],#exDress,#exPet');if(!t){petWake();return}
+    if(t.dataset.eat)petEat(t);else if(t.dataset.cos1){pet.cos=t.dataset.cos1;petSave();petDress();petMove('pop')}else if(t.dataset.skin1){pet.skin=t.dataset.skin1;petSave();petDress();petMove('pop')}
     else if(t.id==='exDress'){w.hidden=!w.hidden;t.setAttribute('aria-expanded',!w.hidden)}else if(t.id==='exPet')petPoke()})
   box.querySelector('#exPet').addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();petPoke()}})
   let raf=0;addEventListener('pointermove',ev=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;pets().forEach(p=>{const r=p.getBoundingClientRect();if(!r.width||r.bottom<0||r.top>innerHeight)return;const dx=ev.clientX-r.left-r.width/2,dy=ev.clientY-r.top-r.height*.4,d=Math.hypot(dx,dy)||1,k=Math.min(9,d/22);p.style.setProperty('--ex',(dx/d*k).toFixed(1)+'px');p.style.setProperty('--ey',(dy/d*k*.8).toFixed(1)+'px')})})},{passive:true})
-  petDress();petWake()}
+  petDress();petWake();if(!calm())requestAnimationFrame(petTick)}
 /* 變形蟲：字母差異動畫 */
 let shown=''
-function fitWord(w){const el=E('exWord');const n=Math.max(4,w.length);const b=E('exPet').clientWidth*.72;el.style.fontSize='46px';el.style.whiteSpace='nowrap';const s=el.scrollWidth>b||el.offsetWidth>b?b/(n*26):1;el.style.fontSize=Math.max(15,Math.min(E('exPet').clientWidth*.125,46*s,b/(n*.57)))+'px'}
+function fitWord(w){const el=E('exWord');const n=Math.max(4,w.length);const b=E('exPet').clientWidth*.61;el.style.fontSize='46px';el.style.whiteSpace='nowrap';const s=el.scrollWidth>b||el.offsetWidth>b?b/(n*26):1;el.style.fontSize=Math.max(15,Math.min(E('exPet').clientWidth*.125,46*s,b/(n*.57)))+'px'}
 function morphTo(w){
   const el=E('exWord'),old=shown;shown=w;fitWord(w)
   const sad=/^(un|dis|im|in|il|ir|mis)?(happy|happi)|^(sad|unhappy|unhappiness|unhappily|sadness|sadly|unkind|unlucky|unsafe|painful|hopeless|careless|homeless|helpless|lonely|angry|cry|fear|afraid)/.test(w)&&!/^happ/.test(w)
@@ -1385,9 +1424,9 @@ function init(){
   <div class=msg id=exMsg aria-live=polite></div><div class=trail id=exTrail></div>
   <div class=ring>${HALLS.slice(0,3).map(hb).join('')}<div class=blob id=exBlob data-skin=orig><div class=cap id=exCap></div><p class=eathint>點泡泡餵牠，牠就會變身</p><div class=eats id=exEats></div>
   <div class="petbox pw" id=exPet data-mood=smile data-skin=orig role=button tabindex=0 aria-label="戳一戳變形蟲">${petSvg()}<div class=core><div class=w id=exWord style="font-size:18px">字典載入中…</div><div class=ipa id=exIpa></div><div class=zh id=exZh></div></div><div class=talk id=exTalk aria-live=polite></div></div>
-  <div class=corebtn><button id=exSay>🔊 聽單字</button><button id=exShow>▶ 變形秀</button><button id=exDress aria-expanded=false>🎨 顏色</button></div><div class=ward id=exWard hidden></div></div>${HALLS.slice(3).map(hb).join('')}</div>
+  <div class=corebtn><button id=exSay>🔊 聽單字</button><button id=exShow>▶ 變形秀</button><button id=exDress aria-expanded=false>🎨 裝扮</button></div><div class=ward id=exWard hidden></div></div>${HALLS.slice(3).map(hb).join('')}</div>
   <div class=panel id=exPanel aria-live=polite></div>
-  <details class=guide><summary>怎麼玩？顏色代表什麼？</summary><ol><li>輸入一個英文單字按「變形！」，或直接點推薦字，單字就會出現在變形蟲身上。</li><li>點變形蟲旁邊的<b>八個館</b>，下面會打開拆解內容。<b>字根變形館</b>看每個零件的意思，<b>單字家族館</b>看整棵字族樹。</li><li>點任何單字聽發音；點單字旁的 <b>↪</b>，它就變成中間的新字，繼續探索。</li><li>按「<b>▶ 變形秀</b>」看整個字族一個一個變身；在每一館切到「<b>🎯 闖關練習</b>」可以答題。</li><li>點<b>泡泡</b>餵變形蟲，牠會吃掉字首或字尾變成新字；戳戳牠、按「<b>🎨 顏色</b>」幫牠換色。</li></ol><div class=legend><span class=u-ph>音素：最小的聲音（看注音積木）</span><span class=u-gr>字素：寫出聲音的字母</span><span class=u-sy>音節：一拍一拍的節奏</span><span class=u-mo>語素：有意思的最小單位</span></div></details>`
+  <details class=guide><summary>怎麼玩？顏色代表什麼？</summary><ol><li>輸入一個英文單字按「變形！」，或直接點推薦字，單字就會出現在變形蟲身上。</li><li>點變形蟲旁邊的<b>八個館</b>，下面會打開拆解內容。<b>字根變形館</b>看每個零件的意思，<b>單字家族館</b>看整棵字族樹。</li><li>點任何單字聽發音；點單字旁的 <b>↪</b>，它就變成中間的新字，繼續探索。</li><li>按「<b>▶ 變形秀</b>」看整個字族一個一個變身；在每一館切到「<b>🎯 闖關練習</b>」可以答題。</li><li>點<b>泡泡</b>餵變形蟲，牠會吃掉字首或字尾變成新字；戳戳牠、按「<b>🎨 裝扮</b>」換顏色和頭飾。</li></ol><div class=legend><span class=u-ph>音素：最小的聲音（看注音積木）</span><span class=u-gr>字素：寫出聲音的字母</span><span class=u-sy>音節：一拍一拍的節奏</span><span class=u-mo>語素：有意思的最小單位</span></div></details>`
   function hb(h){return `<button class=hall data-h="${h[0]}" style="--c:${h[5]};--cb:${h[6]}"><i>${h[1]}</i><b>${h[2]}</b><small>${h[3]}</small></button>`}
   const main=document.querySelector('main');main.prepend(box)
   const sep=document.createElement('h2');sep.className='exsep';sep.textContent='🧪 精選字族變形實驗室';box.after(sep)
